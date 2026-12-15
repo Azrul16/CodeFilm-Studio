@@ -2,7 +2,7 @@
 
 ## Inspection
 - Cleanup update: the user authorized removal of the obsolete CodeFilm implementation. Its unused source files were removed, old dependency/source folders moved into ignored `.cache/legacy`, and the active web UI flattened into `web/`. Recursive deletion was blocked by automatic approval review without a detailed reason, so these cached backups still occupy disk space.
-- Existing CodeFilm app is an authored Internet-history film pipeline, not a general script-to-video system. It is preserved.
+- The original authored Internet-history pipeline was replaced under the later cleanup authorization. User inputs, media and exports are preserved.
 - Windows 10 Pro, about 7.7 GiB physical RAM; inspection showed less than 1 GiB free. D: has about 89 GiB free.
 - Existing Node 24.17.0, FFmpeg/FFprobe, project Python 3.11.16 and local fonts are available. No system dependencies were modified.
 - Git working tree was clean before implementation.
@@ -36,12 +36,12 @@
 - Initial Ollama startup created identity keys under the default user `.ollama` folder. Future starts override only the standalone child's USERPROFILE/APPDATA to project-local locations; local copies were staged. Automatic approval review blocked removal of the two session-created original identity files outside the project and supplied no additional reason. They remain untouched; no existing unrelated installation was changed.
 
 ## Remaining acceptance work
-- Fresh-machine setup validation, comprehensive SVG/long-text clipping and all-theme visual checks, rigorous factual inconsistency assistance, richer technical scenes and expansion beyond 24 initial templates.
+- Independent fresh-machine setup verification and continued editorial/source review beyond local assistance. The catalog, long-text/theme sweeps and technical scene expansion are completed in the follow-up below.
 - Broader Bengali speech-quality testing across speakers and technical vocabulary; long-video stress and audiovisual review.
 - The two default-home identity files noted above remain because automatic approval review blocked their cleanup. Future runtime identity files are project-local.
 
 
-## Evidence-led faceless editing and audio repair ? 2026-12-15
+## Evidence-led faceless editing and audio repair - 2026-12-15
 
 - Diagnosed the user's failed AAC production: compressed metadata estimated 136.169512 seconds, while decoded narration contains 136.789333 seconds. The correct 30 FPS timeline is 4104 frames / 136.8 seconds. Duration and A/V checks remain strict; small legacy visual shortfalls hold the last frame, preserving all narration.
 - Added measured two-pass loudness normalization, adaptive denoise strength, voice EQ/compression, de-essing, sparse scene-triggered SFX, narration ducking and the user-confirmed short outro. Tests cover exact audio duration and measured loudness/peak behavior.
@@ -52,3 +52,33 @@
 - Full updated recording completed in project `3f9bfa4bc32f4738803433f032666a0e`, job `5ad77677b62d4abfae0aa87bd06299b4`. Both `youtube_1440.mp4` (2560x1440) and `facebook_1440.mp4` (1440x2560) passed every technical check: 4104 frames at 30 FPS, 136.8-second video, 136.789333-second full audio, -14.0 LUFS and -1.5 dBTP. Twelve licensed reference images, 25 scenes and 16 audio cues are recorded in the project artifacts.
 - Portrait Remotion preflight initially found long-caption overflow. Added long-word wrapping. Documentary preview images now come directly from the finished MP4, so their caption/source layout matches the delivered video. Actual landscape/portrait frames were inspected. Backend render source changes invalidate cached exports.
 - Final checks: 44 backend tests, seven renderer tests and TypeScript passed; targeted browser playback, eight timeline tracks, source links and mobile layout passed without page errors. Console shutdown checks stop owned server/worker/model processes and preserve an unrelated sentinel.
+
+
+## Completion follow-up
+
+- Implemented the remaining 76 graphics in six focused modules: cinematic fundamentals, programming, AI, infrastructure, hardware and information graphics. The schema and renderer now share 100 IDs. The initial all-component sweep passed 400 actual still renders (100 x two orientations x deterministic repeat); new long-label/theme sweeps are running after additional wrapping fixes.
+- Added procedural Three.js smartphone, laptop and desktop geometry with SVG fallbacks; these are real geometry, not downloaded device images.
+- Added local claim/reference review with conservative contextual quantity flags and a list of uncertain captions. It does not certify facts or rewrite the original script. Added a scene component picker using validated properties.
+- Documentary editing now alternates licensed image shots with real animated technical cutaways. Batch ranges share one browser per orientation. Source attribution and captions are applied last; preview frames come from the delivered MP4.
+- Added explicit English/Bengali spoken technology aliases to alignment. Alias matches aid scene anchors but remain approximate and cannot create exact word timings. On the supplied recording, weighted alignment rose from about 70% to 74%; this is not a recognition word-error-rate score.
+- Public FLEURS Bengali sample access was attempted for wider speech validation. Its viewer rejects the scan as too large and the legacy script locations were unavailable. No new recognition-accuracy claim is made without actual additional recordings.
+- The theme/layout matrix, hybrid and mechanical stress, updated supplied-recording exports and final browser/regression checks are complete. Publishing status is recorded in the final delivery.
+
+
+### Follow-up validation evidence
+
+- `output/layout-matrix/report.json`: 1,200 long-label/theme/orientation cases passed. The tighter portrait safe area exposed overflow in four legacy card graphics; replacing their pixel-dependent HTML grids with responsive SVG cards fixed it. The 100-case portrait follow-up and 48 card/theme/orientation checks passed in `report-cinematic-tech-facebook.json` and `report-None-None.json`.
+- `output/stress/report.json`: 720-second synthetic-tone MP4 passed all technical checks, including 21,600 frames, full decode, timestamps and zero A/V duration difference. It used a real 8-second hybrid image/animation composition repeated through the container pipeline. Elapsed time was 79.5 seconds, observed summed owned private-memory peak about 890 MiB. This is not a full 12-minute ASR/planning benchmark or a claim about total machine/GPU memory.
+- Catalog fixtures were visually inspected, including Three.js smartphone, server rack, load balancer and embeddings. A local browsable gallery is generated by `scripts/catalog_gallery.py`.
+- Current regression suite passed 50 backend tests before the final hybrid/picker additions; final totals and user export validation will be recorded after completion.
+
+
+### Final delivery on 2026-12-15
+
+- Final user project: `3f9bfa4bc32f4738803433f032666a0e`; completed job `6c184805a74143c38a60e025133f7d6d`. Both QHD exports passed every technical check. Video duration 136.8 seconds / 4104 frames; audio 136.789333 seconds; loudness -14.0 LUFS and measured AAC true peak -1.6 dBTP.
+- Final timeline: 32 licensed-image shots, 14 animated technical cutaways, 36 caption groups, enhanced continuous narration, 15 scene SFX and the confirmed short outro. Full narration and original inputs remain intact. Older passed exports are archived locally.
+- Visual review caught an unsuitable legacy fallback that made ordinary narration words into flowchart nodes. Abstract narration now uses title/reference transitions, while device/server/IP narration gets a meaningful network schematic. Only affected segments needed rerendering; the validated technical clips were reused.
+- 55 backend tests, eight renderer tests, TypeScript, dependency consistency, targeted mobile UI, 100-option graphic picker, source/caption review and BOTH video players passed. Browser playback originally checked after only 700 ms; a transient startup stall was fixed in the test by waiting for actual playhead advancement within a bounded eight-second deadline, retaining the real playback requirement.
+- Final landscape and portrait frames were visually reviewed. Font scanning now uses the font-only renderer directory, eliminating attempts to parse license text as fonts. Progress reports actual technical-range frames in its own stage.
+- A literal window-close probe posted WM_CLOSE successfully but the console did not close in this desktop context within 20 seconds. It is NOT counted as passing. Ctrl+Break and forced owner termination verify the Windows Job Object shutdown path and preserve an unrelated sentinel; the literal X interaction still needs independent desktop confirmation.
+- Independent fresh-Windows installation and broader multi-speaker Bengali accuracy remain unverified. Factual review is conservative assistance with topic references, never automatic certification. Legacy backup deletion and the previously noted outside-project identity cleanup remain blocked by automatic approval review, which supplied no detailed reason.

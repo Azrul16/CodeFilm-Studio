@@ -1,1932 +1,3069 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "target_count": 100,
-  "implemented_template_count": 24,
+  "implemented_template_count": 100,
   "components": [
     {
       "id": "title",
       "name": "Title",
       "description": "Frame-driven title technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "network",
       "name": "Network",
       "description": "Frame-driven network technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "dns",
       "name": "Dns",
       "description": "Frame-driven dns technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "api",
       "name": "Api",
       "description": "Frame-driven api technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "neural",
       "name": "Neural",
       "description": "Frame-driven neural technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "tokens",
       "name": "Tokens",
       "description": "Frame-driven tokens technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "attention",
       "name": "Attention",
       "description": "Frame-driven attention technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "code",
       "name": "Code",
       "description": "Frame-driven code technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
     },
     {
       "id": "terminal",
       "name": "Terminal",
       "description": "Frame-driven terminal technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
     },
     {
       "id": "git",
       "name": "Git",
       "description": "Frame-driven git technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "stack",
       "name": "Stack",
       "description": "Frame-driven stack technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "pipeline",
       "name": "Pipeline",
       "description": "Frame-driven pipeline technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "cluster",
       "name": "Cluster",
       "description": "Frame-driven cluster technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "database",
       "name": "Database",
       "description": "Frame-driven database technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "cache",
       "name": "Cache",
       "description": "Frame-driven cache technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "timeline",
       "name": "Timeline",
       "description": "Frame-driven timeline technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "bar",
       "name": "Bar",
       "description": "Frame-driven bar technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
     },
     {
       "id": "line",
       "name": "Line",
       "description": "Frame-driven line technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
     },
     {
       "id": "donut",
       "name": "Donut",
       "description": "Frame-driven donut technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
     },
     {
       "id": "comparison",
       "name": "Comparison",
       "description": "Frame-driven comparison technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "hardware",
       "name": "Hardware",
       "description": "Frame-driven hardware technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "architecture",
       "name": "Architecture",
       "description": "Frame-driven architecture technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "flowchart",
       "name": "Flowchart",
       "description": "Frame-driven flowchart technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     },
     {
       "id": "document",
       "name": "Document",
       "description": "Frame-driven document technical visual with independent portrait and landscape layout.",
       "props_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "title": {
-            "maxLength": 140,
-            "minLength": 1,
-            "title": "Title",
-            "type": "string"
-          },
-          "labels": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "title": "Labels",
-            "type": "array"
-          },
-          "values": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 12,
-            "title": "Values",
-            "type": "array"
-          },
-          "code": {
-            "default": "",
-            "maxLength": 2400,
-            "title": "Code",
-            "type": "string"
-          },
-          "note": {
-            "default": "",
-            "maxLength": 220,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "VisualProps",
-        "type": "object"
+        "$ref": "#/$defs/VisualProps"
       },
       "orientations": [
         "youtube",
         "facebook"
       ],
       "deterministic": true,
-      "status": "implemented_initial_template"
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "chapter",
+      "name": "Chapter introduction",
+      "description": "Chapter introduction with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "kinetic",
+      "name": "Kinetic typography",
+      "description": "Kinetic typography with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "grid",
+      "name": "Animated background grid",
+      "description": "Animated background grid with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "particles",
+      "name": "Particle field",
+      "description": "Particle field with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "light_rays",
+      "name": "Procedural light rays",
+      "description": "Procedural light rays with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "info_card",
+      "name": "Cinematic information card",
+      "description": "Cinematic information card with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "glass_panel",
+      "name": "Floating glass panel",
+      "description": "Floating glass panel with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "spotlight",
+      "name": "Animated spotlight",
+      "description": "Animated spotlight with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "camera_push",
+      "name": "Camera push-in",
+      "description": "Camera push-in with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "parallax",
+      "name": "Parallax composition",
+      "description": "Parallax composition with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "callout",
+      "name": "Animated callout",
+      "description": "Animated callout with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "question_answer",
+      "name": "Question and answer reveal",
+      "description": "Question and answer reveal with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "conclusion",
+      "name": "Conclusion and call-to-action",
+      "description": "Conclusion and call-to-action with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "code_typing",
+      "name": "Code typing",
+      "description": "Code typing with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
+    },
+    {
+      "id": "syntax",
+      "name": "Syntax highlighting",
+      "description": "Syntax highlighting with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
+    },
+    {
+      "id": "execution",
+      "name": "Line-by-line code execution",
+      "description": "Line-by-line code execution with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
+    },
+    {
+      "id": "code_transform",
+      "name": "Code block transformation",
+      "description": "Code block transformation with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
+    },
+    {
+      "id": "variable",
+      "name": "Programming variable visualization",
+      "description": "Programming variable visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "function_call",
+      "name": "Function call visualization",
+      "description": "Function call visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "debugging",
+      "name": "Error and debugging visualization",
+      "description": "Error and debugging visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "required"
+      }
+    },
+    {
+      "id": "file_tree",
+      "name": "File and folder tree",
+      "description": "File and folder tree with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "algorithm",
+      "name": "Algorithm step visualization",
+      "description": "Algorithm step visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "data_io",
+      "name": "Data input and output",
+      "description": "Data input and output with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "training",
+      "name": "Neural network training",
+      "description": "Neural network training with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "embedding",
+      "name": "Embedding visualization",
+      "description": "Embedding visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer architecture",
+      "description": "Transformer architecture with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "probability",
+      "name": "Next-token probability distribution",
+      "description": "Next-token probability distribution with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "generation",
+      "name": "LLM text generation",
+      "description": "LLM text generation with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "training_inference",
+      "name": "Model training versus inference",
+      "description": "Model training versus inference with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "agent",
+      "name": "AI agent workflow",
+      "description": "AI agent workflow with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "dataset",
+      "name": "Dataset visualization",
+      "description": "Dataset visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "loss",
+      "name": "Loss curve",
+      "description": "Loss curve with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "classification",
+      "name": "Classification and prediction",
+      "description": "Classification and prediction with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "http_lifecycle",
+      "name": "HTTP request lifecycle",
+      "description": "HTTP request lifecycle with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "packet",
+      "name": "Data packet transfer",
+      "description": "Data packet transfer with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "topology",
+      "name": "Network topology",
+      "description": "Network topology with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "sql_table",
+      "name": "SQL table animation",
+      "description": "SQL table animation with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "nosql",
+      "name": "NoSQL document visualization",
+      "description": "NoSQL document visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "load_balancer",
+      "name": "Load balancer",
+      "description": "Load balancer with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "microservices",
+      "name": "Microservices architecture",
+      "description": "Microservices architecture with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "authentication",
+      "name": "Authentication flow",
+      "description": "Authentication flow with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "websocket",
+      "name": "WebSocket communication",
+      "description": "WebSocket communication with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "server_rack",
+      "name": "Server rack",
+      "description": "Server rack with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "container",
+      "name": "Docker container",
+      "description": "Docker container with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "virtual_machine",
+      "name": "Virtual machine",
+      "description": "Virtual machine with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "container_vs_vm",
+      "name": "Container versus virtual machine",
+      "description": "Container versus virtual machine with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "build_test",
+      "name": "Build and test pipeline",
+      "description": "Build and test pipeline with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud architecture",
+      "description": "Cloud architecture with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "scaling",
+      "name": "Horizontal scaling",
+      "description": "Horizontal scaling with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "rollout",
+      "name": "Deployment rollout",
+      "description": "Deployment rollout with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring dashboard",
+      "description": "Monitoring dashboard with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "smartphone",
+      "name": "3D smartphone",
+      "description": "3D smartphone with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "laptop",
+      "name": "3D laptop",
+      "description": "3D laptop with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "3D desktop computer",
+      "description": "3D desktop computer with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "gpu",
+      "name": "GPU architecture",
+      "description": "GPU architecture with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "motherboard",
+      "name": "Motherboard",
+      "description": "Motherboard with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "ram",
+      "name": "RAM modules",
+      "description": "RAM modules with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "ssd",
+      "name": "SSD storage",
+      "description": "SSD storage with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "binary",
+      "name": "Binary data visualization",
+      "description": "Binary data visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "os_layers",
+      "name": "Operating-system layers",
+      "description": "Operating-system layers with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "app_interface",
+      "name": "App interface mockup",
+      "description": "App interface mockup with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "cross_platform",
+      "name": "Cross-platform development",
+      "description": "Cross-platform development with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "widget_tree",
+      "name": "Flutter widget tree",
+      "description": "Flutter widget tree with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "exploded",
+      "name": "Exploded component view",
+      "description": "Exploded component view with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "counter",
+      "name": "Animated numeric counter",
+      "description": "Animated numeric counter with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "vertical_bar",
+      "name": "Vertical bar chart",
+      "description": "Vertical bar chart with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "pie",
+      "name": "Pie chart",
+      "description": "Pie chart with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "roadmap",
+      "name": "Milestone roadmap",
+      "description": "Milestone roadmap with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "ranking",
+      "name": "Ranking comparison",
+      "description": "Ranking comparison with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "checklist",
+      "name": "Feature checklist",
+      "description": "Feature checklist with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "benchmark",
+      "name": "Performance benchmark",
+      "description": "Performance benchmark with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "percentage",
+      "name": "Percentage visualization",
+      "description": "Percentage visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "progress",
+      "name": "Progress bar",
+      "description": "Progress bar with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "required",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "relationship",
+      "name": "Relationship graph",
+      "description": "Relationship graph with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "decision_tree",
+      "name": "Decision tree",
+      "description": "Decision tree with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock and time visualization",
+      "description": "Clock and time visualization with frame-addressable semantic geometry, source-controlled labels and both aspect ratios.",
+      "props_schema": {
+        "$ref": "#/$defs/VisualProps"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_render_verified",
+      "purposes": [
+        "explanation",
+        "comparison",
+        "demonstration"
+      ],
+      "duration_mode": "scene_frames",
+      "data_requirements": {
+        "values": "optional",
+        "code": "optional"
+      }
     }
   ],
   "target_catalog": [
     {
       "target_id": 1,
       "name": "Cinematic title reveal",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "title"
     },
     {
       "target_id": 2,
       "name": "Chapter introduction",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "chapter"
     },
     {
       "target_id": 3,
       "name": "Kinetic typography",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "kinetic"
     },
     {
       "target_id": 4,
       "name": "Animated background grid",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "grid"
     },
     {
       "target_id": 5,
       "name": "Particle field",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "particles"
     },
     {
       "target_id": 6,
       "name": "Procedural light rays",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "light_rays"
     },
     {
       "target_id": 7,
       "name": "Cinematic information card",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "info_card"
     },
     {
       "target_id": 8,
       "name": "Floating glass panel",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "glass_panel"
     },
     {
       "target_id": 9,
       "name": "Animated spotlight",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "spotlight"
     },
     {
       "target_id": 10,
       "name": "Camera push-in",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "camera_push"
     },
     {
       "target_id": 11,
       "name": "Parallax composition",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "parallax"
     },
     {
       "target_id": 12,
       "name": "Animated callout",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "callout"
     },
     {
       "target_id": 13,
       "name": "Question and answer reveal",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "question_answer"
     },
     {
       "target_id": 14,
       "name": "Before-and-after comparison",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "comparison"
     },
     {
       "target_id": 15,
       "name": "Conclusion and call-to-action",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "conclusion"
     },
     {
       "target_id": 16,
       "name": "Animated code editor",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "code"
     },
     {
       "target_id": 17,
       "name": "Code typing",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "code_typing"
     },
     {
       "target_id": 18,
       "name": "Syntax highlighting",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "syntax"
     },
     {
       "target_id": 19,
       "name": "Line-by-line code execution",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "execution"
     },
     {
       "target_id": 20,
       "name": "Code block transformation",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "code_transform"
     },
     {
       "target_id": 21,
       "name": "Programming variable visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "variable"
     },
     {
       "target_id": 22,
       "name": "Function call visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "function_call"
     },
     {
       "target_id": 23,
       "name": "Call stack animation",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "stack"
     },
     {
       "target_id": 24,
       "name": "Terminal emulator",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "terminal"
     },
     {
       "target_id": 25,
       "name": "Error and debugging visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "debugging"
     },
     {
       "target_id": 26,
       "name": "File and folder tree",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "file_tree"
     },
     {
       "target_id": 27,
       "name": "Algorithm step visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "algorithm"
     },
     {
       "target_id": 28,
       "name": "Git branch and commit graph",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "git"
     },
     {
       "target_id": 29,
       "name": "Neural network",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "neural"
     },
     {
       "target_id": 30,
       "name": "Data input and output",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "data_io"
     },
     {
       "target_id": 31,
       "name": "Neural network training",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "training"
     },
     {
       "target_id": 32,
       "name": "Tokenization",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "tokens"
     },
     {
       "target_id": 33,
       "name": "Embedding visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "embedding"
     },
     {
       "target_id": 34,
       "name": "Transformer architecture",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "transformer"
     },
     {
       "target_id": 35,
       "name": "Attention visualization",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "attention"
     },
     {
       "target_id": 36,
       "name": "Next-token probability distribution",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "probability"
     },
     {
       "target_id": 37,
       "name": "LLM text generation",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "generation"
     },
     {
       "target_id": 38,
       "name": "Model training versus inference",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "training_inference"
     },
     {
       "target_id": 39,
       "name": "AI agent workflow",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "agent"
     },
     {
       "target_id": 40,
       "name": "Dataset visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "dataset"
     },
     {
       "target_id": 41,
       "name": "Loss curve",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "loss"
     },
     {
       "target_id": 42,
       "name": "Classification and prediction",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "classification"
     },
     {
       "target_id": 43,
       "name": "Client-server communication",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "network"
     },
     {
       "target_id": 44,
       "name": "API request and response",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "api"
     },
     {
       "target_id": 45,
       "name": "HTTP request lifecycle",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "http_lifecycle"
     },
     {
       "target_id": 46,
       "name": "DNS resolution",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "dns"
     },
     {
       "target_id": 47,
       "name": "Data packet transfer",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "packet"
     },
     {
       "target_id": 48,
       "name": "Network topology",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "topology"
     },
     {
       "target_id": 49,
       "name": "Database query visualization",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "database"
     },
     {
       "target_id": 50,
       "name": "SQL table animation",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "sql_table"
     },
     {
       "target_id": 51,
       "name": "NoSQL document visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "nosql"
     },
     {
       "target_id": 52,
       "name": "Load balancer",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "load_balancer"
     },
     {
       "target_id": 53,
       "name": "Microservices architecture",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "microservices"
     },
     {
       "target_id": 54,
       "name": "Authentication flow",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "authentication"
     },
     {
       "target_id": 55,
       "name": "Cache hit and miss",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "cache"
     },
     {
       "target_id": 56,
       "name": "WebSocket communication",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "websocket"
     },
     {
       "target_id": 57,
       "name": "Server rack",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "server_rack"
     },
     {
       "target_id": 58,
       "name": "Docker container",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "container"
     },
     {
       "target_id": 59,
       "name": "Virtual machine",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "virtual_machine"
     },
     {
       "target_id": 60,
       "name": "Container versus virtual machine",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "container_vs_vm"
     },
     {
       "target_id": 61,
       "name": "Kubernetes cluster",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "cluster"
     },
     {
       "target_id": 62,
       "name": "CI/CD pipeline",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "pipeline"
     },
     {
       "target_id": 63,
       "name": "Build and test pipeline",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "build_test"
     },
     {
       "target_id": 64,
       "name": "Cloud architecture",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "cloud"
     },
     {
       "target_id": 65,
       "name": "Horizontal scaling",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "scaling"
     },
     {
       "target_id": 66,
       "name": "Deployment rollout",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "rollout"
     },
     {
       "target_id": 67,
       "name": "Monitoring dashboard",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "monitoring"
     },
     {
       "target_id": 68,
       "name": "3D smartphone",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "smartphone"
     },
     {
       "target_id": 69,
       "name": "3D laptop",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "laptop"
     },
     {
       "target_id": 70,
       "name": "3D desktop computer",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "desktop"
     },
     {
       "target_id": 71,
       "name": "CPU architecture",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "hardware"
     },
     {
       "target_id": 72,
       "name": "GPU architecture",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "gpu"
     },
     {
       "target_id": 73,
       "name": "Motherboard",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "motherboard"
     },
     {
       "target_id": 74,
       "name": "RAM modules",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "ram"
     },
     {
       "target_id": 75,
       "name": "SSD storage",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "ssd"
     },
     {
       "target_id": 76,
       "name": "Binary data visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "binary"
     },
     {
       "target_id": 77,
       "name": "Operating-system layers",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "os_layers"
     },
     {
       "target_id": 78,
       "name": "App interface mockup",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "app_interface"
     },
     {
       "target_id": 79,
       "name": "Cross-platform development",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "cross_platform"
     },
     {
       "target_id": 80,
       "name": "Flutter widget tree",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "widget_tree"
     },
     {
       "target_id": 81,
       "name": "Software architecture layers",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "architecture"
     },
     {
       "target_id": 82,
       "name": "Exploded component view",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "exploded"
     },
     {
       "target_id": 83,
       "name": "Animated numeric counter",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "counter"
     },
     {
       "target_id": 84,
       "name": "Horizontal bar chart",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "bar"
     },
     {
       "target_id": 85,
       "name": "Vertical bar chart",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "vertical_bar"
     },
     {
       "target_id": 86,
       "name": "Line chart",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "line"
     },
     {
       "target_id": 87,
       "name": "Pie chart",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "pie"
     },
     {
       "target_id": 88,
       "name": "Donut chart",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "donut"
     },
     {
       "target_id": 89,
       "name": "Technology timeline",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "timeline"
     },
     {
       "target_id": 90,
       "name": "Milestone roadmap",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "roadmap"
     },
     {
       "target_id": 91,
       "name": "Ranking comparison",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "ranking"
     },
     {
       "target_id": 92,
       "name": "Feature checklist",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "checklist"
     },
     {
       "target_id": 93,
       "name": "Performance benchmark",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "benchmark"
     },
     {
       "target_id": 94,
       "name": "Percentage visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "percentage"
     },
     {
       "target_id": 95,
       "name": "Progress bar",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "progress"
     },
     {
       "target_id": 96,
       "name": "Relationship graph",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "relationship"
     },
     {
       "target_id": 97,
       "name": "Flowchart",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "flowchart"
     },
     {
       "target_id": 98,
       "name": "Decision tree",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "decision_tree"
     },
     {
       "target_id": 99,
       "name": "Clock and time visualization",
-      "status": "planned",
-      "component_id": null
+      "status": "render_verified",
+      "component_id": "clock"
     },
     {
       "target_id": 100,
       "name": "Animated document and research paper",
-      "status": "initial_template",
+      "status": "render_verified",
       "component_id": "document"
     }
   ],
   "notes": [
-    "Initial templates vary in specialization. A shared primitive is not a completed implementation of every related target. Planned targets cannot be selected by the director."
-  ]
+    "All components use validated structured data; no generated source code is executed.",
+    "Numeric graphics require supplied values. Schematic data is labeled illustrative.",
+    "Render verification checks geometry and reproducibility, not factual correctness or universal editorial quality."
+  ],
+  "$defs": {
+    "VisualProps": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 140,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Labels",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 12,
+          "title": "Values",
+          "type": "array"
+        },
+        "code": {
+          "default": "",
+          "maxLength": 2400,
+          "title": "Code",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 220,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "VisualProps",
+      "type": "object"
+    }
+  },
+  "verification": {
+    "date": "2026-12-15",
+    "components": 100,
+    "orientations": 2,
+    "themes": 6,
+    "long_text_cases": 1200,
+    "report": "output/layout-matrix/report.json",
+    "deterministic_report": "output/components/report.json"
+  }
 }

@@ -11,12 +11,12 @@ import type {VideoProps,Scene} from './types';
 const clamped={extrapolateLeft:'clamp',extrapolateRight:'clamp'} as const;
 function Shot({scene,portrait,theme,seed,safeBottom}:{scene:Scene;portrait:boolean;theme:string;seed:number;safeBottom:number}){
  const f=useCurrentFrame();const palette=themes[theme]??themes['cinematic-tech'];const duration=scene.end_frame-scene.start_frame;
- const enter=scene.transition==='cut'?1:interpolate(f,[0,Math.min(10,duration/3)],[0,1],clamped);
+ const enter=scene.transition==='cut'?1:Math.min(interpolate(f,[0,Math.min(10,duration/3)],[0,1],clamped),interpolate(f,[Math.max(1,duration-8),duration],[1,0],clamped));
  const scale=scene.camera==='static'?1:1+Math.min(.035,f/Math.max(1,duration)*.035);
  if(scene.evidence?.length)return <EvidenceShot scene={scene} portrait={portrait} theme={theme} safeBottom={safeBottom}/>;
  return <AbsoluteFill style={{color:palette.text,opacity:enter,scale,translate:scene.transition==='slide'?`${(1-enter)*50}px 0`:undefined,clipPath:scene.transition==='wipe'?`inset(0 ${(1-enter)*100}% 0 0)`:undefined}}>
  <AbsoluteFill style={{background:`radial-gradient(ellipse at ${20+seeded(seed,1)*60}% 35%, ${palette.accent}12, transparent 65%)`}}/>
- <div style={{position:'absolute',inset:'8% 7% 17%',display:'flex',flexDirection:portrait?'column':'row',alignItems:'center',gap:portrait?24:45}}>
+ <div style={{position:'absolute',inset:portrait?`8% 7% ${(safeBottom+.14)*100}%`:'8% 7% 17%',display:'flex',flexDirection:portrait?'column':'row',alignItems:'center',gap:portrait?24:45}}>
  <div style={{width:portrait?'100%':'32%',flexShrink:0}}><div style={{fontFamily:'Mono',fontSize:portrait?21:18,letterSpacing:5,color:palette.accent,marginBottom:24}}>{scene.purpose.toUpperCase()} / {scene.id.slice(-3)}</div><h1 style={{fontSize:portrait?(scene.visual.props.title.length>65?40:53):(scene.visual.props.title.length>90?39:52),lineHeight:1.16,margin:0,overflowWrap:'anywhere'}}>{scene.visual.props.title}</h1>{scene.visual.props.note&&<p style={{color:palette.muted,fontSize:portrait?23:24,lineHeight:1.6}}>{scene.visual.props.note}</p>}<div style={{height:3,width:64,background:palette.secondary,marginTop:30}}/></div>
  <div style={{width:portrait?'100%':'65%',height:portrait?undefined:'100%',flex:1,minHeight:0,position:'relative'}}><Graphics visual={scene.visual} portrait={portrait} theme={palette}/>{scene.overlays.map((v,i)=><div key={i} style={{position:'absolute',width:'32%',height:'32%',right:0,top:i*34+'%'}}><Graphics visual={v} portrait={portrait} theme={palette}/></div>)}</div>
  </div></AbsoluteFill>

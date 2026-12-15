@@ -16,7 +16,7 @@ Each milestone requires tests and evidence in PROGRESS.md. The user subsequently
 
 The local production pipeline is operational with 24 initial templates. Both QHD orientations, local inference, English recognition/alignment, live research, actual frame cancellation and checkpoint recovery have been exercised. All 33 backend tests, six renderer tests, TypeScript checks, component render comparisons and browser playback checks passed. See PROGRESS.md for exact evidence and limitations.
 
-The full 100-component library, broad cinematic expansion, Bengali recognition-quality review, clean-machine installation, long-film stress validation and comprehensive factual inconsistency detection remain open. The application should not be described as fully satisfying every item in the original specification yet.
+At the initial delivery, the 100-component library, broader Bengali recognition review, clean-machine installation, long-film stress and stronger factual review remained open. The completion follow-up below records the subsequent library, review and mechanical stress work. The application should not be described as fully satisfying every item in the original specification yet.
 
 ## Simplification and console ownership
 
@@ -29,3 +29,16 @@ The full 100-component library, broad cinematic expansion, Bengali recognition-q
 ## Current follow-up
 
 Implemented exact PCM duration handling, enhanced narration/layered SFX/outro, licensed reference images, documentary rendering, source credits and layer inspection. Actual Bengali recognition has been exercised; broader accuracy review remains open. The user's complete recording has now been exported at QHD in both orientations, inspected through actual rendered frames, and passed all technical checks. See PROGRESS.md for the project/job identifiers and remaining broader acceptance work.
+
+
+## Completion follow-up - 2026-12-15
+
+- Completed implementations for all 100 catalog IDs, including procedural devices and specialized technical scenes.
+- Passed 1,200 long-text renders across all six themes and both orientations. Follow-up portrait safe-area and card-layout regression sweeps are recorded separately after the final layout adjustment.
+- Completed local source/claim review, uncertain-caption inspection, scene graphic selection and spoken Bengali technical aliases.
+- Passed a 12-minute mechanical export/full-decode/timing stress test with synthetic audio; this does not establish long-recording speech accuracy.
+- The supplied recording has been regenerated with 32 image shots and 14 animated cutaways; both QHD exports and browser players passed.
+- Independent clean-Windows setup verification and broader human speech/factual review remain external acceptance checks; no such result is claimed from this machine.
+
+
+The locally runnable feature work is complete. Final regression: 55 backend tests, eight renderer tests and TypeScript pass. Independent clean-machine, literal window-X interaction and broader human editorial/speech review are unverified external checks, not claimed successes. The blocked legacy cleanup remains documented rather than bypassed.

@@ -7,6 +7,17 @@ from .matching import match_tokens
 
 TECH = re.compile(r'\b(?:AI|LLM|API|DNS|HTTP|TCP|GPU|CPU|RAM|SQL|Flutter|Dart|Python|JavaScript|Docker|Kubernetes|Git|Linux|Windows|Transformer|Internet|Web|React|Cloud|DevOps)\b',re.I)
 STOPWORDS={'the','and','for','with','that','this','when','from','into','your','then','are','was','has','একটি','এবং','জন্য','যখন','তখন','করে'}
+_SPOKEN_TECH={
+ 'dns':['ডিএনএস'],'http':['এইচটিটিপি'],'https':['এইচটিটিপিএস'],
+ 'html':['এইচটিএমএল'],'css':['সিএসএস'],'javascript':['জাভাস্ক্রিপ্ট'],
+ 'google':['গুগল'],'com':['কম'],'enter':['এন্টার','ইন্টার'],
+ 'ip':['আইপি'],'address':['অ্যাড্রেস'],'domain':['ডোমেইন','ডোমেন'],
+ 'name':['নেম'],'system':['সিস্টেম'],'request':['রিকোয়েস্ট'],
+ 'response':['রেসপন্স','রেসপন্স'],'database':['ডেটাবেস','ডাটাবেস'],
+ 'server':['সার্ভার'],'browser':['ব্রাউজার'],'packet':['প্যাকেট'],
+ 'router':['রাউটার'],'cache':['ক্যাশ'],'memory':['মেমরি'],
+ 'cpu':['সিপিইউ'],'gpu':['জিপিইউ'],'web':['ওয়েব'],'network':['নেটওয়ার্ক']}
+_ALIASES={unicodedata.normalize('NFC',spelling):name for name,spellings in _SPOKEN_TECH.items() for spelling in spellings}
 
 def normalize(text: str) -> str:
     return unicodedata.normalize('NFC',text).replace('\ufeff','').strip()
@@ -36,7 +47,12 @@ def align(script: str, words: list[dict], duration: float) -> dict:
     recognized=[]; word_indices=[]
     for i,w in enumerate(words):
         for token in tokens(w['text']):recognized.append(token);word_indices.append(i)
+    raw_source=source;raw_recognized=recognized
+    source=[_ALIASES.get(token,token) for token in source]
+    recognized=[_ALIASES.get(token,token) for token in recognized]
     token_matches,uncertain=match_tokens(source,recognized)
+    aliases={i for i,j in token_matches.items() if raw_source[i]!=raw_recognized[j] and (raw_source[i]!=source[i] or raw_recognized[j]!=recognized[j])}
+    uncertain|=aliases  # Phonetic equivalence helps anchors but never becomes exact word timing.
     matches={i:word_indices[j] for i,j in token_matches.items()}
     per_sentence=[[matches[j] for j in indices if j in matches] for indices in ranges]
     weighted=[max(1,len(indices)) for indices in ranges]
@@ -69,7 +85,7 @@ def align(script: str, words: list[dict], duration: float) -> dict:
         if confidence<.7:warnings.append(f'Sentence {i+1}: approximate timing, alignment confidence {confidence:.2f}')
     return {'duration_seconds':duration,'captions':[c.model_dump() for c in captions],
             'confidence':sum(.69 if i in uncertain else 1 for i in matches)/max(1,len(source)),
-            'method':'sparse-anchors-bounded-local','uncertain_tokens':len(uncertain),'unmatched_script_tokens':len(source)-len(matches),
+            'method':'sparse-anchors-bounded-local','alias_matched_tokens':len(aliases),'uncertain_tokens':len(uncertain),'unmatched_script_tokens':len(source)-len(matches),
             'extra_transcript_tokens':len(recognized)-len(matches),'warnings':warnings}
 
 def group_captions(captions: list[Caption], limit: int = 72) -> list[Caption]:

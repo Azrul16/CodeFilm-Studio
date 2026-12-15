@@ -148,6 +148,7 @@ def attach(story:Storyboard,collected:dict,directory:Path) -> None:
     destination=ROOT/'renderer/public/jobs'/story.project_id/'evidence';destination.mkdir(parents=True,exist_ok=True)
     previous=[]
     for index,scene in enumerate(story.scenes):
+        if scene.purpose=='manual_graphic':continue
         choices={title for title,_ in topics(scene.narration)}
         candidates=[a for a in collected.get('assets',[]) if a['topic'] in choices]
         if not candidates and not choices:candidates=previous

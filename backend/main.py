@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 import zipfile
+from typing import Literal
 from urllib.parse import urlparse
 from fastapi import FastAPI,HTTPException,UploadFile,File,Form,Request
 from fastapi.responses import FileResponse,StreamingResponse,JSONResponse
@@ -122,7 +123,7 @@ def details(pid:str):
         project['jobs']=[dict(r) for r in connection.execute('SELECT * FROM jobs WHERE project_id=? ORDER BY created DESC',(pid,))]
         project['artifacts']=[dict(r) for r in connection.execute('SELECT id,name,kind FROM artifacts WHERE project_id=?',(pid,))]
     project['storyboard']=db.read_json(base/'storyboard/scenes.json');project['sources']=db.read_json(base/'research/sources.json')
-    project['timeline']=db.read_json(base/'storyboard/edit-timeline.json');project['image_credits']=db.read_json(base/'output/image-credits.json');return project
+    project['timeline']=db.read_json(base/'storyboard/edit-timeline.json');project['image_credits']=db.read_json(base/'output/image-credits.json');project['review']=db.read_json(base/'output/review.json');return project
 
 async def upload(file:UploadFile,path:Path,limit:int):
     temporary=path.with_suffix(path.suffix+'.upload');count=0
@@ -239,6 +240,7 @@ def subtitles(pid:str):_,base=get_project(pid);return db.read_json(base/'transcr
 
 class SceneEdit(Strict):
     visual:Visual|None=None
+    mode:Literal['auto','motion']='auto'
 
 @app.post('/api/v1/projects/{pid}/scenes/{scene_id}/regenerate')
 def regenerate(pid:str,scene_id:str,edit:SceneEdit|None=None):
@@ -249,7 +251,7 @@ def regenerate(pid:str,scene_id:str,edit:SceneEdit|None=None):
     if not scene:raise HTTPException(404,'Scene not found')
     from .director import fallback_visual
     visual=edit.visual if edit and edit.visual else fallback_visual(scene['narration'])
-    overrides=db.read_json(base/'storyboard/overrides.json',{});overrides[scene_id]=visual.model_dump();db.write_json(base/'storyboard/overrides.json',overrides)
+    overrides=db.read_json(base/'storyboard/overrides.json',{});overrides[scene_id]={'visual':visual.model_dump(),'mode':edit.mode if edit else 'auto'};db.write_json(base/'storyboard/overrides.json',overrides)
     return enqueue(pid)
 
 @app.post('/api/v1/projects/{pid}/open-output')
@@ -279,7 +281,7 @@ class ModelDownload(Strict):
 @app.post('/api/v1/models/download')
 def download_model(value:ModelDownload):
     from .model_download import ALLOWED
-    if value.model not in ALLOWED:raise HTTPException(422,'Choose base, small, qwen3:4b or qwen3:1.7b')
+    if value.model not in ALLOWED:raise HTTPException(422,'Choose base, small, bengali-ctc, qwen3:4b or qwen3:1.7b')
     if value.model.startswith('qwen3') and not system()['ollama']:raise HTTPException(409,'Start the project standalone Ollama with start.bat first')
     project=create_project(NewProject(name=f'Install model: {value.model}'));jid=db.identifier();time=db.now()
     with db.connect() as connection:connection.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?,?)',(jid,project['id'],'queued','model_download',0,None,time,time,json.dumps({'kind':'model_download','model':value.model})))

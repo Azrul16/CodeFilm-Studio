@@ -1,5 +1,6 @@
 """Sequential, durable production stages. Checkpoints are content-addressed."""
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -16,9 +17,10 @@ from .quality import validate
 from .evidence import collect as collect_evidence,attach as attach_evidence
 from .editing import edit_timeline
 from .documentary import compose as compose_documentary
+from .review import review
 
 AUDIO_VERSION=3
-DIRECTOR_VERSION=4
+DIRECTOR_VERSION=6
 RENDERER_VERSION=3
 
 def execute(job_id:str):
@@ -52,7 +54,9 @@ def execute(job_id:str):
     stage('transcription')
     transcript_path=base/'transcript/transcript.json'
     model=settings.whisper_model
-    if model=='auto':model='bengali-ctc' if 'bn' in analysis['languages'] and (ROOT/'models/bengali-indicconformer/indicconformer-bn.int8.onnx').exists() else 'base'
+    if model=='auto':
+        bengali=len(re.findall('[\u0980-\u09ff]',script))>len(re.findall('[A-Za-z]',script))
+        model='bengali-ctc' if bengali and (ROOT/'models/bengali-indicconformer/indicconformer-bn.int8.onnx').exists() else 'base'
     def speech():
         if not settings.transcription:return {'words':[],'warnings':['Transcription disabled: sentence timings are approximate.']}
         def line(value):
@@ -84,7 +88,9 @@ def execute(job_id:str):
     story=Storyboard.model_validate(checkpoint('storyboard',plan_key,planning))
     overrides=db.read_json(base/'storyboard/overrides.json',{})
     for scene in story.scenes:
-        if scene.id in overrides:scene.visual=Visual.model_validate(overrides[scene.id])
+        if scene.id in overrides:
+            override=overrides[scene.id];scene.visual=Visual.model_validate(override.get('visual',override))
+            if override.get('mode')=='motion':scene.purpose='manual_graphic'
     story.captions=group_captions(story.captions);story.warnings+=sources['warnings']
     attach_evidence(story,evidence,base/'research/evidence')
     db.write_json(base/'storyboard/scenes.json',story.model_dump());db.artifact(pid,base/'storyboard/scenes.json','storyboard')
@@ -96,9 +102,11 @@ def execute(job_id:str):
     timeline=edit_timeline(story,settings,db.read_json(base/'audio/audio-cues.json',[]))
     db.write_json(base/'storyboard/edit-timeline.json',timeline);db.artifact(pid,base/'storyboard/edit-timeline.json','timeline')
     db.write_json(base/'output/image-credits.json',evidence);db.artifact(pid,base/'output/image-credits.json','credits')
+    review_report=review(script,sources['sources']+evidence['sources'],[c.model_dump() for c in story.captions])
+    db.write_json(base/'output/review.json',review_report);db.artifact(pid,base/'output/review.json','review')
     for asset in evidence['assets']:db.artifact(pid,base/'research/evidence'/asset['file'],'reference_image')
     renderer_sources=[(str(p.relative_to(ROOT/'renderer')),db.fingerprint(p)) for p in sorted((ROOT/'renderer/src').glob('**/*')) if p.suffix in ('.ts','.tsx','.css')]
-    renderer_sources.extend((p.name,db.fingerprint(p)) for p in (ROOT/'backend/documentary.py',ROOT/'backend/rendering.py'))
+    renderer_sources.extend((p.name,db.fingerprint(p)) for p in (ROOT/'backend/documentary.py',ROOT/'backend/rendering.py',ROOT/'backend/editing.py',ROOT/'renderer/contracts/themes.json'))
     shared_render_key=db.fingerprint(story.model_dump(),settings.model_dump(),base/'audio/final-mix.wav',renderer_sources,RENDERER_VERSION)
     reports=[]
     documentary=settings.visual_mode=='documentary' and any(scene.evidence for scene in story.scenes)
@@ -123,7 +131,7 @@ def execute(job_id:str):
         if not previous or previous['key']!=render_key or not final.exists():
             stage(f'{orientation}_render')
             intermediate=base/'generated'/f'{orientation}-silent.mp4'
-            progress=lambda **data:stage(f'{orientation}_{"bundle" if data.get("stage")=="bundle" else "render"}',data.get('percent',0),rendered=data.get('rendered',0),total=story.duration_frames)
+            progress=lambda **data:stage(f'{orientation}_'+{'bundle':'bundle','technical_frames':'technical_animation'}.get(data.get('stage'),'render'),data.get('percent',0),rendered=data.get('rendered',0),total=data.get('total',story.duration_frames))
             subtitles_file=None
             if documentary:
                 subtitles_file=compose_documentary(story,orientation,resolution,intermediate,runner,settings,progress)

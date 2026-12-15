@@ -1,4 +1,5 @@
-const ids=new Set(['title','network','dns','api','neural','tokens','attention','code','terminal','git','stack','pipeline','cluster','database','cache','timeline','bar','line','donut','comparison','hardware','architecture','flowchart','document']);
+import fs from 'node:fs';
+const ids=new Set(JSON.parse(fs.readFileSync(new URL('../contracts/registry.json',import.meta.url),'utf8')).components.map(c=>c.id));
 export function validateStoryboard(story){
  if(story.schema_version!==1||![24,30,60].includes(story.fps)||!Number.isInteger(story.duration_frames)||story.duration_frames<1||!Array.isArray(story.scenes)||!story.scenes.length)throw new Error('Invalid storyboard metadata');
  let cursor=0;const seen=new Set();

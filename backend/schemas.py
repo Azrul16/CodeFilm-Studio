@@ -3,10 +3,11 @@ from typing import Literal
 import math
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-COMPONENTS = ('title','network','dns','api','neural','tokens','attention','code','terminal','git','stack',
-              'pipeline','cluster','database','cache','timeline','bar','line','donut','comparison','hardware',
-              'architecture','flowchart','document')
+import json
+from pathlib import Path
+COMPONENTS = tuple(c['id'] for c in json.loads((Path(__file__).resolve().parents[1]/'renderer/contracts/registry.json').read_text(encoding='utf8'))['components'])
 THEMES = ('cinematic-tech','minimal','futuristic','educational','warm','light')
+NUMERIC_COMPONENTS=('bar','line','donut','counter','vertical_bar','pie','ranking','benchmark','percentage','progress','probability','loss')
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
@@ -51,7 +52,7 @@ class VisualProps(Strict):
         return self
 
 class Visual(Strict):
-    component: Literal['title','network','dns','api','neural','tokens','attention','code','terminal','git','stack','pipeline','cluster','database','cache','timeline','bar','line','donut','comparison','hardware','architecture','flowchart','document']
+    component: Literal[COMPONENTS]
     props: VisualProps
     @model_validator(mode='after')
     def meaningful(self):
@@ -59,9 +60,18 @@ class Visual(Strict):
         minimum=3 if self.component in ('dns','api') else 2
         if self.component in graph_types and len(self.props.labels)<minimum:
             raise ValueError(f'{self.component} needs at least {minimum} meaningful labels')
-        if self.component in ('bar','line','donut') and not self.props.values:
+        if self.component in NUMERIC_COMPONENTS and not self.props.values:
             raise ValueError('Charts need explicit values; the director cannot invent a benchmark')
-        if self.component in ('code','terminal') and not self.props.code.strip():
+        if self.component in ('vertical_bar','pie','ranking','benchmark','probability','loss') and any(v<0 for v in self.props.values):
+            raise ValueError('This graphic requires nonnegative supplied values')
+        if self.component in ('bar','vertical_bar','pie','ranking','benchmark','probability') and len(self.props.values)>6:
+            raise ValueError('This graphic supports up to six values; use a line chart for longer series')
+        if self.component=='bar' and any(v<0 for v in self.props.values):raise ValueError('Horizontal bars require nonnegative values')
+        if self.component in ('percentage','progress','donut') and not 0<=self.props.values[0]<=100:
+            raise ValueError('Percentages must be between zero and 100')
+        if self.component in ('pie','probability') and sum(self.props.values)<=0:
+            raise ValueError('A distribution requires a positive total')
+        if self.component in ('code','terminal','code_typing','syntax','execution','code_transform','debugging') and not self.props.code.strip():
             raise ValueError('Code/terminal visuals need source content')
         return self
 

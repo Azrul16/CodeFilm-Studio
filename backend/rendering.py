@@ -41,7 +41,7 @@ def mux(video:Path,audio:Path,out:Path,runner:Runner,subtitles:Path|None=None) -
         filters=f'tpad=stop_mode=clone:stop={missing},'+filters
     if subtitles:
         relative=subtitles.resolve().relative_to(ROOT).as_posix()
-        filters+=f",ass=filename='{relative}':fontsdir='assets/fonts'"
+        filters+=f",ass=filename='{relative}':fontsdir='renderer/public/fonts'"
     finish=['-vf',filters,'-pix_fmt','yuv420p','-color_range','tv','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',str(partial)]
     try:
         runner.run([binary('ffmpeg'),'-v','error','-f','lavfi','-i','color=s=640x360:d=0.1','-c:v','h264_nvenc','-f','null','-'],timeout=30)

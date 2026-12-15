@@ -13,3 +13,9 @@ def test_charts_and_code_require_real_content():
 
 def test_short_unknown_concept_uses_title_instead_of_empty_diagram():
     assert fallback_visual('Hi.').component=='title'
+
+def test_abstract_narration_does_not_turn_stopwords_into_a_flowchart():
+    visual=fallback_visual('মাত্র কয়েক মুহূর্তের মধ্যেই শুরু হয় এক অসাধারণ যাত্রা।')
+    assert visual.component=='title'
+    assert visual.props.labels==[visual.props.title]
+    assert fallback_visual('যোগাযোগের জন্য একটি IP Address প্রয়োজন।').component=='network'

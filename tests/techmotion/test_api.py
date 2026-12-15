@@ -20,6 +20,19 @@ def audio():
     with wave.open(data,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(b'\0\0'*1600)
     return data.getvalue()
 
+def test_scene_picker_saves_validated_motion_override(client):
+    from backend import storage
+    project=client.post('/api/v1/projects',json={'name':'Graphic picker'}).json();pid=project['id']
+    assert client.post(f'/api/v1/projects/{pid}/script',data={'text':'A measured value is 23.'}).status_code==200
+    assert client.post(f'/api/v1/projects/{pid}/voiceover',files={'file':('voice.wav',audio(),'audio/wav')}).status_code==200
+    base=storage.project_dir(pid)
+    storage.write_json(base/'storyboard/scenes.json',{'scenes':[{'id':'scene_001','narration':'A measured value is 23.'}]})
+    response=client.post(f'/api/v1/projects/{pid}/scenes/scene_001/regenerate',json={'mode':'motion','visual':{'component':'counter','props':{'title':'Measured value','values':[23]}}})
+    assert response.status_code==200
+    saved=storage.read_json(base/'storyboard/overrides.json')['scene_001']
+    assert saved['mode']=='motion' and saved['visual']['component']=='counter'
+    assert saved['visual']['props']['values']==[23]
+
 def test_project_upload_queue_cancel_retry(client):
     p=client.post('/api/v1/projects',json={'name':'বাংলা API'});assert p.status_code==200
     pid=p.json()['id']

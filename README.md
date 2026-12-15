@@ -26,13 +26,16 @@ Close the application before setup or rebuilding. Keep the EXE beside `.venv`, `
 .venv\Scripts\python.exe scripts/test_launcher.py terminate
 ```
 
-Current scope: 24 graphics templates, local Whisper/Qwen3, automatic Bengali CTC recognition, licensed reference-image searches, persistent jobs and recovery. The 100-template expansion and broad language-quality review remain open. See [PROGRESS.md](PROGRESS.md) and [LICENSES.md](LICENSES.md).
+Current scope: 100 registered graphics, local Whisper/Qwen3, automatic Bengali CTC recognition, licensed reference-image searches, persistent jobs and recovery. The graphics cover all 100 catalog targets; fresh-machine validation and broader speech-quality review remain open. See [PROGRESS.md](PROGRESS.md) and [LICENSES.md](LICENSES.md).
 
 Unused legacy folders are backed up in ignored `.cache/legacy` because automatic approval review blocked recursive deletion without a detailed reason. They are not used by the app. Personal media and saved exports remain in their original folders and are ignored by Git.
 
 
 Faceless documentary mode searches Wikimedia Commons for relevant licensed images, downloads them locally, and records image credits plus available primary-source excerpts. Labeled AI-generated imagery is excluded. Review the source links: an image alone does not verify a narration claim. Offline mode reuses cached images.
 
-Audio controls include adaptive noise reduction, voice enhancement, de-essing, sparse scene-based sound effects, ducking under narration and a short outro. The full voice recording stays continuous. The project view shows the visual/audio layers and downloadable timeline JSON. Documentary exports use short cached FFmpeg image shots; motion mode uses Remotion.
+Audio controls include adaptive noise reduction, voice enhancement, de-essing, sparse scene-based sound effects, ducking under narration and a short outro. The full voice recording stays continuous. The project view shows the visual/audio layers and downloadable timeline JSON. Documentary exports alternate cached FFmpeg image shots with actual Remotion technical animations. Motion mode uses Remotion throughout.
 
 Auto speech recognition uses the local Bengali IndicConformer model for Bengali scripts and Whisper base for English. Explicit Whisper base/small remains available. Bengali technical English terms and uncertain caption timings need review. Exact decoded PCM timing controls video length, avoiding inaccurate AAC duration estimates.
+
+
+The scene cards include a graphic picker with validated properties. Numeric graphics require supplied values; they cannot fabricate benchmarks. A local review report flags contextual quantity differences, missing references and approximate caption groups. These are editorial review aids, not automatic factual certification. The render catalog is available after validation at `output/components/index.html`.

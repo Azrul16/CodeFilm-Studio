@@ -6,7 +6,7 @@ import httpx
 import psutil
 from pydantic import Field
 from .config import OLLAMA_URL
-from .schemas import Strict,Visual,VisualProps,Scene,Storyboard,Caption,Settings,frames
+from .schemas import Strict,Visual,VisualProps,Scene,Storyboard,Caption,Settings,frames,NUMERIC_COMPONENTS
 from .text import analyze
 from .storage import write_json
 
@@ -22,7 +22,16 @@ def direction_schema(count:int) -> dict:
     props['properties']['labels']['items'].update(minLength=1,maxLength=80)
     return schema
 
-RULES=[(r'DNS|domain|ডোমেইন','dns',['Browser','DNS resolver','IP address']),
+RULES=[(r'সঙ্গে থাকুন|call.to.action|subscribe','conclusion',[]),
+ (r'load balanc|লোড ব্যালান্স','load_balancer',['Requests','Balancer','Instances']),
+ (r'WebSocket','websocket',['Client','Server','Messages']),
+ (r'HTTP.*(?:lifecycle|জীবনচক্র)|TLS|handshake','http_lifecycle',['DNS','Connect','TLS','Request','Response','Render']),
+ (r'Docker|container|কন্টেইনার','container',['Application','Dependencies','Host kernel']),
+ (r'RAM|মেমোরি মডিউল','ram',['Memory','Chips','Contacts']),
+ (r'GPU|গ্রাফিক্স প্রসেসর','gpu',['Parallel blocks','Memory','Interconnect']),
+ (r'server rack|সার্ভার র‍্যাক','server_rack',['Servers','Network','Storage']),
+ (r'widget|উইজেট','widget_tree',['Root','Layout','State','Text','Button','View']),
+ (r'DNS|domain|ডোমেইন','dns',['Browser','DNS resolver','IP address']),
  (r'API|HTTP|request|অনুরোধ','api',['Client','API endpoint','Response']),
  (r'neural|নিউরাল|training|প্রশিক্ষণ','neural',['Input','Hidden layer','Output']),
  (r'attention|অ্যাটেনশন','attention',['Query','Key','Value']),
@@ -34,17 +43,21 @@ RULES=[(r'DNS|domain|ডোমেইন','dns',['Browser','DNS resolver','IP add
  (r'Git|commit|branch','git',['main','commit','feature']),
  (r'function|stack|ফাংশন','stack',['Call','Execute','Return']),
  (r'Flutter|widget|architecture|স্তর','architecture',['Interface','Logic','Storage']),
- (r'network|Internet|নেটওয়ার্ক|ইন্টারনেট','network',['Device','Router','Server'])]
+ (r'browser|ব্রাউজার|HTML|CSS','app_interface',['Page','Content','Layout']),
+ (r'JavaScript|জাভাস্ক্রিপ্ট','function_call',['Input','Function','Result']),
+ (r'network|Internet|নেটওয়ার্ক|ইন্টারনেট','network',['Device','Router','Server']),
+ (r'IP\s+Address|server|সার্ভার','network',['Device','IP address','Server'])]
 
 def fallback_visual(text:str) -> Visual:
     facts=analyze(text)
-    component='flowchart';labels=facts['entities'][:4] or facts['keywords'][:3]
+    component='title';labels=[]
     for pattern,kind,defaults in RULES:
         if re.search(pattern,text,re.I):component=kind;labels=defaults or text.split()[:8];break
     if facts['code_blocks']:component='code'
     elif facts['chronological'] and len(re.findall(r'\b(?:19|20)\d{2}\b',text))>=2:
         component='timeline';labels=re.findall(r'\b(?:19|20)\d{2}\b',text)
     title=' · '.join(facts['entities'][:3]) or ' '.join(text.split()[:6])
+    if component=='title':labels=[title]
     if component=='flowchart' and len(labels)<2:component='title';labels=[title]
     return Visual(component=component,props=VisualProps(title=title[:120],labels=[s[:70] for s in labels[:6]],code=(facts['code_blocks'] or [''])[0][:2400],note=''))
 
@@ -84,8 +97,8 @@ def direct(project_id:str,script:str,alignment:dict,settings:Settings,duration:f
                             generated_text=' '.join([visual.props.title,*visual.props.labels,visual.props.note])
                             introduced={entity.casefold() for entity in analyze(generated_text)['entities']}-source_entities
                             if introduced:raise ValueError('Visual introduced unsupported named technologies: '+', '.join(sorted(introduced))+'. Stay within the supplied narration topic.')
-                            if visual.component in ('bar','line','donut'):
-                                numbers=[float(n) for n in re.findall(r'\d+(?:\.\d+)?',cap.text)]
+                            if visual.component in NUMERIC_COMPONENTS:
+                                numbers=[float(n) for n in re.findall(r'[-+]?\d+(?:\.\d+)?',cap.text)]
                                 if any(value not in numbers for value in visual.props.values):raise ValueError('Chart value is not grounded in narration')
                         selected=candidate;break
                     except (httpx.HTTPError,ValueError,KeyError) as exc:

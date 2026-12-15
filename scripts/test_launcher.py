@@ -18,7 +18,9 @@ def alive(record):
 
 def main():
     if os.name!='nt':raise RuntimeError('This integration test requires Windows')
-    startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
+    mode=sys.argv[1] if len(sys.argv)>1 else 'break'
+    if mode not in ('break','terminate','close'):raise ValueError('Choose break, terminate or close')
+    startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=4 if mode=='close' else 0
     sentinel=subprocess.Popen([sys.executable,'-c','import time;time.sleep(120)'],creationflags=subprocess.CREATE_NO_WINDOW)
     console=None
     try:
@@ -37,7 +39,6 @@ def main():
         if '--render' in sys.argv:
             subprocess.run([sys.executable,str(ROOT/'scripts/e2e.py'),'--resolution','720'],cwd=ROOT,check=True,timeout=1200)
             subprocess.run([str(ROOT/'.runtime/node/node.exe'),str(ROOT/'renderer/scripts/browser-check.mjs')],cwd=ROOT,check=True,timeout=120)
-        mode=sys.argv[1] if len(sys.argv)>1 else 'break'
         if mode=='terminate':
             owners=[p for p in psutil.Process(console.pid).children(recursive=True) if Path(p.exe())==ROOT/'CodeFilm Studio.exe']
             assert len(owners)==1,'Expected one frozen console owner'
@@ -51,9 +52,16 @@ k.AttachConsole.argtypes=[wintypes.DWORD]
 assert k.AttachConsole(int(sys.argv[1]))
 k.GetConsoleWindow.restype=wintypes.HWND
 k.SetConsoleCtrlHandler(None,True)
-assert k.GenerateConsoleCtrlEvent(1,0)
+if sys.argv[2]=='close':
+    window=k.GetConsoleWindow()
+    assert window,'No target console window is available'
+    user=ctypes.WinDLL('user32',use_last_error=True)
+    user.PostMessageW.argtypes=[wintypes.HWND,wintypes.UINT,wintypes.WPARAM,wintypes.LPARAM]
+    assert user.PostMessageW(window,0x0010,0,0)
+else:
+    assert k.GenerateConsoleCtrlEvent(1,0)
 '''
-            helper=subprocess.Popen([sys.executable,'-c',close_code,str(console.pid)],creationflags=subprocess.CREATE_NO_WINDOW)
+            helper=subprocess.Popen([sys.executable,'-c',close_code,str(console.pid),mode],creationflags=subprocess.CREATE_NO_WINDOW)
             try:helper.wait(timeout=10)
             except subprocess.TimeoutExpired:helper.kill();raise
         console.wait(timeout=20)

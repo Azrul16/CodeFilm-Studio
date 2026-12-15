@@ -29,14 +29,21 @@ try{
  if(completed){
   await evaluate(`detail(${JSON.stringify(completed)})`);
   if(process.argv[2]){
-   const layers=await evaluate("({tracks:document.querySelectorAll('.edit-track').length,credits:document.querySelectorAll('#image-credits a').length,overflow:document.documentElement.scrollWidth>innerWidth+1})");
-   if(layers.tracks!==8||!layers.credits||layers.overflow)throw new Error('Evidence timeline UI failed: '+JSON.stringify(layers));
+   const layers=await evaluate("({tracks:document.querySelectorAll('.edit-track').length,credits:document.querySelectorAll('#image-credits a').length,graphics:document.querySelector('#scene-cards select')?.options.length,claims:document.querySelectorAll('.review-claim').length,overflow:document.documentElement.scrollWidth>innerWidth+1})");
+   if(layers.tracks!==8||!layers.credits||!layers.claims||layers.graphics!==100||layers.overflow)throw new Error('Evidence timeline UI failed: '+JSON.stringify(layers));
   }
-  for(let i=0;i<50;i++){if(await evaluate("document.querySelector('#artifacts video')?.readyState>=2"))break;await new Promise(r=>setTimeout(r,200))}
-  await evaluate("document.querySelector('#artifacts video').play()");await new Promise(r=>setTimeout(r,700));
-  playback=await evaluate("document.querySelector('#artifacts video').currentTime>0");
-  await evaluate("document.querySelector('#artifacts video').pause()");
-  if(!playback)throw new Error('Exported video failed browser playback');
+  const count=await evaluate("document.querySelectorAll('#artifacts video').length");
+  if(!count)throw new Error('No completed videos available');
+  for(let index=0;index<count;index++){
+   const selector=`document.querySelectorAll('#artifacts video')[${index}]`;
+   await evaluate(selector+'.play()');
+   playback=false;
+   for(let i=0;i<40;i++){playback=await evaluate(selector+'.currentTime>.2');if(playback)break;await new Promise(r=>setTimeout(r,200))}
+   if(!playback)console.error(await evaluate(`(()=>{const v=${selector};return {index:${index},time:v.currentTime,ready:v.readyState,network:v.networkState,paused:v.paused,error:v.error?.message,buffered:v.buffered.length?v.buffered.end(v.buffered.length-1):0}})()`));
+   await evaluate(selector+'.pause()');
+   if(!playback)throw new Error('Exported video '+index+' failed browser playback');
+  }
+  console.log(JSON.stringify({videos_checked:count}));
  }
  if(errors.length)throw new Error(JSON.stringify(errors));
  console.log(JSON.stringify({passed:true,state,mobile_overflow:false,export_playback:playback,page_errors:errors}));

@@ -1,4 +1,5 @@
-export type ComponentId = 'title'|'network'|'dns'|'api'|'neural'|'tokens'|'attention'|'code'|'terminal'|'git'|'stack'|'pipeline'|'cluster'|'database'|'cache'|'timeline'|'bar'|'line'|'donut'|'comparison'|'hardware'|'architecture'|'flowchart'|'document';
+import {registry} from './registry';
+export type ComponentId = typeof registry[number];
 export type VisualProps = {title:string;labels:string[];values:number[];code:string;note:string};
 export type Visual = {component:ComponentId;props:VisualProps};
 export type EvidenceImage={asset:string;title:string;source_url:string;source_title:string;license:string;license_url:string;author:string;caption:string;reference_url:string;reference_excerpt:string;claim_status:'reference_only'|'verbatim_source'};

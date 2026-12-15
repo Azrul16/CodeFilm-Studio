@@ -22,9 +22,10 @@ try{
  const layoutErrors=[];
  const common={serveUrl,composition,inputProps,browserExecutable,puppeteerInstance:browser,logLevel:'error',timeoutInMilliseconds:120000,onBrowserLog:log=>{if(log.text.startsWith('TECHMOTION_LAYOUT ')){const report=JSON.parse(log.text.slice(18));if(report.errors.length)layoutErrors.push(report);emit({stage:'layout',...report})}}};
  const partial=request.output+'.partial.'+(request.still?'png':'mp4');
- if(request.frames){for(const item of request.frames){await renderStill({...common,output:item.output,frame:item.frame,imageFormat:'png',scale:request.scale??1,cancelSignal});emit({stage:'preview_frame',frame:item.frame,output:item.output})}emit({stage:'complete'});}
+ if(request.segments){for(const item of request.segments){const part=item.output+'.partial.mp4';await renderMedia({...common,outputLocation:part,frameRange:[item.start_frame,item.end_frame-1],codec:'h264',pixelFormat:'yuv420p',crf:19,concurrency:1,scale:request.scale??1,muted:true,cancelSignal,onProgress:p=>emit({stage:'frames',rendered:p.renderedFrames,total:item.end_frame-item.start_frame,percent:p.progress*100})});if(layoutErrors.length)throw new Error('Layout overflow: '+JSON.stringify(layoutErrors));fs.renameSync(part,item.output);emit({stage:'segment_complete',output:item.output})}}
+ else if(request.frames){for(const item of request.frames){await renderStill({...common,output:item.output,frame:item.frame,imageFormat:'png',scale:request.scale??1,cancelSignal});emit({stage:'preview_frame',frame:item.frame,output:item.output})}emit({stage:'complete'});}
  else if(request.still){await renderStill({...common,output:partial,frame:Math.min(composition.durationInFrames-1,request.frame??30),imageFormat:'png',scale:request.scale??1,cancelSignal})}
  else {await renderMedia({...common,outputLocation:partial,codec:'h264',pixelFormat:'yuv420p',crf:19,concurrency:1,scale:request.scale??1,muted:true,cancelSignal,onProgress:p=>emit({stage:'frames',rendered:p.renderedFrames,encoded:p.encodedFrames,total:composition.durationInFrames,percent:p.progress*100})})}
  if(layoutErrors.length)throw new Error('Layout overflow: '+JSON.stringify(layoutErrors));
- if(!request.frames){fs.renameSync(partial,request.output);emit({stage:'complete',output:request.output});}
+ if(!request.frames&&!request.segments){fs.renameSync(partial,request.output);emit({stage:'complete',output:request.output});}
 }catch(error){console.error(error.stack??String(error));process.exitCode=1}finally{clearInterval(check);if(browser)await browser.close({silent:true})}
