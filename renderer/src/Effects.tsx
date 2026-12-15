@@ -1,0 +1,4 @@
+import {AbsoluteFill,useCurrentFrame} from 'remotion';
+import type {Theme} from './themes';
+import {seeded} from './themes';
+export function Effects({theme,seed}:{theme:Theme;seed:number}){const f=useCurrentFrame();return <AbsoluteFill style={{pointerEvents:'none',overflow:'hidden'}}><AbsoluteFill style={{background:`radial-gradient(ellipse at ${40+Math.sin(f/180)*15}% 25%, ${theme.accent}09,transparent 60%)`}}/>{Array.from({length:18},(_,i)=><div key={i} style={{position:'absolute',left:`${seeded(seed,i)*100}%`,top:`${(seeded(seed,i+100)*100-f*.015+10000)%100}%`,width:i%4===0?3:1,height:i%4===0?3:1,background:theme.accent,opacity:.08+seeded(seed,i+200)*.18,borderRadius:'50%'}}/>)}<AbsoluteFill style={{backgroundImage:'repeating-linear-gradient(0deg,transparent,transparent 3px,#00000005 4px)',mixBlendMode:'multiply'}}/></AbsoluteFill>}

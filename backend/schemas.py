@@ -1,0 +1,146 @@
+"""Versioned boundary schemas: model output is data, never executable code."""
+from typing import Literal
+import math
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+COMPONENTS = ('title','network','dns','api','neural','tokens','attention','code','terminal','git','stack',
+              'pipeline','cluster','database','cache','timeline','bar','line','donut','comparison','hardware',
+              'architecture','flowchart','document')
+THEMES = ('cinematic-tech','minimal','futuristic','educational','warm','light')
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+
+class Settings(Strict):
+    resolution: Literal[720,1080,1440] = 1440
+    fps: Literal[24,30,60] = 30
+    outputs: list[Literal['youtube','facebook']] = Field(default_factory=lambda:['youtube','facebook'],min_length=1,max_length=2)
+    theme: Literal['cinematic-tech','minimal','futuristic','educational','warm','light'] = 'cinematic-tech'
+    research: bool = False
+    image_search: bool = True
+    visual_mode: Literal['documentary','motion'] = 'documentary'
+    offline: bool = False
+    captions: bool = True
+    music: bool = False
+    sfx: bool = True
+    model: Literal['qwen3:4b','qwen3:1.7b'] = 'qwen3:4b'
+    whisper_model: Literal['auto','base','small'] = 'auto'
+    transcription: bool = True
+    ai: bool = True
+    portrait_safe_bottom: float = Field(default=.18,ge=.12,le=.3)
+    noise_reduction: bool = True
+    noise_strength: Literal['low','medium','strong'] = 'medium'
+    enhance_voice: bool = True
+    outro: bool = True
+    deess: bool = True
+    loudness: float = Field(default=-14,ge=-24,le=-12)
+    peak: float = Field(default=-1,ge=-3,le=-1)
+
+class VisualProps(Strict):
+    title: str = Field(min_length=1,max_length=140)
+    labels: list[str] = Field(default_factory=list,max_length=12)
+    values: list[float] = Field(default_factory=list,max_length=12)
+    code: str = Field(default='',max_length=2400)
+    note: str = Field(default='',max_length=220)
+    @model_validator(mode='after')
+    def lengths(self):
+        if not self.title.strip() or any(not x.strip() for x in self.labels):
+            raise ValueError('Titles and supplied labels must contain visible text')
+        if any(len(x)>80 for x in self.labels):
+            raise ValueError('Labels must fit the layout (80 characters maximum)')
+        return self
+
+class Visual(Strict):
+    component: Literal['title','network','dns','api','neural','tokens','attention','code','terminal','git','stack','pipeline','cluster','database','cache','timeline','bar','line','donut','comparison','hardware','architecture','flowchart','document']
+    props: VisualProps
+    @model_validator(mode='after')
+    def meaningful(self):
+        graph_types={'network','api','dns','git','stack','pipeline','cluster','database','cache','architecture','flowchart'}
+        minimum=3 if self.component in ('dns','api') else 2
+        if self.component in graph_types and len(self.props.labels)<minimum:
+            raise ValueError(f'{self.component} needs at least {minimum} meaningful labels')
+        if self.component in ('bar','line','donut') and not self.props.values:
+            raise ValueError('Charts need explicit values; the director cannot invent a benchmark')
+        if self.component in ('code','terminal') and not self.props.code.strip():
+            raise ValueError('Code/terminal visuals need source content')
+        return self
+
+class EvidenceImage(Strict):
+    asset: str = Field(pattern=r'^jobs/[a-f0-9]{32}/evidence/[a-f0-9]{64}\.(?:jpg|png|webp)$')
+    title: str = Field(max_length=240)
+    source_url: str = Field(pattern=r'^https://')
+    source_title: str = Field(max_length=240)
+    license: str = Field(max_length=100)
+    license_url: str = Field(default='',max_length=300)
+    author: str = Field(max_length=240)
+    caption: str = Field(max_length=220)
+    reference_url: str = Field(default='',max_length=1000)
+    reference_excerpt: str = Field(default='',max_length=220)
+    claim_status: Literal['reference_only','verbatim_source'] = 'reference_only'
+
+class Scene(Strict):
+    id: str = Field(pattern=r'^scene_\d+$')
+    start_frame: int = Field(ge=0)
+    end_frame: int = Field(gt=0)
+    narration: str
+    purpose: str = 'explanation'
+    visual: Visual
+    overlays: list[Visual] = Field(default_factory=list,max_length=2)
+    camera: Literal['push_in','orbit','pan','static'] = 'push_in'
+    transition: Literal['cut','fade','slide','wipe','zoom'] = 'fade'
+    source_ids: list[str] = Field(default_factory=list)
+    evidence: list[EvidenceImage] = Field(default_factory=list,max_length=3)
+    @model_validator(mode='after')
+    def duration(self):
+        if self.end_frame<=self.start_frame:
+            raise ValueError('Scene duration must be positive')
+        return self
+
+class Word(Strict):
+    text: str
+    start: float = Field(ge=0)
+    end: float = Field(ge=0)
+    confidence: float = Field(default=0,ge=0,le=1)
+
+class Caption(Strict):
+    text: str
+    startMs: float = Field(ge=0)
+    endMs: float = Field(ge=0)
+    timestampMs: float | None = None
+    confidence: float | None = None
+    approximate: bool = False
+    words: list[Word] = Field(default_factory=list)
+
+class Storyboard(Strict):
+    schema_version: Literal[1] = 1
+    project_id: str
+    title: str
+    language: str = 'bn-en'
+    theme: str = 'cinematic-tech'
+    seed: int = 42
+    fps: Literal[24,30,60] = 30
+    duration_frames: int = Field(gt=0)
+    scenes: list[Scene] = Field(min_length=1)
+    captions: list[Caption] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    @model_validator(mode='after')
+    def timeline(self):
+        cursor = 0
+        ids = set()
+        for scene in self.scenes:
+            if scene.id in ids or scene.start_frame != cursor:
+                raise ValueError('Scene IDs must be unique and timeline must be contiguous')
+            ids.add(scene.id)
+            cursor = scene.end_frame
+        if cursor != self.duration_frames:
+            raise ValueError('Scenes must cover the complete narration')
+        previous_end=0.0
+        for caption in self.captions:
+            if caption.startMs<previous_end-.001:raise ValueError('Captions must be ordered and non-overlapping')
+            previous_end=caption.endMs
+            if caption.endMs<=caption.startMs or caption.endMs>self.duration_frames/self.fps*1000+1:
+                raise ValueError('Caption outside timeline')
+        return self
+
+def frames(seconds: float, fps: int) -> int:
+    return max(1,math.ceil(seconds*fps-1e-8))

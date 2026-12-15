@@ -1,0 +1,1932 @@
+{
+  "schema_version": 1,
+  "target_count": 100,
+  "implemented_template_count": 24,
+  "components": [
+    {
+      "id": "title",
+      "name": "Title",
+      "description": "Frame-driven title technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "network",
+      "name": "Network",
+      "description": "Frame-driven network technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "dns",
+      "name": "Dns",
+      "description": "Frame-driven dns technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "api",
+      "name": "Api",
+      "description": "Frame-driven api technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "neural",
+      "name": "Neural",
+      "description": "Frame-driven neural technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "tokens",
+      "name": "Tokens",
+      "description": "Frame-driven tokens technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "attention",
+      "name": "Attention",
+      "description": "Frame-driven attention technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "code",
+      "name": "Code",
+      "description": "Frame-driven code technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "description": "Frame-driven terminal technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "description": "Frame-driven git technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "stack",
+      "name": "Stack",
+      "description": "Frame-driven stack technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "pipeline",
+      "name": "Pipeline",
+      "description": "Frame-driven pipeline technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "cluster",
+      "name": "Cluster",
+      "description": "Frame-driven cluster technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "description": "Frame-driven database technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "cache",
+      "name": "Cache",
+      "description": "Frame-driven cache technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "description": "Frame-driven timeline technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "bar",
+      "name": "Bar",
+      "description": "Frame-driven bar technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "line",
+      "name": "Line",
+      "description": "Frame-driven line technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "donut",
+      "name": "Donut",
+      "description": "Frame-driven donut technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "comparison",
+      "name": "Comparison",
+      "description": "Frame-driven comparison technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware",
+      "description": "Frame-driven hardware technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "description": "Frame-driven architecture technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "flowchart",
+      "name": "Flowchart",
+      "description": "Frame-driven flowchart technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    },
+    {
+      "id": "document",
+      "name": "Document",
+      "description": "Frame-driven document technical visual with independent portrait and landscape layout.",
+      "props_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 12,
+            "title": "Values",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "maxLength": 2400,
+            "title": "Code",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "VisualProps",
+        "type": "object"
+      },
+      "orientations": [
+        "youtube",
+        "facebook"
+      ],
+      "deterministic": true,
+      "status": "implemented_initial_template"
+    }
+  ],
+  "target_catalog": [
+    {
+      "target_id": 1,
+      "name": "Cinematic title reveal",
+      "status": "initial_template",
+      "component_id": "title"
+    },
+    {
+      "target_id": 2,
+      "name": "Chapter introduction",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 3,
+      "name": "Kinetic typography",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 4,
+      "name": "Animated background grid",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 5,
+      "name": "Particle field",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 6,
+      "name": "Procedural light rays",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 7,
+      "name": "Cinematic information card",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 8,
+      "name": "Floating glass panel",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 9,
+      "name": "Animated spotlight",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 10,
+      "name": "Camera push-in",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 11,
+      "name": "Parallax composition",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 12,
+      "name": "Animated callout",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 13,
+      "name": "Question and answer reveal",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 14,
+      "name": "Before-and-after comparison",
+      "status": "initial_template",
+      "component_id": "comparison"
+    },
+    {
+      "target_id": 15,
+      "name": "Conclusion and call-to-action",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 16,
+      "name": "Animated code editor",
+      "status": "initial_template",
+      "component_id": "code"
+    },
+    {
+      "target_id": 17,
+      "name": "Code typing",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 18,
+      "name": "Syntax highlighting",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 19,
+      "name": "Line-by-line code execution",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 20,
+      "name": "Code block transformation",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 21,
+      "name": "Programming variable visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 22,
+      "name": "Function call visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 23,
+      "name": "Call stack animation",
+      "status": "initial_template",
+      "component_id": "stack"
+    },
+    {
+      "target_id": 24,
+      "name": "Terminal emulator",
+      "status": "initial_template",
+      "component_id": "terminal"
+    },
+    {
+      "target_id": 25,
+      "name": "Error and debugging visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 26,
+      "name": "File and folder tree",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 27,
+      "name": "Algorithm step visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 28,
+      "name": "Git branch and commit graph",
+      "status": "initial_template",
+      "component_id": "git"
+    },
+    {
+      "target_id": 29,
+      "name": "Neural network",
+      "status": "initial_template",
+      "component_id": "neural"
+    },
+    {
+      "target_id": 30,
+      "name": "Data input and output",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 31,
+      "name": "Neural network training",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 32,
+      "name": "Tokenization",
+      "status": "initial_template",
+      "component_id": "tokens"
+    },
+    {
+      "target_id": 33,
+      "name": "Embedding visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 34,
+      "name": "Transformer architecture",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 35,
+      "name": "Attention visualization",
+      "status": "initial_template",
+      "component_id": "attention"
+    },
+    {
+      "target_id": 36,
+      "name": "Next-token probability distribution",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 37,
+      "name": "LLM text generation",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 38,
+      "name": "Model training versus inference",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 39,
+      "name": "AI agent workflow",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 40,
+      "name": "Dataset visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 41,
+      "name": "Loss curve",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 42,
+      "name": "Classification and prediction",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 43,
+      "name": "Client-server communication",
+      "status": "initial_template",
+      "component_id": "network"
+    },
+    {
+      "target_id": 44,
+      "name": "API request and response",
+      "status": "initial_template",
+      "component_id": "api"
+    },
+    {
+      "target_id": 45,
+      "name": "HTTP request lifecycle",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 46,
+      "name": "DNS resolution",
+      "status": "initial_template",
+      "component_id": "dns"
+    },
+    {
+      "target_id": 47,
+      "name": "Data packet transfer",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 48,
+      "name": "Network topology",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 49,
+      "name": "Database query visualization",
+      "status": "initial_template",
+      "component_id": "database"
+    },
+    {
+      "target_id": 50,
+      "name": "SQL table animation",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 51,
+      "name": "NoSQL document visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 52,
+      "name": "Load balancer",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 53,
+      "name": "Microservices architecture",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 54,
+      "name": "Authentication flow",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 55,
+      "name": "Cache hit and miss",
+      "status": "initial_template",
+      "component_id": "cache"
+    },
+    {
+      "target_id": 56,
+      "name": "WebSocket communication",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 57,
+      "name": "Server rack",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 58,
+      "name": "Docker container",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 59,
+      "name": "Virtual machine",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 60,
+      "name": "Container versus virtual machine",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 61,
+      "name": "Kubernetes cluster",
+      "status": "initial_template",
+      "component_id": "cluster"
+    },
+    {
+      "target_id": 62,
+      "name": "CI/CD pipeline",
+      "status": "initial_template",
+      "component_id": "pipeline"
+    },
+    {
+      "target_id": 63,
+      "name": "Build and test pipeline",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 64,
+      "name": "Cloud architecture",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 65,
+      "name": "Horizontal scaling",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 66,
+      "name": "Deployment rollout",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 67,
+      "name": "Monitoring dashboard",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 68,
+      "name": "3D smartphone",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 69,
+      "name": "3D laptop",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 70,
+      "name": "3D desktop computer",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 71,
+      "name": "CPU architecture",
+      "status": "initial_template",
+      "component_id": "hardware"
+    },
+    {
+      "target_id": 72,
+      "name": "GPU architecture",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 73,
+      "name": "Motherboard",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 74,
+      "name": "RAM modules",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 75,
+      "name": "SSD storage",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 76,
+      "name": "Binary data visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 77,
+      "name": "Operating-system layers",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 78,
+      "name": "App interface mockup",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 79,
+      "name": "Cross-platform development",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 80,
+      "name": "Flutter widget tree",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 81,
+      "name": "Software architecture layers",
+      "status": "initial_template",
+      "component_id": "architecture"
+    },
+    {
+      "target_id": 82,
+      "name": "Exploded component view",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 83,
+      "name": "Animated numeric counter",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 84,
+      "name": "Horizontal bar chart",
+      "status": "initial_template",
+      "component_id": "bar"
+    },
+    {
+      "target_id": 85,
+      "name": "Vertical bar chart",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 86,
+      "name": "Line chart",
+      "status": "initial_template",
+      "component_id": "line"
+    },
+    {
+      "target_id": 87,
+      "name": "Pie chart",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 88,
+      "name": "Donut chart",
+      "status": "initial_template",
+      "component_id": "donut"
+    },
+    {
+      "target_id": 89,
+      "name": "Technology timeline",
+      "status": "initial_template",
+      "component_id": "timeline"
+    },
+    {
+      "target_id": 90,
+      "name": "Milestone roadmap",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 91,
+      "name": "Ranking comparison",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 92,
+      "name": "Feature checklist",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 93,
+      "name": "Performance benchmark",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 94,
+      "name": "Percentage visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 95,
+      "name": "Progress bar",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 96,
+      "name": "Relationship graph",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 97,
+      "name": "Flowchart",
+      "status": "initial_template",
+      "component_id": "flowchart"
+    },
+    {
+      "target_id": 98,
+      "name": "Decision tree",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 99,
+      "name": "Clock and time visualization",
+      "status": "planned",
+      "component_id": null
+    },
+    {
+      "target_id": 100,
+      "name": "Animated document and research paper",
+      "status": "initial_template",
+      "component_id": "document"
+    }
+  ],
+  "notes": [
+    "Initial templates vary in specialization. A shared primitive is not a completed implementation of every related target. Planned targets cannot be selected by the director."
+  ]
+}

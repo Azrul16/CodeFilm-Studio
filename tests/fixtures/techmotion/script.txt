@@ -1,0 +1,1 @@
+A browser asks DNS for an address. The server returns a response.

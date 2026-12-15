@@ -1,0 +1,5 @@
+import {useEffect,useState} from 'react';
+import {useCurrentFrame,delayRender,continueRender} from 'remotion';
+/** Browser measurements for preflight stills, after local font shaping. */
+export function LayoutGuard(){const frame=useCurrentFrame();const [handle]=useState(()=>delayRender('Measuring layout'));
+ useEffect(()=>{let disposed=false;document.fonts.ready.then(()=>{if(disposed)return;const errors:string[]=[];const root=document.querySelector('[data-techmotion-root]');if(root){const bounds=root.getBoundingClientRect();for(const el of root.querySelectorAll('h1,[data-caption]')){const r=el.getBoundingClientRect();if(r.left<bounds.left-2||r.right>bounds.right+2||r.top<bounds.top-2||r.bottom>bounds.bottom+2)errors.push(`${el.tagName}: outside composition`);if(el.scrollWidth>el.clientWidth+3)errors.push(`${el.tagName}: horizontal text overflow`)} }console.log('TECHMOTION_LAYOUT '+JSON.stringify({frame,errors}));continueRender(handle)}).catch(()=>continueRender(handle));return()=>{disposed=true}},[frame,handle]);return null}

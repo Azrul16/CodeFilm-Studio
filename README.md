@@ -1,53 +1,38 @@
-# CodeFilm Studio
+# TechMotion Studio
 
-Start **CodeFilm Studio.exe**. It opens a console and the local browser workspace. Keep the EXE beside the app folders.
+Double-click **CodeFilm Studio.exe**. It opens a console, starts the web app, and opens http://127.0.0.1:8000.
 
-## Current cinematic production
+**Close the console or press Ctrl+C to stop the application.** Its server, worker, Ollama and rendering children stop together. Recordings, projects and finished videos stay on disk. The browser tab may remain open and show that the application stopped.
 
-This build contains an authored, 52-beat production for the supplied Internet-history recording in `personal-projects/9 Dec, 15.29_.aac` and the exact Bangla script in `assets/story-worlds/internet-origins/script.txt`.
+Paste/upload a Bengali or English script, upload narration, and choose **Generate both videos**. Defaults: independent 2560x1440 and 1440x2560 MP4s, 30 FPS, complete narration and captions. Everything runs locally; no paid API is required.
 
-One continuous physical network environment joins a globe, vintage terminals, email, a protocol bridge, a CERN-era workstation, linked documents, Internet/Web infrastructure, modern phones, fibre, and an undersea route. Canvas draws the objects, lighting, cameras, and effects. Geographic geometry uses public-domain Natural Earth data. The supplied presenter is a small guide. No stock footage or generated video is used.
+## Setup
 
-The previous keyword-selected layouts and first-four-word headings are not used. Visible wording comes from the authored plan, not uncorrected recognition. Changed audio must be retimed; unrelated scripts need their own authored visual plans. Unsupported inputs are rejected rather than assigned random diagrams. This is a reviewed production system, not perfect automatic filmmaking for arbitrary scripts.
+- `setup.bat`: install project-local dependencies and models.
+- `start.bat`: alternative console launcher.
+- `stop.bat`: stop owned processes if needed.
+- `BuildEXE.cmd`: rebuild the small console EXE.
+- `check.ps1`: runtime and GPU diagnostics.
 
-## Five inputs and plan review
+Close the application before setup or rebuilding. Keep the EXE beside `.venv`, `.runtime`, `backend`, `renderer`, `web`, `assets/fonts` and `models`.
 
-1. Audio recording.
-2. Narration script.
-3. Resolution: 1080p or 2K/1440p.
-4. Orientation: landscape or portrait.
-5. Noise cancellation: Off, Low, Medium, or Strong.
+## Development
 
-All video is 30 FPS. Landscape sizes are 1920x1080 and 2560x1440; portrait sizes reverse those dimensions.
+```powershell
+.venv\Scripts\python.exe -m pytest tests/techmotion -q
+.runtime\node\npm.cmd --prefix renderer run typecheck
+.runtime\node\npm.cmd --prefix renderer test
+.venv\Scripts\python.exe scripts/test_launcher.py break
+.venv\Scripts\python.exe scripts/test_launcher.py terminate
+```
 
-Start a preview or full video. The app analyzes speech, checks the reviewed recording/script, and shows every line, primary visual, permitted text, and camera movement. **Approve plan and render** starts mixing and export. Cancel is available while waiting. No video is exported before plan review.
+Current scope: 24 graphics templates, local Whisper/Qwen3, automatic Bengali CTC recognition, licensed reference-image searches, persistent jobs and recovery. The 100-template expansion and broad language-quality review remain open. See [PROGRESS.md](PROGRESS.md) and [LICENSES.md](LICENSES.md).
 
-This cinematic mode retains the complete recording, including pauses. Voice enhancement and selected noise reduction run locally. Automatic speech cuts are disabled because they would require retiming the approved film. Speech-edit utilities remain available separately. Subtitles are not burned into the movie; SRT and transcript sidecars can be saved.
+Unused legacy folders are backed up in ignored `.cache/legacy` because automatic approval review blocked recursive deletion without a detailed reason. They are not used by the app. Personal media and saved exports remain in their original folders and are ignored by Git.
 
-## Timing and motion
 
-The source is 245.342113 seconds. At 30 FPS the last video frame rounds to a frame boundary; the voiceover is not stretched. Bengali and English recognition passes refined the letter/acronym cues. CTC boundaries remain estimates, not phoneme-perfect human alignment.
+Faceless documentary mode searches Wikimedia Commons for relevant licensed images, downloads them locally, and records image credits plus available primary-source excerpts. Labeled AI-generated imagery is excluded. Review the source links: an image alone does not verify a narration claim. Offline mode reuses cached images.
 
-Camera transforms remain continuous at all 51 internal narration boundaries. Hold drift anticipates the next physical location. Temporal motion blur, small deterministic handheld movement, grain, and vignette are restrained. Completed stations retain their state after the camera leaves. Ten selected actions receive theme-library effects, ducked under narration.
+Audio controls include adaptive noise reduction, voice enhancement, de-essing, sparse scene-based sound effects, ducking under narration and a short outro. The full voice recording stays continuous. The project view shows the visual/audio layers and downloadable timeline JSON. Documentary exports use short cached FFmpeg image shots; motion mode uses Remotion.
 
-## Permanent assets and local speech
-
-The permanent theme is in `assets/global-theme/`. Presenter artwork and lecture sprites are in `assets/presenter_talking_character_kit/` and `assets/presenter-lecture/`. The film contract and map geometry are in `assets/story-worlds/internet-origins/`.
-
-Bengali recognition uses [AI4Bharat IndicConformer 600M via the Docglasses-AI ONNX export](https://huggingface.co/Docglasses-AI/indic-conformer-600m-sherpa-onnx-int8) on local CPU. English uses a [NeMo Conformer export](https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx). Neither current path uses Whisper. Progress appears per 20-second window, with a heartbeat during long operations.
-
-Public technology references are cached in `assets/technology-library/`. Their licences and source links are retained. This film uses narrative objects rather than unrelated logos or code fragments.
-
-## Temporary output and Save
-
-Renders, uploads, processed audio, and per-job reports occupy an owned temporary session. Closing the console stops the app and deletes unsaved session files. Closing only the browser tab leaves it running.
-
-**Save video** writes the MP4 and available subtitle, transcript, source/credit, technical-review, and visual-plan files to the chosen permanent destination. Original recordings, saved exports, and permanent assets remain intact.
-
-## Checks and setup
-
-The app checks full decoding, dimensions, FPS, frame count, timing, audio, and black/still spans. These checks cannot establish perfect storytelling or recognition; review the film before saving.
-
-Setup.cmd installs Node dependencies; SetupSpeech.cmd installs local speech models and runtime dependencies. Initial downloads need internet. Rendering uses local Node Canvas and FFmpeg/FFprobe, with NVIDIA encoding when available and CPU fallback. No paid generation API is required. BuildEXE.cmd rebuilds the launcher after running instances are closed.
-
-Run `npm.cmd test` and `tools/runtime/Scripts/python.exe -m unittest discover -s tests -p test_*.py`. Legacy CLI details remain in LEGACY_CLI.md. See VERIFICATION.md for evidence and scope.
+Auto speech recognition uses the local Bengali IndicConformer model for Bengali scripts and Whisper base for English. Explicit Whisper base/small remains available. Bengali technical English terms and uncertain caption timings need review. Exact decoded PCM timing controls video length, avoiding inaccurate AAC duration estimates.

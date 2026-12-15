@@ -1,75 +1,34 @@
-﻿const $ = id => document.getElementById(id);
-const token = location.hash.slice(1) || sessionStorage.getItem('codefilm-session') || '';
-sessionStorage.setItem('codefilm-session', token);
-let active = null, busy = false, logCount = 0, connected = true;
-async function api(route, data) {
- const response = await fetch('/api/' + route, {method:data === undefined?'GET':'POST', headers:{Authorization:'Bearer '+token,...(data===undefined?{}:{'Content-Type':'application/json'})},body:data===undefined?undefined:JSON.stringify(data)});
- const result = await response.json();if(!response.ok)throw new Error(result.error || 'The local operation failed.');return result;
+const $=id=>document.getElementById(id);let currentJob=null,eventStream=null,voiceURL=null;
+async function api(path,options={}){const response=await fetch('/api/v1'+path,{...options,headers:{'X-TechMotion':'local',...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...options.headers}});if(!response.ok){let error;try{error=await response.json()}catch{error={detail:response.statusText}}throw new Error(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail))}return response.json()}
+function settings(){const value={};for(const id of ['theme','model','whisper_model','noise_strength','visual_mode'])value[id]=$(id).value;for(const id of ['resolution','fps'])value[id]=Number($(id).value);for(const id of ['captions','research','music','sfx','offline','ai','transcription','noise_reduction','enhance_voice','deess','outro','image_search'])value[id]=$(id).checked;value.outputs=$('outputs').value==='both'?['youtube','facebook']:[$('outputs').value];return value}
+function applySettings(value){for(const [key,v] of Object.entries(value)){const el=$(key);if(!el)continue;if(el.type==='checkbox')el.checked=v;else if(key==='outputs')el.value=v.length===2?'both':v[0];else el.value=v}}
+$('script').oninput=()=>{$('char-count').textContent=$('script').value.length+' characters'};
+$('voice').onchange=()=>{const file=$('voice').files[0];if(!file)return;$('voice-name').textContent=file.name;if(voiceURL)URL.revokeObjectURL(voiceURL);voiceURL=URL.createObjectURL(file);$('audio-preview').src=voiceURL;$('audio-preview').hidden=false};
+$('script-file').onchange=()=>{const file=$('script-file').files[0];if(file)$('char-count').textContent='Selected: '+file.name};
+$('production').onsubmit=async event=>{event.preventDefault();$('form-error').textContent='';$('generate').disabled=true;try{const file=$('voice').files[0];if(!file)throw new Error('Choose a voice recording.');if(!$('script').value.trim()&&!$('script-file').files[0])throw new Error('Paste or upload your script.');const name=$('script').value.trim().split(/\s+/).slice(0,7).join(' ')||file.name;const project=await api('/projects',{method:'POST',body:JSON.stringify({name:name.slice(0,130),settings:settings()})});const script=new FormData();script.append('text',$('script').value);if($('script-file').files[0])script.append('file',$('script-file').files[0]);await api(`/projects/${project.id}/script`,{method:'POST',body:script});const voice=new FormData();voice.append('file',file);await api(`/projects/${project.id}/voiceover`,{method:'POST',body:voice});const job=await api(`/projects/${project.id}/generate`,{method:'POST',body:JSON.stringify(settings())});watch(job.id);await refresh()}catch(error){$('form-error').textContent=error.message}finally{$('generate').disabled=false}};
+function watch(id){const logLines=[];currentJob=id;if(eventStream)eventStream.close();$('progress').hidden=false;$('retry').hidden=true;$('cancel').hidden=false;$('events').textContent='';$('progress').scrollIntoView({behavior:'smooth'});eventStream=new EventSource(`/api/v1/jobs/${id}/events`);eventStream.onmessage=event=>{const data=JSON.parse(event.data);$('stage').textContent=data.stage.replaceAll('_',' ');$('percent').textContent=data.percent?Math.round(data.percent)+'% of stage':'Working';$('bar').value=data.percent||0;$('frames').textContent=data.total?`${data.rendered||0} / ${data.total} frames`:data.message||'';$('events').textContent+=`${new Date(data.time).toLocaleTimeString()}  ${data.stage}${data.message?' — '+data.message:''}\n`;$('events').scrollTop=$('events').scrollHeight};eventStream.addEventListener('done',async()=>{eventStream.close();const job=await api('/jobs/'+id);$('stage').textContent=job.state;$('job-title').textContent=job.state==='completed'?'Your production is ready':`Production ${job.state}`;$('retry').hidden=!['failed','cancelled','interrupted'].includes(job.state);$('cancel').hidden=true;if(job.error)$('events').textContent+='\n'+job.error;await refresh();if(job.state==='completed')await detail(job.project_id)})}
+$('cancel').onclick=async()=>{try{await api(`/jobs/${currentJob}/cancel`,{method:'POST'});$('cancel').textContent='Cancelling…'}catch(e){$('events').textContent+=e.message}};
+$('retry').onclick=async()=>{try{const job=await api(`/jobs/${currentJob}/retry`,{method:'POST'});watch(job.id)}catch(e){$('events').textContent+=e.message}};
+async function refresh(){const projects=await api('/projects');$('projects').replaceChildren();for(const p of projects){const card=document.createElement('div');card.className='project-card';const badge=document.createElement('span');badge.className='badge';badge.textContent=(p.job?.state||'draft').toUpperCase();const title=document.createElement('h3');title.textContent=p.name;const date=document.createElement('p');date.textContent=new Date(p.created).toLocaleString();card.append(badge,title,date);card.onclick=()=>detail(p.id);if(p.job){const button=document.createElement('button');button.className='secondary';button.textContent='View progress';button.onclick=e=>{e.stopPropagation();watch(p.job.id)};card.append(button)}$('projects').append(card)}if(!projects.length)$('projects').textContent='Your first production starts with a story.'}
+async function detail(id){const p=await api('/projects/'+id);$('project-detail').hidden=false;$('detail-title').textContent=p.name;$('original-script').textContent=p.script;$('storyboard').textContent=JSON.stringify({storyboard:p.storyboard,sources:p.sources},null,2);$('artifacts').replaceChildren();for(const a of p.artifacts){const box=document.createElement('div');const url='/api/v1/artifacts/'+a.id;if(a.kind==='video'){const v=document.createElement('video');v.controls=true;v.preload='metadata';v.src=url;box.append(v)}if(['thumbnail','preview','reference_image'].includes(a.kind)){const img=document.createElement('img');img.src=url;img.alt=a.name;box.append(img)}if(a.kind==='voiceover'){const audio=document.createElement('audio');audio.controls=true;audio.src=url;box.append(audio)}const link=document.createElement('a');link.href=url;link.download=a.name;link.textContent='↓ '+a.name;box.append(link);$('artifacts').append(box)}renderLayers(p);renderSceneCards(p);$('open-output').onclick=()=>api(`/projects/${id}/open-output`,{method:'POST'});$('cleanup').onclick=async()=>{const r=await api(`/projects/${id}/cleanup`,{method:'POST'});$('cleanup').textContent=`Removed ${r.removed_temporary_files} temporary files`};$('project-detail').scrollIntoView({behavior:'smooth'})}
+$('close-detail').onclick=()=>{$('project-detail').hidden=true};$('refresh').onclick=refresh;$('save-settings').onclick=async()=>{await api('/settings',{method:'PUT',body:JSON.stringify(settings())});$('save-settings').textContent='Defaults saved'};
+async function system(){const s=await api('/system');$('connection').textContent='● Local engine connected';$('system-status').replaceChildren();for(const [label,value] of [['Local AI',s.ollama?'Online':'Rule-based fallback'],['Renderer',s.renderer&&s.browser?'Ready':'Setup required'],['Available RAM',(s.ram_available/1024**3).toFixed(1)+' GiB'],['Free storage',(s.disk_free/1024**3).toFixed(1)+' GiB'],['Installed models',s.models.map(m=>m.name).join(', ')||'None']]){const item=document.createElement('div');item.className='system-item';const name=document.createElement('span');name.textContent=label;const result=document.createElement('strong');result.textContent=value;item.append(name,result);$('system-status').append(item)}}
+Promise.all([refresh(),system(),api('/settings').then(applySettings)]).catch(error=>{$('connection').textContent=error.message});
+
+function renderSceneCards(project){$('scene-cards').replaceChildren();for(const scene of project.storyboard?.scenes||[]){const card=document.createElement('div');card.className='project-card';const title=document.createElement('h3');title.textContent=scene.visual.props.title;const info=document.createElement('p');info.textContent=`${scene.id} / ${scene.visual.component} / ${(scene.start_frame/project.storyboard.fps).toFixed(1)}s`;const narration=document.createElement('p');narration.textContent=scene.narration;const preview=project.artifacts.find(a=>a.name===`youtube-${scene.id}.png`||a.name===`facebook-${scene.id}.png`);if(preview){const img=document.createElement('img');img.src='/api/v1/artifacts/'+preview.id;img.alt=scene.visual.props.title;img.style.width='100%';card.append(img)}const regenerate=document.createElement('button');regenerate.className='secondary';regenerate.textContent='Regenerate scene';regenerate.onclick=async()=>{try{const result=await api(`/projects/${project.id}/scenes/${scene.id}/regenerate`,{method:'POST'});watch(result.id)}catch(e){regenerate.textContent=e.message}};card.append(info,title,narration,regenerate);$('scene-cards').append(card)}}
+$('install-model').onclick=async()=>{try{$('model-message').textContent='Queuing local download?';const result=await api('/models/download',{method:'POST',body:JSON.stringify({model:$('download-model').value})});$('model-message').textContent='Download queued';watch(result.id)}catch(e){$('model-message').textContent=e.message}};
+
+let engineOffline=false;setInterval(async()=>{try{await api('/health');if(engineOffline){$('connection').textContent='Local engine connected';$('generate').disabled=false;engineOffline=false}}catch{engineOffline=true;$('connection').textContent='Application stopped. Close this tab or restart the EXE.';$('generate').disabled=true}},3000);
+
+function renderLayers(project){
+  const timeline=project.timeline;$('edit-tracks').replaceChildren();$('image-credits').replaceChildren();
+  for(const track of timeline?.tracks||[]){
+    const row=document.createElement('div');row.className='edit-track';
+    const label=document.createElement('span');label.textContent=track.id+' '+track.name;
+    const rail=document.createElement('div');rail.className='edit-rail';rail.setAttribute('aria-label',track.name);
+    const clips=track.clips||(track.file||track.enabled?[{start_frame:0,end_frame:timeline.duration_frames}]:[]);
+    for(const clip of clips){const block=document.createElement('span');const start=clip.start_frame??clip.startMs*timeline.fps/1000;const end=clip.end_frame??clip.endMs*timeline.fps/1000;block.className=track.id.startsWith('A')?'audio-clip':'visual-clip';block.style.left=(100*start/timeline.duration_frames)+'%';block.style.width=(100*(end-start)/timeline.duration_frames)+'%';block.title=(clip.scene_id||clip.kind||track.name)+' ? '+(start/timeline.fps).toFixed(1)+'?'+(end/timeline.fps).toFixed(1)+'s';rail.append(block)}
+    row.append(label,rail);$('edit-tracks').append(row);
+  }
+  for(const asset of project.image_credits?.assets||[]){const card=document.createElement('p');const link=document.createElement('a');try{const url=new URL(asset.source_url);if(url.protocol!=='https:')continue;link.href=url.href}catch{continue}link.target='_blank';link.rel='noopener noreferrer';link.textContent=asset.title;card.append(link,document.createTextNode(' ? '+asset.author+' / '+asset.license+' ? Reference material'));$('image-credits').append(card)}
 }
-function notice(message){$('notice').textContent=message;$('notice').hidden=!message;}
-function media(id,file){return '/media/'+id+'/'+file+'?token='+encodeURIComponent(token);}
-function updateSize(){let [w,h]=$('resolution').value==='1080p'?[1920,1080]:[2560,1440];if($('orientation').value==='portrait')[w,h]=[h,w];$('sizeSummary').textContent=w+' x '+h+' · '+$('orientation').value+' · 30 FPS';}
-function setBusy(value){busy=value;$('render').disabled=value;$('sample').disabled=value;$('cancel').disabled=!value;$('save').disabled=value||!active||active.status!=='ready';}
-function appendEvents(job){
- if(job.events.length<logCount)logCount=0;
- const box=$('logs'),sticky=box.scrollTop+box.clientHeight>=box.scrollHeight-35;if(!logCount)box.replaceChildren();
- for(const event of job.events.slice(logCount)){
-  if(event.event==='progress')continue;
-  const line=document.createElement('div');if(event.event==='error')line.className='error';
-  const clock=document.createElement('span');clock.className='time';clock.textContent=event.time;
-  const text=document.createElement('span');text.textContent=event.message||(event.event==='start'?`${event.encoder} encoder · ${event.frames.toLocaleString()} frames`:event.event==='project'?`${event.width} x ${event.height} · 30 FPS · ${event.duration.toFixed(2)}s`:event.event==='validated'?'Project inputs validated.':event.event==='complete'?'Encoding complete. Starting technical review.':event.event==='review_complete'?`Technical review: ${event.passed?'checks passed':'issues found'}`:event.event);
-  line.append(clock,text);box.append(line);
-  for(const warning of event.warnings||[]){const p=document.createElement('div');p.textContent='Note: '+warning;box.append(p);}
- }
- logCount=job.events.length;if(sticky)box.scrollTop=box.scrollHeight;
-}
-function updateJob(job){
- if(active?.id!==job.id){logCount=0;$('video').hidden=true;$('emptyPreview').hidden=false;$('reviewResult').hidden=true;$('contact').hidden=true;}
- active=job;appendEvents(job);$('jobStatus').textContent=job.status;$('progressBar').style.width=Math.min(100,job.progress||0)+'%';
- $('progressText').textContent=job.status==='ready'?'Render and review complete':job.status==='rendering'?`Rendering ${(job.progress||0).toFixed(1)}%`:job.status[0].toUpperCase()+job.status.slice(1);
- const progress=job.events.findLast(e=>e.event==='progress');$('eta').textContent=job.status==='rendering'&&progress?.eta?`About ${Math.ceil(progress.eta/60)} min remaining`:'';
- setBusy(['preparing','plan_ready','rendering','reviewing'].includes(job.status));$('saveState').textContent=job.saved?'Saved: '+job.saved:job.status==='ready'?'Temporary preview · not saved':'No video saved';
- $('planPanel').hidden=job.status!=='plan_ready';
- if(job.status==='plan_ready' && $('planTable').dataset.job!==job.id){
-  const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;font-size:13px';
-  for(const beat of job.plan?.beats||[]){const row=document.createElement('tr');for(const value of [`${beat.start.toFixed(2)}–${beat.end.toFixed(2)}s`,beat.narration,beat.visual,beat.text||'—',beat.camera]){const cell=document.createElement('td');cell.textContent=value;cell.style.cssText='padding:8px;border-bottom:1px solid #d9e2ed;min-width:130px;vertical-align:top';row.append(cell);}table.append(row);}
-  $('planTable').replaceChildren(table);$('planTable').dataset.job=job.id;
- }
- $('approvePlan').disabled=job.status!=='plan_ready';
- if(job.status==='ready'){
-  const url=media(job.id,'video.mp4');if($('video').getAttribute('src')!==url)$('video').src=url;
-  $('video').hidden=false;$('emptyPreview').hidden=true;
-  const review=job.review;$('reviewResult').replaceChildren();$('reviewResult').className=review.warnings.length||!review.passed?'warning':'';
-  const title=document.createElement('strong');title.textContent=review.passed?'Technical checks passed':'Review found issues';$('reviewResult').append(title);
-  const specs=document.createElement('p');specs.textContent=`${review.width} x ${review.height} · ${review.fps} FPS · ${review.duration.toFixed(2)}s · ${review.audio?'Audio present':'Audio missing'}`;$('reviewResult').append(specs);
-  for(const note of [...review.errors,...review.warnings]){const p=document.createElement('p');p.textContent=note;$('reviewResult').append(p);}
-  const scope=document.createElement('p');scope.textContent='Watch and listen before saving. Technical checks cannot judge storytelling or subtitle accuracy.';$('reviewResult').append(scope);$('reviewResult').hidden=false;
-  const contact=media(job.id,'contact.jpg');if($('contact').getAttribute('src')!==contact)$('contact').src=contact;$('contact').hidden=false;
- }
-}
-async function start(sample){
- if(busy||!$('form').reportValidity())return;notice('');
- try{setBusy(true);const result=await api('start',{...Object.fromEntries(new FormData($('form'))),sample});const state=await api('state');updateJob(state.jobs.find(j=>j.id===result.id));}catch(error){notice(error.message);setBusy(false);}
-}
-async function poll(){
- try{const state=await api('state');if(!connected){connected=true;notice('');}const job=state.jobs.find(j=>j.id===active?.id)||state.jobs.at(-1);if(job)updateJob(job);}
- catch{connected=false;setBusy(false);$('save').disabled=true;notice('The local app has stopped. Unsaved previews are deleted when the console closes. Open CodeFilm Studio.exe to start again.');}
-}
-$('browseAudio').addEventListener('click',async()=>{const button=$('browseAudio');button.disabled=true;try{const result=await api('pick',{kind:'audio'});if(result.path)$('audio').value=result.path;}catch(e){notice(e.message);}finally{button.disabled=false;}});
-$('form').addEventListener('submit',e=>{e.preventDefault();start(false);});$('sample').addEventListener('click',()=>start(true));
-$('resolution').addEventListener('change',updateSize);$('orientation').addEventListener('change',updateSize);
-$('loadScript').addEventListener('click',()=>$('scriptFile').click());$('scriptFile').addEventListener('change',async e=>{const file=e.target.files[0];if(file)$('script').value=await file.text();});
-$('uploadAudio').addEventListener('click',()=>$('audioFile').click());$('audioFile').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;
- try{$('uploadAudio').disabled=true;notice('Uploading into this temporary session...');const response=await fetch('/api/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream'},body:file});const result=await response.json();if(!response.ok)throw new Error(result.error);$('audio').value=result.path;notice('');}catch(error){notice(error.message);}finally{$('uploadAudio').disabled=false;}
-});
-$('cancel').addEventListener('click',async()=>{if(active)try{await api('cancel',{id:active.id});}catch(e){notice(e.message);}});
-$('approvePlan').addEventListener('click',async()=>{if(active?.status!=='plan_ready')return;$('approvePlan').disabled=true;try{await api('approve-plan',{id:active.id});}catch(e){notice(e.message);$('approvePlan').disabled=false;}});
-$('save').addEventListener('click',async()=>{if(!active||active.status!=='ready')return;$('save').disabled=true;try{const result=await api('save',{id:active.id});if(result.path){active.saved=result.path;$('saveState').textContent='Saved: '+result.path;}}catch(e){notice(e.message);}finally{$('save').disabled=false;}});
-$('contact').addEventListener('click',()=>{if(active)window.open(media(active.id,'contact.jpg'),'_blank','noopener');});
-$('closeApp').addEventListener('click',async()=>{if(!confirm('Close CodeFilm Studio? Unsaved previews will be deleted. Saved videos and original files remain.'))return;try{await api('shutdown',{});}catch{}});
-async function init(){
- updateSize();if(!token){notice('Open CodeFilm Studio.exe to start your local browser session.');return;}
- try{const state=await api('state');$('setupState').textContent=state.nodeReady&&state.ffmpegReady&&state.speechReady?'Local renderer ready':'Setup needs attention';if(!state.nodeReady||!state.ffmpegReady||!state.speechReady)notice('Check local setup: Node, FFmpeg, and the speech model/runtime are required.');const job=state.jobs.at(-1);if(job)updateJob(job);setInterval(poll,1000);}catch(e){notice(e.message);}
-}
-init();

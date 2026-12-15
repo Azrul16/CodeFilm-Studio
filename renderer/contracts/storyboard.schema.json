@@ -1,0 +1,343 @@
+{
+  "$defs": {
+    "Caption": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "startMs": {
+          "minimum": 0,
+          "title": "Startms",
+          "type": "number"
+        },
+        "endMs": {
+          "minimum": 0,
+          "title": "Endms",
+          "type": "number"
+        },
+        "timestampMs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestampms"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "approximate": {
+          "default": false,
+          "title": "Approximate",
+          "type": "boolean"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/$defs/Word"
+          },
+          "title": "Words",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "startMs",
+        "endMs"
+      ],
+      "title": "Caption",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^scene_\\d+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start_frame": {
+          "minimum": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "exclusiveMinimum": 0,
+          "title": "End Frame",
+          "type": "integer"
+        },
+        "narration": {
+          "title": "Narration",
+          "type": "string"
+        },
+        "purpose": {
+          "default": "explanation",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "visual": {
+          "$ref": "#/$defs/Visual"
+        },
+        "overlays": {
+          "items": {
+            "$ref": "#/$defs/Visual"
+          },
+          "maxItems": 2,
+          "title": "Overlays",
+          "type": "array"
+        },
+        "camera": {
+          "default": "push_in",
+          "enum": [
+            "push_in",
+            "orbit",
+            "pan",
+            "static"
+          ],
+          "title": "Camera",
+          "type": "string"
+        },
+        "transition": {
+          "default": "fade",
+          "enum": [
+            "cut",
+            "fade",
+            "slide",
+            "wipe",
+            "zoom"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "start_frame",
+        "end_frame",
+        "narration",
+        "visual"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Visual": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "enum": [
+            "title",
+            "network",
+            "dns",
+            "api",
+            "neural",
+            "tokens",
+            "attention",
+            "code",
+            "terminal",
+            "git",
+            "stack",
+            "pipeline",
+            "cluster",
+            "database",
+            "cache",
+            "timeline",
+            "bar",
+            "line",
+            "donut",
+            "comparison",
+            "hardware",
+            "architecture",
+            "flowchart",
+            "document"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/VisualProps"
+        }
+      },
+      "required": [
+        "component",
+        "props"
+      ],
+      "title": "Visual",
+      "type": "object"
+    },
+    "VisualProps": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 140,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Labels",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 12,
+          "title": "Values",
+          "type": "array"
+        },
+        "code": {
+          "default": "",
+          "maxLength": 2400,
+          "title": "Code",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 220,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "VisualProps",
+      "type": "object"
+    },
+    "Word": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "confidence": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text",
+        "start",
+        "end"
+      ],
+      "title": "Word",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "language": {
+      "default": "bn-en",
+      "title": "Language",
+      "type": "string"
+    },
+    "theme": {
+      "default": "cinematic-tech",
+      "title": "Theme",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "fps": {
+      "default": 30,
+      "enum": [
+        24,
+        30,
+        60
+      ],
+      "title": "Fps",
+      "type": "integer"
+    },
+    "duration_frames": {
+      "exclusiveMinimum": 0,
+      "title": "Duration Frames",
+      "type": "integer"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "captions": {
+      "items": {
+        "$ref": "#/$defs/Caption"
+      },
+      "title": "Captions",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "title",
+    "duration_frames",
+    "scenes"
+  ],
+  "title": "Storyboard",
+  "type": "object"
+}
