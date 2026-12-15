@@ -1,0 +1,250 @@
+JavaScript Guide - JavaScript | MDN
+Skip to main content
+Skip to search
+MDN
+HTML
+HTML: Markup language
+HTML reference
+Elements
+Global attributes
+Attributes
+See all…
+HTML guides
+Responsive images
+HTML cheatsheet
+Date & time formats
+See all…
+Markup languages
+SVG
+MathML
+XML
+CSS
+CSS: Styling language
+CSS reference
+Properties
+Selectors
+At-rules
+Values
+See all…
+CSS guides
+Box model
+Animations
+Flexbox
+Colors
+See all…
+Layout cookbook
+Column layouts
+Centering an element
+Card component
+See all…
+JavaScript
+JS
+JavaScript: Scripting language
+JS reference
+Standard built-in objects
+Expressions & operators
+Statements & declarations
+Functions
+See all…
+JS guides
+Control flow & error handling
+Loops and iteration
+Working with objects
+Using classes
+See all…
+Web APIs
+Web APIs: Programming interfaces
+Web API reference
+File system API
+Fetch API
+Geolocation API
+HTML DOM API
+Push API
+Service worker API
+See all…
+Web API guides
+Using the Web animation API
+Using the Fetch API
+Working with the History API
+Using the Web speech API
+Using web workers
+All
+All web technology
+Technologies
+Accessibility
+HTTP
+URI
+Web extensions
+WebAssembly
+WebDriver
+See all…
+Topics
+Media
+Performance
+Privacy
+Security
+Progressive web apps
+Learn
+Learn web development
+Frontend developer course
+Getting started modules
+Core modules
+MDN Curriculum
+Check out the video course from Scrimba, our partner
+Learn HTML
+Structuring content with HTML module
+Learn CSS
+CSS styling basics module
+CSS layout module
+Learn JavaScript
+Dynamic scripting with JavaScript module
+Tools
+Discover our tools
+MCP server
+Playground
+HTTP Observatory
+Border-image generator
+Border-radius generator
+Box-shadow generator
+Color format converter
+Color mixer
+Shape generator
+About
+Get to know MDN better
+About MDN
+Advertise with us
+Community
+MDN on GitHub
+Blog
+Toggle sidebar
+Web
+JavaScript
+Guide
+Theme
+OS default
+Light
+Dark
+English (US)
+Remember language
+Learn more
+Deutsch
+English (US)
+Español
+Français
+日本語
+한국어
+Português (do Brasil)
+Русский
+中文 (简体)
+正體中文 (繁體)
+JavaScript Guide
+The JavaScript Guide shows you how to use
+JavaScript
+and gives an overview of the language. If you need exhaustive information about a language feature, have a look at the
+JavaScript reference
+.
+This Guide is divided into the following chapters.
+In this article
+Introduction
+Grammar and types
+Control flow and error handling
+Loops and iteration
+Functions
+Expressions and operators
+Numbers and strings
+Representing dates & times
+Regular expressions
+Indexed collections
+Keyed collections
+Working with objects
+Using classes
+Promises
+Typed arrays
+Iterators and generators
+Resource management
+Internationalization
+JavaScript modules
+Advanced topics
+Introduction
+Overview:
+Introduction
+About this guide
+About JavaScript
+JavaScript and Java
+ECMAScript
+Tools
+What's next
+Grammar and types
+Overview:
+Grammar and types
+Basic syntax & comments
+Declarations
+Variable scope
+Variable hoisting
+Data structures and types
+Literals
+Control flow and error handling
+Overview:
+Control flow and error handling
+if...else
+switch
+try
+/
+catch
+/
+throw
+Error objects
+Loops and iteration
+Overview:
+Loops and iteration
+for
+while
+do...while
+continue
+break
+for...in
+for...of
+Functions
+Overview:
+Functions
+Defining functions
+Calling functions
+Function scopes and closures
+Arguments
+&
+parameters
+Arrow functions
+Expressions and operators
+Overview:
+Expressions and operators
+Assignment
+&
+Comparisons
+Arithmetic operators
+Bitwise
+&
+logical operators
+Conditional (ternary) operator
+Numbers and strings
+Overview:
+Numbers and strings
+Numbers
+Number
+object
+Math
+object
+Strings
+String
+object
+Template literals
+Representing dates & times
+Overview:
+Representing dates & times
+Instants
+Zoned date-times
+Plain date-times, dates, and times
+Plain year-months and month-days
+Cookbook
+Regular expressions
+Overview:
+Regular expressions

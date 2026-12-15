@@ -1,0 +1,45 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "docs": "https://www.swift.org/documentation/",
+  "brandTerms": "https://www.swift.org/about/",
+  "example": [
+    "let platforms = [\"iOS\", \"macOS\"]",
+    "for platform in platforms {",
+    "    print(platform)",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://www.swift.org/documentation/",
+      "resolvedUrl": "https://www.swift.org/documentation/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\swift\\documentation.html",
+      "sha256": "daca4b8d0b5594840481b1dd96f9433f2b232f88b193bec97462374c19ef9d85",
+      "downloadedAt": "2026-12-09T09:26:20.973173+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://www.swift.org/assets/images/icon-swift.svg",
+      "resolvedUrl": "https://www.swift.org/assets/images/icon-swift.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\swift\\logo.svg",
+      "sha256": "68318295c4848abdc75ae4152f8dcf467ede483114d1e01ee34432fde858433d",
+      "downloadedAt": "2026-12-09T09:26:21.174139+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://www.swift.org/about/",
+      "resolvedUrl": "https://www.swift.org/about/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\swift\\terms.txt",
+      "sha256": "f64e1b9b720e6c24bd88274d0a41a12b1203706253ba956479d5a5970c519bc6",
+      "downloadedAt": "2026-12-09T09:27:22.111868+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\swift\\logo.svg",
+  "logoProvider": "Publisher-hosted asset"
+}

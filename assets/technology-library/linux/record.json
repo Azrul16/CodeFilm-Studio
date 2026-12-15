@@ -1,0 +1,40 @@
+{
+  "id": "linux",
+  "name": "Linux",
+  "docs": "https://www.kernel.org/doc/html/latest/",
+  "brandTerms": "https://github.com/devicons/devicon/blob/master/LICENSE",
+  "example": [],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://www.kernel.org/doc/html/latest/",
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\linux\\documentation.html",
+      "sha256": "6bc8f5f5b04a96dfd223bb9bdb92a1d5fd746c45b01223287d108fbe5c39237e",
+      "downloadedAt": "2026-12-09T09:30:09.921845+00:00",
+      "status": "downloaded"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\linux\\logo.svg",
+      "sha256": "cf50ae4a263c6142963fad3561f7cb0311d0d41cc6189eadfb34f81a8a36acb0",
+      "downloadedAt": "2026-12-09T09:30:10.284292+00:00",
+      "status": "downloaded"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://github.com/devicons/devicon/blob/master/LICENSE",
+      "resolvedUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\linux\\terms.txt",
+      "sha256": "6059f2bacf9caafce20a227ace1626620a9a1e705fa5911b8e42922ce048c0cb",
+      "downloadedAt": "2026-12-09T09:30:11.722165+00:00",
+      "status": "downloaded"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\linux\\logo.svg",
+  "logoProvider": "Devicon community asset"
+}

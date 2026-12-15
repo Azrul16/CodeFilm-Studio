@@ -1,0 +1,20 @@
+{
+  "id": "symbian",
+  "name": "Symbian",
+  "docs": "https://github.com/SymbianSource",
+  "brandTerms": "",
+  "example": [],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://github.com/SymbianSource",
+      "resolvedUrl": "https://github.com/SymbianSource",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\symbian\\documentation.html",
+      "sha256": "bdb72bf56811d8dd83156df27acd4bc15f0af1345a270fb8908133c5785d10d4",
+      "downloadedAt": "2026-12-09T09:27:21.771504+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": []
+}

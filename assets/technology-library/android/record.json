@@ -1,0 +1,44 @@
+{
+  "id": "android",
+  "name": "Android",
+  "docs": "https://developer.android.com/guide",
+  "brandTerms": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+  "example": [
+    "setContent {",
+    "  Text(\"Hello, Android!\")",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://developer.android.com/guide",
+      "resolvedUrl": "https://developer.android.com/get-started/overview",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\android\\documentation.html",
+      "sha256": "27b22d35fd4322f5c18346c1d61aaa7ffd4db1b6b49b6caf58d99f669ad0bf29",
+      "downloadedAt": "2026-12-09T09:26:21.703315+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\android\\logo.svg",
+      "sha256": "d6c8aa6c2b94c90ff02c1b7e89f9cf863d54db59b459b8b287c19bfb8e664c41",
+      "downloadedAt": "2026-12-09T09:27:21.099019+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+      "resolvedUrl": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\android\\terms.txt",
+      "sha256": "128332b92d994c643719ff8ccc04086523e976edb20b851ab092e72ffe550a69",
+      "downloadedAt": "2026-12-09T09:27:22.427251+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\android\\logo.svg",
+  "logoProvider": "Devicon community asset"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "java",
+  "name": "Java",
+  "docs": "https://dev.java/learn/",
+  "brandTerms": "https://www.oracle.com/legal/trademarks.html",
+  "example": [
+    "class HelloWorld {",
+    "  public static void main(String[] args) {",
+    "    System.out.println(\"Hello, world!\");",
+    "  }",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://dev.java/learn/",
+      "resolvedUrl": "https://dev.java/learn/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\java\\documentation.html",
+      "sha256": "3a603222ea6f46ec9dba7f7bd4b74b028c08d6668c693bd9b3e7497206446266",
+      "downloadedAt": "2026-12-09T09:26:19.753614+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\java\\logo.svg",
+      "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d",
+      "downloadedAt": "2026-12-09T09:26:20.074371+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://www.oracle.com/legal/trademarks.html",
+      "resolvedUrl": "https://www.oracle.com/legal/trademarks/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\java\\terms.txt",
+      "sha256": "80e78d29913a8ce5311cf7c50305d9b10742243268a0505ed74b5b55f77d1076",
+      "downloadedAt": "2026-12-09T09:27:20.667989+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\java\\logo.svg",
+  "logoProvider": "Devicon community asset"
+}

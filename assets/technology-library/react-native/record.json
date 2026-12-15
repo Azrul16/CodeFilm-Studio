@@ -1,0 +1,48 @@
+{
+  "id": "react-native",
+  "name": "React Native",
+  "docs": "https://reactnative.dev/docs/getting-started",
+  "brandTerms": "https://github.com/facebook/react-native/blob/main/LICENSE",
+  "example": [
+    "function App() {",
+    "  return (",
+    "    <View>",
+    "      <Text>Hello, world!</Text>",
+    "    </View>",
+    "  );",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://reactnative.dev/docs/getting-started",
+      "resolvedUrl": "https://reactnative.dev/docs/getting-started",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\react-native\\documentation.html",
+      "sha256": "aee9cefe66a62542c5267f5406e303097e2ac316fdcff37a3ce6f9aae57ae532",
+      "downloadedAt": "2026-12-09T09:26:21.832138+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/facebook/react-native-website/main/website/static/img/header_logo.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/facebook/react-native-website/main/website/static/img/header_logo.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\react-native\\logo.svg",
+      "sha256": "69c5c70c9e616159b8a56a451881df40bf54eb93a258843ba62c5dff90c70817",
+      "downloadedAt": "2026-12-09T09:26:22.324022+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://github.com/facebook/react-native/blob/main/LICENSE",
+      "resolvedUrl": "https://github.com/react/react-native/blob/main/LICENSE",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\react-native\\terms.txt",
+      "sha256": "683a38505b682cf677fb055cb5dac894be29f257460914e27d098888641c5177",
+      "downloadedAt": "2026-12-09T09:27:24.123143+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\react-native\\logo.svg",
+  "logoProvider": "Publisher-hosted asset"
+}

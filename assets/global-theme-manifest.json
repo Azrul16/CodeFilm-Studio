@@ -1,0 +1,902 @@
+{
+  "name": "Permanently bundled curated global theme",
+  "files": 179,
+  "bytes": 573875891,
+  "entries": [
+    {
+      "path": "16x9_widescreen/d01_braun_swiss_orange__01_terminal_cli_lock_16x9.png",
+      "bytes": 79077,
+      "sha256": "b84e843e6b45157e18413f9ca476358cf6518fc0cdda1677a886a1b04675b9d6"
+    },
+    {
+      "path": "16x9_widescreen/d01_braun_swiss_orange__02_thread_pipeline_ui_16x9.png",
+      "bytes": 73573,
+      "sha256": "94b498185eb1ccc9ee15d2941ef0a37cd5d009316f1672b7e6e57b10d1f42101"
+    },
+    {
+      "path": "16x9_widescreen/d01_braun_swiss_orange__03_latency_vernier_scale_16x9.png",
+      "bytes": 79097,
+      "sha256": "c7f01684c98b8ecef5bf9c5e2ede53724db577ea6d35719937e4cf3b81f79fbc"
+    },
+    {
+      "path": "16x9_widescreen/d02_vercel_blueprint_cobalt__01_git_diff_refactor_16x9.png",
+      "bytes": 63410,
+      "sha256": "1a2517b645a2a36f420670617ac8ea8fdfd53d89b6be5fad701acff9cc3a604e"
+    },
+    {
+      "path": "16x9_widescreen/d02_vercel_blueprint_cobalt__02_edge_architecture_graph_16x9.png",
+      "bytes": 59346,
+      "sha256": "1559720149ecbd0501f9b44b01c7998e69b6a4832386ce8c646a660149cfaa94"
+    },
+    {
+      "path": "16x9_widescreen/d02_vercel_blueprint_cobalt__03_request_waterfall_trace_16x9.png",
+      "bytes": 48461,
+      "sha256": "bde3b93c14720b6ae8b946d64530fef007421e986ab7d875697a428af8ffb98b"
+    },
+    {
+      "path": "16x9_widescreen/d03_warm_editorial_paper__01_python_generator_essay_16x9.png",
+      "bytes": 85300,
+      "sha256": "c03b8330f4b2be1b1448330a58f2f6171c4435800eb208af40421484e5378585"
+    },
+    {
+      "path": "16x9_widescreen/d03_warm_editorial_paper__02_llm_context_anatomy_16x9.png",
+      "bytes": 59883,
+      "sha256": "2c2b1fb6aea3a8adba0f86cfc096581e0a4aff31580f6ae0a222513882b892c2"
+    },
+    {
+      "path": "16x9_widescreen/d03_warm_editorial_paper__03_simplicity_scales_poster_16x9.png",
+      "bytes": 75617,
+      "sha256": "2be0e6ca2fbddbbefea387690c3428fe85cdd782322b754c8bd8183031713043"
+    },
+    {
+      "path": "16x9_widescreen/d04_frosted_ice_glass__01_bento_runtime_specs_16x9.png",
+      "bytes": 593275,
+      "sha256": "9d67aa0d1751e3206fb3f504131f5b0e4b0730784a0e8f5ad228be77ab7d293b"
+    },
+    {
+      "path": "16x9_widescreen/d04_frosted_ice_glass__02_paged_attention_matrix_16x9.png",
+      "bytes": 579944,
+      "sha256": "9818b0447a52bb14da46c3c7e3e2f49918319edce5b2dfc9b2eac1556115679b"
+    },
+    {
+      "path": "16x9_widescreen/d04_frosted_ice_glass__03_inference_comparison_bars_16x9.png",
+      "bytes": 580325,
+      "sha256": "e0af40d401ece8b2576d8c891bc20ed20b2eed8570e3d33f71eda7cacaa6ad7c"
+    },
+    {
+      "path": "16x9_widescreen/d05_neo_brutalist_zine__01_guard_clauses_split_16x9.png",
+      "bytes": 32157,
+      "sha256": "a4e2bfb66416efbb54faa0ef2ef108c18e1877a6f0e440d2231c18027900fc0c"
+    },
+    {
+      "path": "16x9_widescreen/d05_neo_brutalist_zine__02_big_o_complexity_grid_16x9.png",
+      "bytes": 26999,
+      "sha256": "6c57bb1ff2564bfdd126ee7359438d46adf2866a9e69633322ff2dc67546f2dc"
+    },
+    {
+      "path": "16x9_widescreen/d05_neo_brutalist_zine__03_ship_fast_stamp_16x9.png",
+      "bytes": 24455,
+      "sha256": "9b8e040001160a260c833da9ee721d6320638e30e9e08f6948c0bcbeaa90565d"
+    },
+    {
+      "path": "16x9_widescreen/d06_cad_cyanotype_light__01_stack_vs_heap_memory_16x9.png",
+      "bytes": 84775,
+      "sha256": "5ce63d5e5f891011bb5233bdf382973c4582548bea3293f00188a49198020b55"
+    },
+    {
+      "path": "16x9_widescreen/d06_cad_cyanotype_light__02_docker_multistage_cutaway_16x9.png",
+      "bytes": 88630,
+      "sha256": "6646d62eee1e89f5e8014597b8584b2c35936c431de14cbf2ea649d46e2be492"
+    },
+    {
+      "path": "16x9_widescreen/d06_cad_cyanotype_light__03_git_rebase_dag_16x9.png",
+      "bytes": 85963,
+      "sha256": "f5e310c2805b0174945cef9b4dd33dad700983cd607d79a81a03d44506e029e0"
+    },
+    {
+      "path": "16x9_widescreen/d07_emerald_quant_telemetry__01_token_cost_drop_curve_16x9.png",
+      "bytes": 66009,
+      "sha256": "da02992997fb9d3a24222fa96e258d42857bb8344f7b0932322e689fe2ed623e"
+    },
+    {
+      "path": "16x9_widescreen/d07_emerald_quant_telemetry__02_postgres_index_explain_16x9.png",
+      "bytes": 71898,
+      "sha256": "93f57f3f5c434f6f7e341cd4b5b86d81afab9f66681eef4eb6f7a762f121800d"
+    },
+    {
+      "path": "16x9_widescreen/d07_emerald_quant_telemetry__03_bundle_size_telemetry_16x9.png",
+      "bytes": 52672,
+      "sha256": "48192fa3c09216003f6f0b073c67b009b8e783196b6061d5659b953cd3631bda"
+    },
+    {
+      "path": "16x9_widescreen/d08_swiss_kinetic_limestone__01_kent_beck_poster_16x9.png",
+      "bytes": 41835,
+      "sha256": "924a362dabdc7d735a3927118440a87aeee2c6bb902b8d0ea73992f5aef5c63b"
+    },
+    {
+      "path": "16x9_widescreen/d08_swiss_kinetic_limestone__02_compiler_3col_grid_16x9.png",
+      "bytes": 19959,
+      "sha256": "8adb817ae8bf68350f50ab35135331aa1c903b9cee926711a0865abf27893af1"
+    },
+    {
+      "path": "16x9_widescreen/d08_swiss_kinetic_limestone__03_rest_vs_grpc_split_16x9.png",
+      "bytes": 21044,
+      "sha256": "b0e60cc133281e5916aa1f4a4389461127827f2a87b82b17380ff8601daaaafd"
+    },
+    {
+      "path": "16x9_widescreen/d09_macos_ide_indigo__01_code_dimming_spotlight_16x9.png",
+      "bytes": 63565,
+      "sha256": "d6395b87feee0e11e69dd2384514eff3d6bf56b0db51f916e4b0cc155ccd0073"
+    },
+    {
+      "path": "16x9_widescreen/d09_macos_ide_indigo__02_ai_agent_tool_loop_16x9.png",
+      "bytes": 30743,
+      "sha256": "2dbe98f2dafb9392a47054e9b9664819460f3b8f090061ff3404e4a1bdd5633a"
+    },
+    {
+      "path": "16x9_widescreen/d09_macos_ide_indigo__03_project_folder_tree_16x9.png",
+      "bytes": 42207,
+      "sha256": "3ce3191feab4bdc5c212ebd5f5f422c0de3acf3a2a2d8fa589e6fe0dd3ffab88"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__01_ceramic_keycap_matrix_16x9.jpg",
+      "bytes": 456396,
+      "sha256": "d802a88d0f37331f7d77de4498100de70395a8c982a67a1e42e9d169a20f4f78"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__02_optical_compiler_stack_16x9.jpg",
+      "bytes": 448772,
+      "sha256": "4c6637a685621fc307d46356b67b1902dd16cf09e218fa793cff78922b82d52d"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__03_braun_bento_materials_16x9.jpg",
+      "bytes": 490890,
+      "sha256": "539a453c2382c1b610feab7346a95309e0e30069fedaf7d29456648248024cfc"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__04_cobalt_glass_topology_16x9.jpg",
+      "bytes": 348570,
+      "sha256": "6a15f5e1745c5248479bb9ff8304662b4e9f63f086bd2b864ea8e9596e474d86"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__05_emerald_vernier_caliper_16x9.jpg",
+      "bytes": 591811,
+      "sha256": "5daf3b7518ee6837638a722007d2646a18843be4638d8065d8d23faffcb2c23c"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__06_cad_wireframe_core_16x9.jpg",
+      "bytes": 528216,
+      "sha256": "feb17360c53d2e8d8f0a05a1811f97f63d04ff235a81692cc042264ca80075a5"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__07_white_gpu_worker_blades_16x9.jpg",
+      "bytes": 432968,
+      "sha256": "32c1724f781462e05f63d856ae8712b6626f2c12ab7a64b3d79da9b70b97b86c"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__08_mechanical_split_flap_200ok_16x9.jpg",
+      "bytes": 377303,
+      "sha256": "8b7c6ce25bb487d610559a5eb5a10659f72d324fe3e6f71114eef93b0846b055"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__09_swiss_memory_monoliths_16x9.jpg",
+      "bytes": 360321,
+      "sha256": "b32e28a34190c5cdefaa728ddbdbcf64f0512f42d4af79aa18cddfe72d22cab2"
+    },
+    {
+      "path": "16x9_widescreen/d10_tactile_3d__10_white_pcb_async_bus_16x9.jpg",
+      "bytes": 444661,
+      "sha256": "0603e13e0ade7557f0f2b71af120d1d6903e15c9739b58d19f046141ae935fe2"
+    },
+    {
+      "path": "9x16_vertical/._d01_braun_swiss_orange__01_terminal_cli_lock_9x16.png",
+      "bytes": 4096,
+      "sha256": "45142ea62de22adcf090324ba713ff578866f100ce80bc3fb0c45559c87b26e6"
+    },
+    {
+      "path": "9x16_vertical/._d01_braun_swiss_orange__02_thread_pipeline_ui_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d01_braun_swiss_orange__03_latency_vernier_scale_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d02_vercel_blueprint_cobalt__01_git_diff_refactor_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d02_vercel_blueprint_cobalt__02_edge_architecture_graph_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d02_vercel_blueprint_cobalt__03_request_waterfall_trace_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d03_warm_editorial_paper__01_python_generator_essay_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d03_warm_editorial_paper__02_llm_context_anatomy_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d03_warm_editorial_paper__03_simplicity_scales_poster_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d04_frosted_ice_glass__01_bento_runtime_specs_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d04_frosted_ice_glass__02_paged_attention_matrix_9x16.png",
+      "bytes": 4096,
+      "sha256": "13c1b0ee9d2baa30ca934a2053364ba1a6e15f618aa9768f3c9bff20a48884bf"
+    },
+    {
+      "path": "9x16_vertical/._d04_frosted_ice_glass__03_inference_comparison_bars_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d05_neo_brutalist_zine__01_guard_clauses_split_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d05_neo_brutalist_zine__02_big_o_complexity_grid_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d05_neo_brutalist_zine__03_ship_fast_stamp_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d06_cad_cyanotype_light__01_stack_vs_heap_memory_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d06_cad_cyanotype_light__02_docker_multistage_cutaway_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d06_cad_cyanotype_light__03_git_rebase_dag_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d07_emerald_quant_telemetry__01_token_cost_drop_curve_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d07_emerald_quant_telemetry__02_postgres_index_explain_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d07_emerald_quant_telemetry__03_bundle_size_telemetry_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d08_swiss_kinetic_limestone__01_kent_beck_poster_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d08_swiss_kinetic_limestone__02_compiler_3col_grid_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d08_swiss_kinetic_limestone__03_rest_vs_grpc_split_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d09_macos_ide_indigo__01_code_dimming_spotlight_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d09_macos_ide_indigo__02_ai_agent_tool_loop_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d09_macos_ide_indigo__03_project_folder_tree_9x16.png",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__01_ceramic_keycap_matrix_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__02_optical_compiler_stack_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__03_braun_bento_materials_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__04_cobalt_glass_topology_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__05_emerald_vernier_caliper_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__06_cad_wireframe_core_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__07_white_gpu_worker_blades_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__08_mechanical_split_flap_200ok_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__09_swiss_memory_monoliths_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/._d10_tactile_3d__10_white_pcb_async_bus_9x16.jpg",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "9x16_vertical/d01_braun_swiss_orange__01_terminal_cli_lock_9x16.png",
+      "bytes": 80624,
+      "sha256": "6971de85f37bf0d1fcf3f045ed83ed4246e7f2803c3c886ff540508b4a667491"
+    },
+    {
+      "path": "9x16_vertical/d01_braun_swiss_orange__02_thread_pipeline_ui_9x16.png",
+      "bytes": 74843,
+      "sha256": "428d35d6198232edd7ffb33b018c8c31b024395b01e3c2be803a8f75f0dc7f5f"
+    },
+    {
+      "path": "9x16_vertical/d01_braun_swiss_orange__03_latency_vernier_scale_9x16.png",
+      "bytes": 80702,
+      "sha256": "5d54d335629288d0a8203d81fedb40cd6cd49b964a94041cee41194304b84315"
+    },
+    {
+      "path": "9x16_vertical/d02_vercel_blueprint_cobalt__01_git_diff_refactor_9x16.png",
+      "bytes": 63211,
+      "sha256": "4fc361447477b88be6ad0d4b8e30731f39a3316ceabb033e082309e795aabceb"
+    },
+    {
+      "path": "9x16_vertical/d02_vercel_blueprint_cobalt__02_edge_architecture_graph_9x16.png",
+      "bytes": 59072,
+      "sha256": "802bc165a73246c3a55539316b41e8a029eaf8f225924aee6bd1754b042f7fec"
+    },
+    {
+      "path": "9x16_vertical/d02_vercel_blueprint_cobalt__03_request_waterfall_trace_9x16.png",
+      "bytes": 48849,
+      "sha256": "e456cb03597bc9e885aea146c1a75795181e92f58bb884ed04d1488f036e98d2"
+    },
+    {
+      "path": "9x16_vertical/d03_warm_editorial_paper__01_python_generator_essay_9x16.png",
+      "bytes": 85555,
+      "sha256": "8e8812c7a9a514deef86c6be5792ecac87926f01ff921f61471eda4bbbb01b62"
+    },
+    {
+      "path": "9x16_vertical/d03_warm_editorial_paper__02_llm_context_anatomy_9x16.png",
+      "bytes": 60763,
+      "sha256": "202b923dffadd347c340b84debb0465e10d50b0484e2f88f7689ea84fa2cdc71"
+    },
+    {
+      "path": "9x16_vertical/d03_warm_editorial_paper__03_simplicity_scales_poster_9x16.png",
+      "bytes": 78050,
+      "sha256": "85764644644b6a0a8c7f75dd2232e0cb989c8e6355e76197c1cd535b794c1609"
+    },
+    {
+      "path": "9x16_vertical/d04_frosted_ice_glass__01_bento_runtime_specs_9x16.png",
+      "bytes": 454623,
+      "sha256": "25bd98a4b203183b59bf0288114d7745f54b3d0db902cdb463b818d41b283f3d"
+    },
+    {
+      "path": "9x16_vertical/d04_frosted_ice_glass__02_paged_attention_matrix_9x16.png",
+      "bytes": 444408,
+      "sha256": "0964734cd9e1b6341551d153ddb25e5afe5d864ad9c39c34d48b807cc4ac7a1d"
+    },
+    {
+      "path": "9x16_vertical/d04_frosted_ice_glass__03_inference_comparison_bars_9x16.png",
+      "bytes": 440836,
+      "sha256": "908657eaee4b1abfcfa94f09899b95503347202533dbf5c1b5f8e6ed5dfae004"
+    },
+    {
+      "path": "9x16_vertical/d05_neo_brutalist_zine__01_guard_clauses_split_9x16.png",
+      "bytes": 34471,
+      "sha256": "32b6ab38ff764813fb01dbae6c95edacc4431a6e8c709413cc1242db2ed80b77"
+    },
+    {
+      "path": "9x16_vertical/d05_neo_brutalist_zine__02_big_o_complexity_grid_9x16.png",
+      "bytes": 29229,
+      "sha256": "fbbb4c92023df29fa72c797c7ba072aa54b9b27dfb995e31967a64d2390d24f2"
+    },
+    {
+      "path": "9x16_vertical/d05_neo_brutalist_zine__03_ship_fast_stamp_9x16.png",
+      "bytes": 26675,
+      "sha256": "9d320026f6dafd347749492f81ba1d9d2dade5f1e9aac3924dca29a67ce8d574"
+    },
+    {
+      "path": "9x16_vertical/d06_cad_cyanotype_light__01_stack_vs_heap_memory_9x16.png",
+      "bytes": 85663,
+      "sha256": "a7057061331212242e26af6482cc668bd63aa2b775ce7bb6c7044d2462eca2f0"
+    },
+    {
+      "path": "9x16_vertical/d06_cad_cyanotype_light__02_docker_multistage_cutaway_9x16.png",
+      "bytes": 89058,
+      "sha256": "2d6574fbc11a121f9c4cec3a0a475bbe4e38353f1ece1c811fe56f61a19ba0b8"
+    },
+    {
+      "path": "9x16_vertical/d06_cad_cyanotype_light__03_git_rebase_dag_9x16.png",
+      "bytes": 87244,
+      "sha256": "61b109835654889a0786525e392f1035b19818c3643574e29544cf74d6d13e6f"
+    },
+    {
+      "path": "9x16_vertical/d07_emerald_quant_telemetry__01_token_cost_drop_curve_9x16.png",
+      "bytes": 66727,
+      "sha256": "b309dfd7c4fb4a60a92d62e2b146927eae97692d7498f537861c86e445bc8fc3"
+    },
+    {
+      "path": "9x16_vertical/d07_emerald_quant_telemetry__02_postgres_index_explain_9x16.png",
+      "bytes": 73008,
+      "sha256": "067eb0a3f270baedf6bd5eaa08dd4fd301fab168bcb159df1bfcf41443d84e19"
+    },
+    {
+      "path": "9x16_vertical/d07_emerald_quant_telemetry__03_bundle_size_telemetry_9x16.png",
+      "bytes": 54392,
+      "sha256": "4c768a996cd1da827254ae0065987f9f61f1ee485396b1d7867470f8a8c48c3c"
+    },
+    {
+      "path": "9x16_vertical/d08_swiss_kinetic_limestone__01_kent_beck_poster_9x16.png",
+      "bytes": 43551,
+      "sha256": "0e5a820813b89e68fddac092cc2f07630f51bb85b70d13eff3e82ff3b53397f2"
+    },
+    {
+      "path": "9x16_vertical/d08_swiss_kinetic_limestone__02_compiler_3col_grid_9x16.png",
+      "bytes": 22335,
+      "sha256": "aaae1a6f613b151ce86af6d14ee89cd176144c024eb7cea0d28ad8ac9f6baebc"
+    },
+    {
+      "path": "9x16_vertical/d08_swiss_kinetic_limestone__03_rest_vs_grpc_split_9x16.png",
+      "bytes": 22705,
+      "sha256": "6283dad7f86b083146c08313213afa048ca68cc0895450f2acc9897b986670fd"
+    },
+    {
+      "path": "9x16_vertical/d09_macos_ide_indigo__01_code_dimming_spotlight_9x16.png",
+      "bytes": 64850,
+      "sha256": "0a49d140c7c5093e4e47b9ffe9d2c0d0ecf6679d77def5b210d001933f3f3e5e"
+    },
+    {
+      "path": "9x16_vertical/d09_macos_ide_indigo__02_ai_agent_tool_loop_9x16.png",
+      "bytes": 31654,
+      "sha256": "78a6b7d52d7489764719e4cbc3eadd362525be6aebd409a61fab5ed410a613a2"
+    },
+    {
+      "path": "9x16_vertical/d09_macos_ide_indigo__03_project_folder_tree_9x16.png",
+      "bytes": 44530,
+      "sha256": "4c2fbafbf755e5c7d454f31bc0f6168247748ccb3c610a1d405beeecd7513a00"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__01_ceramic_keycap_matrix_9x16.jpg",
+      "bytes": 365665,
+      "sha256": "b08a5543222032adda5ce80e7e8ab57bdac7490343618b3687ffb0429149cfb3"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__02_optical_compiler_stack_9x16.jpg",
+      "bytes": 390543,
+      "sha256": "46d239e44a994b77d38048c1861ad3b05b609f602d259d966c45589b32083687"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__03_braun_bento_materials_9x16.jpg",
+      "bytes": 582317,
+      "sha256": "6cfbec408a6070aaa1c067f7e3a6b75ccec3473b224e8f565158f1a7b3420545"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__04_cobalt_glass_topology_9x16.jpg",
+      "bytes": 360298,
+      "sha256": "26ddc39f44446596ee3f55b5425f16f6e0f74e2426368ccdbc24f10f9342c7a5"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__05_emerald_vernier_caliper_9x16.jpg",
+      "bytes": 410198,
+      "sha256": "246a8d78ba5c3567647f1812ef3d8c032e21fb4e84356c00827949b8a2dee2d7"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__06_cad_wireframe_core_9x16.jpg",
+      "bytes": 503570,
+      "sha256": "a0a2655e2c8ee176ed71777bd9ba84537a64a5c8c1350b8a45d83ad96d2c1e37"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__07_white_gpu_worker_blades_9x16.jpg",
+      "bytes": 374018,
+      "sha256": "2d68a944c8270e0acbd08837185750f829a2e51cd0d96afa37553f7757e99ced"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__08_mechanical_split_flap_200ok_9x16.jpg",
+      "bytes": 391942,
+      "sha256": "a82d6f329ca453164de08e2996609fb3b2ba3202b234088d14059edde9bb0162"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__09_swiss_memory_monoliths_9x16.jpg",
+      "bytes": 467789,
+      "sha256": "6a0557ba6e3b9e0cf808f691d23b34ca58eb850f2a67e0f31fdd787a3d8c0116"
+    },
+    {
+      "path": "9x16_vertical/d10_tactile_3d__10_white_pcb_async_bus_9x16.jpg",
+      "bytes": 519339,
+      "sha256": "b673d11ed52c1e4a46d4b3a3e8e3476b667e7e2bf07ee6981ed9e1d388d9bcef"
+    },
+    {
+      "path": "_design_recipes.json",
+      "bytes": 10187,
+      "sha256": "d559ffa2611ab80636130525f6ad9eab62224e4edfcd4fb3a38a11d6fa5ce11a"
+    },
+    {
+      "path": "B rolls/code_typing_on_dark_monitor_closeup_horizontal_16x9.mp4",
+      "bytes": 1707972,
+      "sha256": "48c938465a1d5199878f46b71f4b9fe366280245dccf2377acdac3ff2f1562ae"
+    },
+    {
+      "path": "B rolls/cpu_microchip_circuit_board_macro_horizontal_16x9.mp4",
+      "bytes": 26320127,
+      "sha256": "a6ba6433bb1080b97b9c3834a77cabc27439c1c64eac035c1a5b453a9a34c676"
+    },
+    {
+      "path": "B rolls/cybersecurity_hacker_hoodie_coding_dark_room_horizontal_16x9.mp4",
+      "bytes": 26910544,
+      "sha256": "84a16ec3ace24c5bc6ae18ea5aba12ce4edef8ade5c64d329c2eecbd4583b4b0"
+    },
+    {
+      "path": "B rolls/datacenter_server_racks_glowing_corridor_horizontal_16x9.mp4",
+      "bytes": 35083859,
+      "sha256": "dec0e4f50a78ee83e5b710526705726e8c12e1797332b4eb5c8e47cbba009d0b"
+    },
+    {
+      "path": "B rolls/glowing_fiber_optic_data_network_cables_horizontal_16x9.mp4",
+      "bytes": 91862851,
+      "sha256": "eef917de9a6f42c1ab0eb39f61b5d43a2f42e430fdf64610a90dadfa1a7be319"
+    },
+    {
+      "path": "B rolls/hands_scrolling_typing_on_smartphone_closeup_horizontal_16x9.mp4",
+      "bytes": 22239188,
+      "sha256": "f5fe82114a20dedfee3aa5c489a687428f617151577e346201782fb077384031"
+    },
+    {
+      "path": "B rolls/hands_typing_computer_keyboard_closeup_horizontal_16x9.mp4",
+      "bytes": 34987045,
+      "sha256": "c02f8718cac1f5d4fce27b1f728ebcc6526ed85567a545aefc337b8085ffa9ad"
+    },
+    {
+      "path": "B rolls/high_voltage_electricity_power_grid_towers_horizontal_16x9.mp4",
+      "bytes": 16112988,
+      "sha256": "e75218f0d4b6463224fe1e10ca79b2854a547fc1d48ddd0ffbd63763897f8595"
+    },
+    {
+      "path": "B rolls/humanoid_ai_robot_typing_at_computer_lab_horizontal_16x9.mp4",
+      "bytes": 24165017,
+      "sha256": "882614e20d9b7f8da435809c3026548e298fc86ebc5efb67f0a0d1b5e5248558"
+    },
+    {
+      "path": "B rolls/pc_motherboard_ram_slots_hardware_slider_closeup_horizontal_16x9.mp4",
+      "bytes": 28530019,
+      "sha256": "98ced22f5f46b4dc7b8ac3a64db12586b58f9a6a7215cd4fabf85cb5d53a24aa"
+    },
+    {
+      "path": "B rolls/planet_earth_rotating_in_space_from_orbit_horizontal_16x9.mp4",
+      "bytes": 21656905,
+      "sha256": "419658b743805069c170f7a174e78f042abd9e874a796ff3e560e489832440cf"
+    },
+    {
+      "path": "B rolls/scrolling_programming_code_data_screen_horizontal_16x9.mp4",
+      "bytes": 10255031,
+      "sha256": "6cf4f44097a705063b8cca1f1ca3b6210ea34e252fba4271e8cb6e6c471d43e7"
+    },
+    {
+      "path": "B rolls/server_rack_ethernet_network_cables_blinking_leds_horizontal_16x9.mp4",
+      "bytes": 55687946,
+      "sha256": "ba7318d5ae43ca23a3f9be1c421e7a72313446c564f528c54a47503f79d62d82"
+    },
+    {
+      "path": "B rolls/software_developer_coding_multi_monitor_desk_horizontal_16x9.mp4",
+      "bytes": 40949210,
+      "sha256": "261b0587cb992904cee6f968ffa8147ae4d66133c4b727542335740a62f27850"
+    },
+    {
+      "path": "B rolls/stock_market_candlestick_trading_chart_screen_horizontal_16x9.mp4",
+      "bytes": 37648731,
+      "sha256": "538d33a5213957ce79b21ebbea2b445d32bf7d9fb345650ff35679acb1e9fb8d"
+    },
+    {
+      "path": "B rolls/stressed_frustrated_developer_at_laptop_desk_horizontal_16x9.mp4",
+      "bytes": 10770032,
+      "sha256": "b1e0645d0497164c4842a75ef674a483634ac883e05ef150ec4e9f64443dfb6a"
+    },
+    {
+      "path": "B rolls/tech_team_collaborating_in_modern_startup_office_horizontal_16x9.mp4",
+      "bytes": 41811383,
+      "sha256": "c293941a316b2de0af3d497c1e2052405214654796703e42b3d18a5bb10a1971"
+    },
+    {
+      "path": "B rolls/us_hundred_dollar_cash_bills_falling_closeup_horizontal_16x9.mp4",
+      "bytes": 22676242,
+      "sha256": "bee6c8f6a9786843208081ebe28041ca20d4efbf6212bd8e0c622331f4278037"
+    },
+    {
+      "path": "motion_examples_mp4/._m01_braun_swiss_orange__odometer_caliper_16x9.mp4",
+      "bytes": 4096,
+      "sha256": "bc8a3fff3a97d556d21f1b21a9fe49619770f2025730b56bf25411b044605206"
+    },
+    {
+      "path": "motion_examples_mp4/._m01_braun_swiss_orange__odometer_caliper_9x16.mp4",
+      "bytes": 4096,
+      "sha256": "7a0097d94d399557f6eab1c5c65cc6d9025bbe2583a3f89fe38c01eb6dfe188d"
+    },
+    {
+      "path": "motion_examples_mp4/._m02_vercel_blueprint__code_refactor_spotlight_16x9.mp4",
+      "bytes": 4096,
+      "sha256": "40b8afd850d0ad9cbe125c82c1223c0d7092607950f23258f0b0c576a553a1fa"
+    },
+    {
+      "path": "motion_examples_mp4/._m02_vercel_blueprint__code_refactor_spotlight_9x16.mp4",
+      "bytes": 4096,
+      "sha256": "e6b9b593901bc2336edd48fe5761cfb2eb8d5c941fa112696b890cdc23e93c10"
+    },
+    {
+      "path": "motion_examples_mp4/._m03_frosted_ice_glass__system_packet_flow_16x9.mp4",
+      "bytes": 4096,
+      "sha256": "e00ce144a47303ca9b159921d1764e7db0a4ad5702a5154fccacdf649586d387"
+    },
+    {
+      "path": "motion_examples_mp4/._m03_frosted_ice_glass__system_packet_flow_9x16.mp4",
+      "bytes": 4096,
+      "sha256": "cf9a6a657b7a260a9d55930182ea71bbc7d334c41645b998ed29a9e183b83aa0"
+    },
+    {
+      "path": "motion_examples_mp4/._m04_neo_brutalist_zine__benchmark_race_16x9.mp4",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "motion_examples_mp4/._m04_neo_brutalist_zine__benchmark_race_9x16.mp4",
+      "bytes": 4096,
+      "sha256": "5848775e17b4dc252dc73acef50755125d2f1b27f4e7b34540342fd77158a448"
+    },
+    {
+      "path": "motion_examples_mp4/._m05_warm_editorial_paper__attention_matrix_16x9.mp4",
+      "bytes": 4096,
+      "sha256": "228c5b77d6bea4d86a2a1cb8bb88076249fe28e08883efbb11f83e63040dfd5c"
+    },
+    {
+      "path": "motion_examples_mp4/._m05_warm_editorial_paper__attention_matrix_9x16.mp4",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "motion_examples_mp4/._m06_swiss_kinetic_limestone__systems_hook_16x9.mp4",
+      "bytes": 4096,
+      "sha256": "1b8bcfb9f83b898264fe7b080f0014ae4c6e3ca0f394812a274736126fb950b8"
+    },
+    {
+      "path": "motion_examples_mp4/._m06_swiss_kinetic_limestone__systems_hook_9x16.mp4",
+      "bytes": 4096,
+      "sha256": "9c2670fddd06800a7f2510ba9940e289be07d614556e9af58fd417909fb1eaba"
+    },
+    {
+      "path": "motion_examples_mp4/m01_braun_swiss_orange__odometer_caliper_16x9.mp4",
+      "bytes": 713879,
+      "sha256": "bd143b011d2150caca335b05e8284a5d0ab15c2050efb2ff75258326c19447ca"
+    },
+    {
+      "path": "motion_examples_mp4/m01_braun_swiss_orange__odometer_caliper_9x16.mp4",
+      "bytes": 711183,
+      "sha256": "4e01fb510d706c4092fb61bfde6f12eff8aa398ff65d3dc8272d72d61a95686f"
+    },
+    {
+      "path": "motion_examples_mp4/m02_vercel_blueprint__code_refactor_spotlight_16x9.mp4",
+      "bytes": 287363,
+      "sha256": "ae9b2c241159df6b6e59cf963e43c0202e38d1d2a92970826a935667e5ffb0b9"
+    },
+    {
+      "path": "motion_examples_mp4/m02_vercel_blueprint__code_refactor_spotlight_9x16.mp4",
+      "bytes": 310141,
+      "sha256": "92872942f06f7b9a614701e384cf821267437a4efa90572f5b12f44f97db4346"
+    },
+    {
+      "path": "motion_examples_mp4/m03_frosted_ice_glass__system_packet_flow_16x9.mp4",
+      "bytes": 919050,
+      "sha256": "5801e856f88a0b922aa1eb9c0e7b8a0552353439d7dd4bee2f04cb34f0337d20"
+    },
+    {
+      "path": "motion_examples_mp4/m03_frosted_ice_glass__system_packet_flow_9x16.mp4",
+      "bytes": 960279,
+      "sha256": "d75afae8fbc72a37c3209b499a11be1bc94f291b8f90c698b1907c5c26123baf"
+    },
+    {
+      "path": "motion_examples_mp4/m04_neo_brutalist_zine__benchmark_race_16x9.mp4",
+      "bytes": 449361,
+      "sha256": "74064c83478a05906a82facb211cdd59b9a437027e78047bd91a01b3c51a2eb2"
+    },
+    {
+      "path": "motion_examples_mp4/m04_neo_brutalist_zine__benchmark_race_9x16.mp4",
+      "bytes": 429700,
+      "sha256": "8cfd284bf69bc440a074aa36b2f44e7333eb5ca01e3ad3b2ffd82e92256453d1"
+    },
+    {
+      "path": "motion_examples_mp4/m05_warm_editorial_paper__attention_matrix_16x9.mp4",
+      "bytes": 941075,
+      "sha256": "e1cf6ed1f13f88ccdc204db4befaa75288215ce7a7212cd20def0c33e13554e3"
+    },
+    {
+      "path": "motion_examples_mp4/m05_warm_editorial_paper__attention_matrix_9x16.mp4",
+      "bytes": 900570,
+      "sha256": "d0688f2340a888c9e2d03e924f86d8f27df78027c494b8dcf2707c1ea77a2070"
+    },
+    {
+      "path": "motion_examples_mp4/m06_swiss_kinetic_limestone__systems_hook_16x9.mp4",
+      "bytes": 206473,
+      "sha256": "e399df501e6807d31477fdda95b70afb0274ef962767e45111b3c9b8343844fb"
+    },
+    {
+      "path": "motion_examples_mp4/m06_swiss_kinetic_limestone__systems_hook_9x16.mp4",
+      "bytes": 178095,
+      "sha256": "f31bfc524c07b7e6b77f6ed178bee40f5054b2a52f77ac907e86156e529dec16"
+    },
+    {
+      "path": "README_FOR_AI_EDITOR.md",
+      "bytes": 4651,
+      "sha256": "06e3d9ea86c513f56dd65389228213254d50629d157a03f095d23da412ea280b"
+    },
+    {
+      "path": "sound_effects/c01_transitions__01_silk_air_whoosh_fast.wav",
+      "bytes": 65324,
+      "sha256": "876ba1e2cdf94182e67ac883f6658fded4d202ec4337ade463c729f24307ed9b"
+    },
+    {
+      "path": "sound_effects/c01_transitions__02_warm_paper_glide.wav",
+      "bytes": 88364,
+      "sha256": "c962baacd1767a68f209d6138d0d5f4aec051caa3f8e75a39d99d906facfbe66"
+    },
+    {
+      "path": "sound_effects/c01_transitions__03_frosted_glass_shimmer_swipe.wav",
+      "bytes": 103724,
+      "sha256": "867fcab654fc8a391015434beba88f54f43e6cf35d03a1334428beb0a774f887"
+    },
+    {
+      "path": "sound_effects/c01_transitions__04_clean_whip_cut.wav",
+      "bytes": 44204,
+      "sha256": "b1046ca84665379379de92a98848463fba9396c114b31b30916ab8646b52b0e5"
+    },
+    {
+      "path": "sound_effects/c02_tactile_clicks__01_ceramic_keycap_thock.wav",
+      "bytes": 28844,
+      "sha256": "b55f938492e37b57e1217108a642138c63c822fef0b49c9a724ca95e7282cc42"
+    },
+    {
+      "path": "sound_effects/c02_tactile_clicks__02_braun_rotary_detent.wav",
+      "bytes": 21164,
+      "sha256": "93fc0cd79d273c1e0a65cd3c69dd4a463e5912514a059928788f9d29a802284e"
+    },
+    {
+      "path": "sound_effects/c02_tactile_clicks__03_split_flap_double_clack.wav",
+      "bytes": 46124,
+      "sha256": "49fff24ad038e120de1c58387a0da12a1fe9f0a065e042b163174e271ba917c8"
+    },
+    {
+      "path": "sound_effects/c02_tactile_clicks__04_camera_shutter_snap.wav",
+      "bytes": 34604,
+      "sha256": "7b6bac7979c850170b343ccf57235d5d64c27f0885f1e27e12d2a3ad159fd851"
+    },
+    {
+      "path": "sound_effects/c03_ui_pops__01_soft_wooden_pop.wav",
+      "bytes": 30764,
+      "sha256": "40d0174e3a1f1fcfaaac55b7d3b66dca39ad4f9ab7079879256f7c25bf1f4948"
+    },
+    {
+      "path": "sound_effects/c03_ui_pops__02_water_droplet_blip.wav",
+      "bytes": 36524,
+      "sha256": "76e138f44b8b6931715051325b18dc150108042839b215f5f9df403a33c28b1c"
+    },
+    {
+      "path": "sound_effects/c03_ui_pops__03_double_bubble_stagger.wav",
+      "bytes": 53804,
+      "sha256": "f821631c41508d3be64db2740b8d52a22390df15b4eb932cef218bdd8734427b"
+    },
+    {
+      "path": "sound_effects/c03_ui_pops__04_brutalist_sticker_stamp.wav",
+      "bytes": 44204,
+      "sha256": "871c4e92df7d327a4d00cf10cd0d920ea54e65416773f661d55ddcb30002c4d1"
+    },
+    {
+      "path": "sound_effects/c04_data_ticks__01_precision_odometer_roll.wav",
+      "bytes": 169004,
+      "sha256": "f548bcc7ef25c3a5dfdd8c1538524e05d1c8ee7a9e2df992f1905f8edb2bc809"
+    },
+    {
+      "path": "sound_effects/c04_data_ticks__02_velvet_chart_riser_ticks.wav",
+      "bytes": 142124,
+      "sha256": "3fb6efdd9938a26a773615f20cbb469f4224db6f52aee7698ef0f1079f53ba08"
+    },
+    {
+      "path": "sound_effects/c04_data_ticks__03_code_spotlight_glide.wav",
+      "bytes": 76844,
+      "sha256": "0b9988ba1950cc6eb7aef51c9c5dba0ddc0761da969affb0dc1ac980dbbaba06"
+    },
+    {
+      "path": "sound_effects/c04_data_ticks__04_terminal_burst_type.wav",
+      "bytes": 130604,
+      "sha256": "77a8a05fbdc3fc73795c015bdc844c44bd46516b1beb7d7d593feb80ca47502c"
+    },
+    {
+      "path": "sound_effects/c05_payoff_chimes__01_warm_glass_fifth.wav",
+      "bytes": 184364,
+      "sha256": "002b207cd63927638f8af45dda88b13713be37d9bd4fdd25e15f94a25220fee5"
+    },
+    {
+      "path": "sound_effects/c05_payoff_chimes__02_teenage_eng_synth_confirm.wav",
+      "bytes": 130604,
+      "sha256": "0fd3dc2b8810748ae418357eadaa77d9a05422f41fcc59e0c856caf19ad7ac94"
+    },
+    {
+      "path": "sound_effects/c05_payoff_chimes__03_emerald_success_spark.wav",
+      "bytes": 157484,
+      "sha256": "2e44779841813d0cf9e01adc67a2c7125559b2b605f7d43f0426d34d5f655fd6"
+    },
+    {
+      "path": "sound_effects/c05_payoff_chimes__04_minimal_bell_ping.wav",
+      "bytes": 211244,
+      "sha256": "0492310ce78dd98a2efa5da897452b5efd1788369486a2c1e0c505f14e681cff"
+    },
+    {
+      "path": "sound_effects/c06_subtle_impacts__01_clean_keynote_sub_hit.wav",
+      "bytes": 163244,
+      "sha256": "412ab3c6916808872f8489f84ef7786f084932ea0e3acc40191270848e5f4d69"
+    },
+    {
+      "path": "sound_effects/c06_subtle_impacts__02_airy_harmonic_riser.wav",
+      "bytes": 230444,
+      "sha256": "97812b995fdc21bd8778640df75fd702af8209d8c0483af6702ef2a704e2bde5"
+    },
+    {
+      "path": "sound_effects/c06_subtle_impacts__03_soft_analog_error_buzz.wav",
+      "bytes": 73004,
+      "sha256": "722c6a290aabfa396fdd5eeb13b5ad482a0569aaf88f21ce92c9bd96bb0fcd7f"
+    },
+    {
+      "path": "sound_effects/c06_subtle_impacts__04_warm_editorial_chord_swell.wav",
+      "bytes": 288044,
+      "sha256": "204972cd41da691c2da804347c6049d496340a5f7ff8ce35e847cb87167c97d7"
+    }
+  ]
+}

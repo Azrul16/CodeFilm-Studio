@@ -1,0 +1,6 @@
+{
+  "technologies": [],
+  "unmatchedPolicy": "Unrecognised technologies retain script labels; no guessed logo.",
+  "privacy": "Only fixed public resource URLs are requested. Audio and script are not uploaded.",
+  "networkEnabled": true
+}

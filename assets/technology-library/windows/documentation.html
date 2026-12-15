@@ -1,0 +1,994 @@
+ <!DOCTYPE html>
+		<html
+			class="layout layout-single    hub show-breadcrumb default-focus"
+			lang="en-us"
+			dir="ltr"
+			data-authenticated="false"
+			data-auth-status-determined="false"
+			data-target="docs"
+			x-ms-format-detection="none"
+		>
+			
+		<head>
+			<title>Windows app development documentation - Windows apps | Microsoft Learn</title>
+			<meta charset="utf-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<meta name="color-scheme" content="light dark" />
+
+			<meta name="description" content="Build native Windows desktop apps with Windows App SDK and WinUI 3, the recommended UI framework for new Windows apps using C# or C++." />
+			<link rel="canonical" href="https://learn.microsoft.com/en-us/windows/apps/" /> 
+
+			<!-- Non-customizable open graph and sharing-related metadata -->
+			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:site" content="@MicrosoftLearn" />
+			<meta property="og:type" content="website" />
+			<meta property="og:image:alt" content="Microsoft Learn" />
+			<meta property="og:image" content="https://learn.microsoft.com/en-us/media/open-graph-image.png" />
+			<!-- Page specific open graph and sharing-related metadata -->
+			<meta property="og:title" content="Windows app development documentation - Windows apps" />
+			<meta property="og:url" content="https://learn.microsoft.com/en-us/windows/apps/" />
+			<meta property="og:description" content="Build native Windows desktop apps with Windows App SDK and WinUI 3, the recommended UI framework for new Windows apps using C# or C++." />
+			<meta name="platform_id" content="79f0831e-71da-64bd-699b-1c1626103ba5" /> 
+			<meta name="locale" content="en-us" />
+			 
+			<meta name="uhfHeaderId" content="MSDocsHeader-WinDevCenter" />
+
+			<meta name="page_type" content="hub" />
+
+			<!--page specific meta tags-->
+			
+
+			<!-- custom meta tags -->
+			
+		<meta name="summary" content="Build native Windows apps with WinUI 3, the recommended UI framework for new Windows apps, on your own or with help from an AI agent, and follow the path from your first app to the Microsoft Store." />
+	
+		<meta name="schema" content="Hub" />
+	
+		<meta name="ms.service" content="windows-app-sdk" />
+	
+		<meta name="recommendations" content="true" />
+	
+		<meta name="ROBOTS" content="INDEX, FOLLOW" />
+	
+		<meta name="author" content="GrantMeStrength" />
+	
+		<meta name="ms.author" content="jken" />
+	
+		<meta name="Search.Product" content="eADQiWindows 10XVcnh" />
+	
+		<meta name="breadcrumb_path" content="/windows/breadcrumbs/toc.json" />
+	
+		<meta name="feedback_product_url" content="https://www.microsoft.com/en-us/windowsinsider/feedbackhub/fb" />
+	
+		<meta name="feedback_system" content="OpenSource" />
+	
+		<meta name="ms.subservice" content="apps" />
+	
+		<meta name="ms.update-cycle" content="365-days" />
+	
+		<meta name="ms.topic" content="hub-page" />
+	
+		<meta name="ms.date" content="2026-10-30T00:00:00Z" />
+	
+		<meta name="ms.localizationpriority" content="medium" />
+	
+		<meta name="document_id" content="0ad538be-4488-0ab4-f606-1dea388ef733" />
+	
+		<meta name="document_version_independent_id" content="a83edee5-8c60-389c-869d-6f1ce5cac484" />
+	
+		<meta name="updated_at" content="2026-11-10T20:06:00Z" />
+	
+		<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/windows-dev-docs-pr/blob/live/hub/apps/index.yml" />
+	
+		<meta name="gitcommit" content="https://github.com/MicrosoftDocs/windows-dev-docs-pr/blob/8a9e7c4a80d822b489f79ee9abcc729d66eb075f/hub/apps/index.yml" />
+	
+		<meta name="git_commit_id" content="8a9e7c4a80d822b489f79ee9abcc729d66eb075f" />
+	
+		<meta name="site_name" content="Docs" />
+	
+		<meta name="depot_name" content="MSDN.windows-uwp-hub" />
+	
+		<meta name="feedback_help_link_type" content="" />
+	
+		<meta name="feedback_help_link_url" content="" />
+	
+		<meta name="asset_id" content="apps/index" />
+	
+		<meta name="moniker_range_name" content="" />
+	
+		<meta name="item_type" content="Content" />
+	
+		<meta name="source_path" content="hub/apps/index.yml" />
+	
+		<meta name="github_feedback_content_git_url" content="https://github.com/MicrosoftDocs/windows-dev-docs/blob/main/hub/apps/index.yml" />
+	
+		<meta name="markdown_url" content="https://learn.microsoft.com/en-us/windows/apps/?accept=text/markdown" />
+	 
+		<meta name="cmProducts" content="https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/cd440f3c-1b78-40a7-97ba-aa00a1d79df7" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/34504444-f407-4677-9da1-33515ff235e4" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8" data-source="generated" />
+	
+		<meta name="spProducts" content="https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/c828f7e0-89b4-459c-9bae-d7ab1c4bd9ad" data-source="generated" />
+	
+		<meta name="spProducts" content="https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/d6246312-ca66-4402-b754-a68ddc46eec0" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8" data-source="generated" />
+	
+
+			<!-- Apply persisted/system theme before first paint to prevent wrong-theme flash when scripts are deferred. -->
+			<script id="theme-preference">
+				(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var theme = /^(light|dark|high-contrast)$/.test(stored)
+					? stored
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.classList.add('theme-' + theme);
+			} catch (e) {}
+		})();;
+			</script>
+
+			<script id="atlas-layout-preferences">
+				(function () {
+			try {
+				var state = JSON.parse(localStorage.getItem('atlas-layout-preferences') || '{}');
+				var view = state["Hub"] || {};
+				var excludesKey = "";
+				var blocked = {};
+				if (excludesKey) {
+					var exclusions = JSON.parse(localStorage.getItem('atlas-layout-exclusions') || '{}');
+					if (Object.prototype.hasOwnProperty.call(exclusions, excludesKey)) {
+						var scoped = exclusions[excludesKey];
+						if (scoped) {
+							if (typeof scoped === 'object') blocked = scoped;
+						}
+					}
+				}
+				var html = document.documentElement;
+				for (var c in view) {
+					if (Object.prototype.hasOwnProperty.call(blocked, c)) continue;
+					if (view[c]) html.classList.add(c);
+					else html.classList.remove(c);
+				}
+			} catch (e) {}
+		})();;
+			</script>
+
+			<!-- assets and js globals -->
+			
+			<link rel="stylesheet" href="/static/assets/0.4.03627.8410-73b0b226/styles/site.css" />
+			
+			<script src="https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js"></script>
+			<!-- Keep this URL in sync with oneDSScriptSelector in instrumentation/one-ds.ts. -->
+			<script async src="https://js.monitor.azure.com/scripts/c/ms.jsll-4.min.js"></script>
+
+			<!-- msdocs global object -->
+			<script id="msdocs-script">
+		var msDocs = {
+  "environment": {
+    "accessLevel": "online",
+    "azurePortalHostname": "portal.azure.com",
+    "reviewFeatures": false,
+    "supportLevel": "production",
+    "systemContent": true,
+    "siteName": "learn",
+    "legacyHosting": false
+  },
+  "data": {
+    "contentLocale": "en-us",
+    "contentDir": "ltr",
+    "userLocale": "en-us",
+    "userDir": "ltr",
+    "pageTemplate": "Hub",
+    "layoutStateStorageKey": "Hub",
+    "brand": "windows",
+    "context": {},
+    "standardFeedback": false,
+    "showFeedbackReport": false,
+    "feedbackHelpLinkType": "",
+    "feedbackHelpLinkUrl": "",
+    "feedbackSystem": "OpenSource",
+    "feedbackGitHubRepo": "",
+    "feedbackProductUrl": "https://www.microsoft.com/en-us/windowsinsider/feedbackhub/fb",
+    "extendBreadcrumb": false,
+    "isEditDisplayable": true,
+    "isPrivateUnauthorized": false,
+    "hideViewSource": false,
+    "isPermissioned": false,
+    "hasRecommendations": false
+  },
+  "functions": {}
+};;
+	</script>
+
+			<!-- base scripts, msdocs global should be before this -->
+			<script
+				src="/static/assets/0.4.03627.8410-73b0b226/scripts/en-us/index-docs.js"
+				async
+			></script>
+			
+
+			<!-- json-ld -->
+			
+		<script >bazadebezolkohpepadr="1032534843"</script><script type="text/javascript" src="https://learn.microsoft.com/akam/13/3d8b3800"  defer></script></head>
+	
+			<body
+				id="body"
+				data-bi-name="body"
+				class="layout-body "
+				lang="en-us"
+				dir="ltr"
+			>
+				<header class="layout-body-header background-color-body-medium">
+		<div class="header-holder has-default-focus">
+			
+		<a
+			href="#main"
+			
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			
+		>
+			Skip to main content
+		</a>
+	
+
+			<div hidden id="cookie-consent-holder" data-test-id="cookie-consent-container"></div>
+			<!-- Unsupported browser warning -->
+			<div
+				id="unsupported-browser"
+				style="background-color: white; color: black; padding: 16px; border-bottom: 1px solid grey;"
+				hidden
+			>
+				<div style="max-width: 800px; margin: 0 auto;">
+					<p style="font-size: 24px">This browser is no longer supported.</p>
+					<p style="font-size: 16px; margin-top: 16px;">
+						Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+					</p>
+					<div style="margin-top: 12px;">
+						<a
+							href="https://go.microsoft.com/fwlink/p/?LinkID=2092881 "
+							style="background-color: #0078d4; border: 1px solid #0078d4; color: white; padding: 6px 12px; border-radius: 2px; display: inline-block;"
+						>
+							Download Microsoft Edge
+						</a>
+						<a
+							href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge"
+							style="background-color: white; padding: 6px 12px; border: 1px solid #505050; color: #171717; border-radius: 2px; display: inline-block;"
+						>
+							More info about Internet Explorer and Microsoft Edge
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- site header -->
+			<div
+				id="ms--site-header"
+				data-test-id="site-header-wrapper"
+				itemscope="itemscope"
+				itemtype="http://schema.org/Organization"
+			>
+				<div
+					id="ms--mobile-nav"
+					class="site-header display-none-tablet padding-inline-none gap-none"
+					data-bi-name="mobile-header"
+					data-test-id="mobile-header"
+				></div>
+				<div
+					id="ms--primary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L1-header"
+					data-test-id="primary-header"
+				></div>
+				<div
+					id="ms--secondary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L2-header"
+					data-test-id="secondary-header"
+					
+				></div>
+			</div>
+			
+		<!-- banner -->
+		<div data-banner>
+			<div id="disclaimer-holder"></div>
+			
+		</div>
+		<!-- banner end -->
+	
+		</div>
+	</header>
+				 
+
+				<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div data-main-column class=" ">
+				 <div id="ms--hub-page-content">
+	<section id="hero" data-bi-name="hero" class="hero  has-background-windows has-text-windows-invert background-image-pattern-plus hero-xs background-image-pattern background-size-200">
+		<div class="hero-content">
+			<h1 id="hero-title" class="title is-1">Windows app development documentation</h1>
+				<p>Build native Windows apps with WinUI 3, the recommended UI framework for new Windows apps, on your own or with help from an AI agent, and follow the path from your first app to the Microsoft Store.</p>
+		</div>
+	</section>
+
+		<section id="highlighted-content" data-bi-name="highlighted-content">
+			<div class="uhf-container padding-block-sm">
+<div class="columns is-multiline">
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-overview.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">Overview</p>
+							<a href="/en-us/windows/apps/get-started/app-journey" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Your path from idea to the Microsoft Store</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-get-started.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">Get started</p>
+							<a href="/en-us/windows/apps/get-started/build-with-agent" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Build an app with an AI agent</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-concept.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">Concept</p>
+							<a href="/en-us/windows/apps/get-started/plan-your-app" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Plan your Windows app</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-how-to-guide.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">How-To Guide</p>
+							<a href="/en-us/windows/apps/develop/test-before-you-ship" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Test your app before you ship</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-deploy.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">Deploy</p>
+							<a href="/en-us/windows/apps/package-and-deploy/publish-first-app" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Publish your first Windows app</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-whats-new.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">What's new</p>
+							<a href="/en-us/windows/apps/whats-new/whats-new-for-developers" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">What's new for Windows developers</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-tutorial.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">Tutorial</p>
+							<a href="/en-us/windows/apps/get-started/" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Getting started with WinUI</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-stretch">
+						<div class="media-left display-none display-block-tablet">
+							<div class="image image-64x64" aria-hidden="true">
+								<img src="/en-us/media/hubs/shared/icon-overview.svg?branch=main" alt="" role="presentation" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<p class="card-supertitle margin-top-none margin-top-xs-tablet">Overview</p>
+							<a href="/en-us/windows/apps/develop/" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Explore the Windows app platform</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+</div>
+			</div>
+		</section>
+
+		<section id="product-directory" data-bi-name="product-directory">
+			<div class="uhf-container anchor-headings padding-block-lg">
+	<h2 class="title is-2 is-responsive margin-top-none ">From idea to the Microsoft Store</h2>
+	<p class="margin-top-none margin-bottom-sm">Plan and build your app, design it, add Windows features, then package, test, and publish it. New to Windows apps? Start with Your path from idea to the Microsoft Store, above.</p>
+<div class="columns">
+	<div id="tabpanel" role="tabpanel" class="column">
+		<div id="product-cards" class="columns is-multiline " data-bi-name="hub-product-cards">
+				<div class="column is-4-tablet is-4-desktop item-column" data-categories="">
+						<div data-bi-name="product-card" class="box margin-none is-full-height padding-sm">
+								<img src="/en-us/windows/apps/images/hub-essentials.svg" alt="" loading="lazy" class="image is-48x48 margin-bottom-xxs" data-linktype="absolute-path">
+							<h3 id="getting-started-0" class="font-size-h6 margin-none">Getting started</h3>
+							<ul class="has-line-height-reset margin-left-none margin-bottom-none margin-top-xxs">
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/get-started" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Getting started with WinUI</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/get-started/start-here" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Create your first WinUI app</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/tutorials/winui-notes/intro" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Build a WinUI Notes app</a>
+									</li>
+							</ul>
+						</div>
+				</div>
+				<div class="column is-4-tablet is-4-desktop item-column" data-categories="">
+						<div data-bi-name="product-card" class="box margin-none is-full-height padding-sm">
+								<img src="/en-us/windows/apps/images/hub-design.svg" alt="" loading="lazy" class="image is-48x48 margin-bottom-xxs" data-linktype="absolute-path">
+							<h3 id="design-1" class="font-size-h6 margin-none">Design</h3>
+							<ul class="has-line-height-reset margin-left-none margin-bottom-none margin-top-xxs">
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/design/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows app design overview</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/design/design-principles" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows design principles</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/design/guidelines-overview" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows app design guidelines</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/design/downloads" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Design tools and resources</a>
+									</li>
+							</ul>
+						</div>
+				</div>
+				<div class="column is-4-tablet is-4-desktop item-column" data-categories="">
+						<div data-bi-name="product-card" class="box margin-none is-full-height padding-sm">
+								<img src="/en-us/windows/apps/images/hub-develop.svg" alt="" loading="lazy" class="image is-48x48 margin-bottom-xxs" data-linktype="absolute-path">
+							<h3 id="add-windows-features-2" class="font-size-h6 margin-none">Add Windows features</h3>
+							<ul class="has-line-height-reset margin-left-none margin-bottom-none margin-top-xxs">
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/develop/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows app development overview</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/develop/platform/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows development platform concepts</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/api-reference/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows App SDK API reference</a>
+									</li>
+							</ul>
+						</div>
+				</div>
+				<div class="column is-4-tablet is-4-desktop item-column" data-categories="">
+						<div data-bi-name="product-card" class="box margin-none is-full-height padding-sm">
+								<img src="/en-us/windows/apps/images/hub-wasdk.svg" alt="" loading="lazy" class="image is-48x48 margin-bottom-xxs" data-linktype="absolute-path">
+							<h3 id="migrate-and-modernize-3" class="font-size-h6 margin-none">Migrate and modernize</h3>
+							<ul class="has-line-height-reset margin-left-none margin-bottom-none margin-top-xxs">
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/windows-app-sdk/migrate-to-windows-app-sdk/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Migrate and modernize Windows apps</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/desktop/modernize/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Modernize an existing desktop app</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/windows-app-sdk/use-windows-app-sdk-in-existing-project" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Use Windows App SDK in an existing project</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/windows-app-sdk/migrate-to-windows-app-sdk/migrate-to-windows-app-sdk-ovw" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Migrate from UWP to Windows App SDK</a>
+									</li>
+							</ul>
+						</div>
+				</div>
+				<div class="column is-4-tablet is-4-desktop item-column" data-categories="">
+						<div data-bi-name="product-card" class="box margin-none is-full-height padding-sm">
+								<img src="/en-us/windows/apps/images/hub-package.svg" alt="" loading="lazy" class="image is-48x48 margin-bottom-xxs" data-linktype="absolute-path">
+							<h3 id="package-and-deploy-4" class="font-size-h6 margin-none">Package and deploy</h3>
+							<ul class="has-line-height-reset margin-left-none margin-bottom-none margin-top-xxs">
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/package-and-deploy/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Packaging and deployment overview</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/package-and-deploy/packaging/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">MSIX packaging for Windows apps</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/package-and-deploy/choose-distribution-path" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Choose a distribution path for your app</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/package-and-deploy/deploy-overview" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Windows App SDK deployment options</a>
+									</li>
+							</ul>
+						</div>
+				</div>
+				<div class="column is-4-tablet is-4-desktop item-column" data-categories="">
+						<div data-bi-name="product-card" class="box margin-none is-full-height padding-sm">
+								<img src="/en-us/windows/apps/images/hub-publish.svg" alt="" loading="lazy" class="image is-48x48 margin-bottom-xxs" data-linktype="absolute-path">
+							<h3 id="distribute-through-the-store-5" class="font-size-h6 margin-none">Distribute through the Store</h3>
+							<ul class="has-line-height-reset margin-left-none margin-bottom-none margin-top-xxs">
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/publish/" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Microsoft Store publishing overview</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/publish/get-started" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Get started with Microsoft Store publishing</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/publish/partner-center/open-a-developer-account" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Open a Microsoft Store developer account</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/publish/publish-your-app/msix/reserve-your-apps-name" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Submit your app to the Microsoft Store</a>
+									</li>
+									<li class="is-unstyled margin-bottom-xxs">
+										<a href="/en-us/windows/apps/publish/fix-submission-failures" class="has-external-link-indicator display-block font-size-sm" data-linktype="absolute-path">Fix submission and certification failures</a>
+									</li>
+							</ul>
+						</div>
+				</div>
+		</div>
+	</div>
+</div>
+			</div>
+		</section>
+
+
+		<section id="tools" data-bi-name="tools" class="padding-block-lg">
+			<div class="uhf-container anchor-headings padding-bottom-sm">
+	<h2 class="title is-2 is-responsive margin-top-none ">Tools and samples</h2>
+	<p class="margin-top-xs margin-bottom-sm">Explore controls, inspect working code, and use tools that help you create Windows apps.</p>
+<div class="columns is-multiline">
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-center">
+						<div class="media-left">
+							<div class="image image-32x32">
+								<img src="/en-us/windows/apps/images/hub-winui.svg" alt="" aria-hidden="true" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<a id="winui-gallery-0" href="/en-us/windows/apps/dev-tools/samples#winui-3-gallery" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">WinUI Gallery</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-center">
+						<div class="media-left">
+							<div class="image image-32x32">
+								<img src="/en-us/windows/apps/images/hub-wasdk.svg" alt="" aria-hidden="true" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<a id="windows-app-sdk-samples-1" href="https://github.com/microsoft/WindowsAppSDK-Samples" class="card-title stretched-link has-external-link-indicator" data-linktype="external">Windows App SDK samples</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-center">
+						<div class="media-left">
+							<div class="image image-32x32">
+								<img src="/en-us/windows/apps/images/hub-develop.svg" alt="" aria-hidden="true" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<a id="winapp-cli-2" href="/en-us/windows/apps/dev-tools/winapp-cli/" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">winapp CLI</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+		<div class="column is-6-tablet is-3-desktop">
+			<article data-bi-name="icon-card" class="card is-full-height position-relative">
+				<div class="card-content display-flex">
+					<div class="media align-items-center">
+						<div class="media-left">
+							<div class="image image-32x32">
+								<img src="/en-us/windows/apps/images/hub-package.svg" alt="" aria-hidden="true" data-linktype="absolute-path">
+							</div>
+						</div>
+						<div class="media-content">
+							<a id="windows-app-sdk-3" href="/en-us/windows/apps/windows-app-sdk/" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Windows App SDK</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+</div>
+			</div>
+		</section>
+
+		<section id="additional-content" data-bi-name="additional-content" class="padding-block-lg">
+			<div class="uhf-container anchor-headings">
+						<h2 class="title is-2 is-responsive margin-top-none margin-bottom-sm">More resources</h2>
+					<div class="columns is-multiline">
+						<div class="column is-6-tablet is-3-desktop">
+								<article data-bi-name="summary-card" class="card is-full-height position-relative">
+									<div class="card-content">
+										<a href="/en-us/windows/apps/develop/support" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Windows app developer support</a>
+										<p class="card-content-description">Find support options, community resources, and answers to common Windows app development questions.</p>
+									</div>
+								</article>
+						</div>
+						<div class="column is-6-tablet is-3-desktop">
+								<article data-bi-name="summary-card" class="card is-full-height position-relative">
+									<div class="card-content">
+										<a href="/en-us/windows/apps/windows-app-sdk/downloads" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Windows App SDK downloads</a>
+										<p class="card-content-description">Download the current Windows App SDK release or find an earlier release.</p>
+									</div>
+								</article>
+						</div>
+						<div class="column is-6-tablet is-3-desktop">
+								<article data-bi-name="summary-card" class="card is-full-height position-relative">
+									<div class="card-content">
+										<a href="https://devblogs.microsoft.com/ifdef-windows/" class="card-title stretched-link has-external-link-indicator" data-linktype="external">Windows developer blog</a>
+										<p class="card-content-description">Read announcements, release updates, and deep dives from the Windows developer team.</p>
+									</div>
+								</article>
+						</div>
+						<div class="column is-6-tablet is-3-desktop">
+								<article data-bi-name="summary-card" class="card is-full-height position-relative">
+									<div class="card-content">
+										<a href="/en-us/windows/apps/api-reference/" class="card-title stretched-link has-external-link-indicator" data-linktype="absolute-path">Windows app API reference</a>
+										<p class="card-content-description">Find reference documentation for Windows App SDK, WinUI, Windows Runtime, and Win32 APIs.</p>
+									</div>
+								</article>
+						</div>
+					</div>
+					<div class="columns">
+						<div class="column is-12 font-size-sm has-line-height-reset">
+							<p><a href="https://dotnet.social/@windowsdocs" data-linktype="external">@WindowsDocs</a> - <a href="/en-us/shows/One-Dev-Minute/?WT.mc_id=odm-c9-niner" data-linktype="absolute-path">OneDevMinute on YouTube</a> - <a href="https://developer.microsoft.com/windows/support" data-linktype="external">Windows developer support</a> - <a href="https://stackoverflow.com/questions/tagged/windows" data-linktype="external">Stack Overflow</a></p>
+
+						</div>
+					</div>
+			</div>
+		</section>
+</div>
+
+
+			</div>
+		
+				</main>
+				  <div class="layout-body-footer " data-bi-name="layout-footer">
+		<footer
+			id="footer"
+			data-test-id="footer"
+			data-bi-name="footer"
+			class="footer-layout padding-xs padding-sm-desktop has-default-focus border-top"
+			role="contentinfo"
+		>
+			<div class="display-flex gap-xs flex-wrap-wrap is-full-height padding-right-lg-desktop">
+				
+		<a
+			data-mscc-ic="false"
+			href="#"
+			data-bi-name="select-locale"
+			class="locale-selector-link flex-shrink-0 button button-sm button-clear external-link-indicator"
+			id=""
+			title=""
+			><span class="icon" aria-hidden="true"
+				><span class="docon docon-world"></span></span
+			><span class="local-selector-link-text">en-us</span></a
+		>
+	 <div class="ccpa-privacy-link" data-ccpa-privacy-link hidden>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://aka.ms/yourcaliforniaprivacychoices"
+			data-bi-name="your-privacy-choices"
+			class="button button-sm button-clear flex-shrink-0 external-link-indicator"
+			id=""
+			title=""
+			>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 30 14"
+			xml:space="preserve"
+			height="16"
+			width="43"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path
+				d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"
+			></path>
+			<path
+				d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"
+			></path>
+			<path
+				d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z"
+				style="fill:#fff"
+			></path>
+			<path
+				d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z"
+				style="fill:#06f"
+			></path>
+		</svg>
+	
+			<span>Your Privacy Choices</span></a
+		>
+	
+	</div>
+				<div class="flex-shrink-0">
+		<div class="dropdown has-caret-up">
+			<button
+				data-test-id="theme-selector-button"
+				class="dropdown-trigger button button-clear button-sm inner-focus theme-dropdown-trigger"
+				aria-controls="{{ themeMenuId }}"
+				aria-haspopup="true"
+				aria-expanded="false"
+				data-bi-name="theme"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-sun"></span></span>
+				<span>Theme</span>
+				<span class="icon expanded-indicator" aria-hidden="true">
+					<span class="docon docon-chevron-down-light"></span>
+				</span>
+			</button>
+			<div class="dropdown-menu" id="{{ themeMenuId }}" role="menu">
+				<ul class="theme-selector padding-xxs" data-test-id="theme-dropdown-menu" role="none">
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="light"
+							tabindex="-1"
+						>
+							<span class="theme-light margin-right-xxs">
+								<span
+									class="theme-selector-icon border display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Light </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="dark"
+							tabindex="-1"
+						>
+							<span class="theme-dark margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Dark </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="high-contrast"
+							tabindex="-1"
+						>
+							<span class="theme-high-contrast margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> High contrast </span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+			</div>
+			<ul class="links" data-bi-name="footerlinks">
+				<li class="manage-cookies-holder" hidden=""></li>
+				<li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/principles-for-ai-generated-content"
+			data-bi-name="aiDisclaimer"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>AI Disclaimer</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/previous-versions/"
+			data-bi-name="archivelink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Previous Versions</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog"
+			data-bi-name="bloglink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Blog</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/contribute"
+			data-bi-name="contributorGuide"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Contribute</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?LinkId=521839"
+			data-bi-name="privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?linkid=2259814"
+			data-bi-name="consumer-health-privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Consumer Health Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/legal/termsofuse"
+			data-bi-name="termsofuse"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Terms of Use</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://www.microsoft.com/legal/intellectualproperty/Trademarks/"
+			data-bi-name="trademarks"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Trademarks</a
+		>
+	
+	</li>
+				<li>&copy; Microsoft 2026</li>
+			</ul>
+		</footer>
+	</footer>
+			<noscript><img src="https://learn.microsoft.com/akam/13/pixel_3d8b3800?a=dD1iM2ZlZDI0NTBlMDU5MDI1YTJkZWNhYjYwMGYxMThkZTFlNTQ3ZDViJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+		</html>

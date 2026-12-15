@@ -1,0 +1,44 @@
+{
+  "id": "react",
+  "name": "React",
+  "docs": "https://react.dev/learn",
+  "brandTerms": "https://github.com/facebook/react/blob/main/LICENSE",
+  "example": [
+    "function Welcome() {",
+    "  return <h1>Hello, world!</h1>;",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://react.dev/learn",
+      "resolvedUrl": "https://react.dev/learn",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\react\\documentation.html",
+      "sha256": "f6798027a1ff0ecbb4fc3d741b6d4263865e0a42a3dd97f39b06174d39e01839",
+      "downloadedAt": "2026-12-09T09:26:21.339610+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/facebook/react/main/fixtures/dom/public/react-logo.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/facebook/react/main/fixtures/dom/public/react-logo.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\react\\logo.svg",
+      "sha256": "671afde83899249e6c2883b0d1592fc00886d3c0620d20bcab566cd2caa97f1a",
+      "downloadedAt": "2026-12-09T09:26:21.751342+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://github.com/facebook/react/blob/main/LICENSE",
+      "resolvedUrl": "https://github.com/react/react/blob/main/LICENSE",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\react\\terms.txt",
+      "sha256": "7cff8d3cfdeb23ca0eab974100f073c6df3f45e004be6b432dd7155dec196dd7",
+      "downloadedAt": "2026-12-09T09:27:23.813500+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\react\\logo.svg",
+  "logoProvider": "Publisher-hosted asset"
+}

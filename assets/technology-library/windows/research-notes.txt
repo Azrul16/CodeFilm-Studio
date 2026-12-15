@@ -1,0 +1,92 @@
+Windows app development documentation - Windows apps | Microsoft Learn
+Skip to main content
+This browser is no longer supported.
+Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+Download Microsoft Edge
+More info about Internet Explorer and Microsoft Edge
+Windows app development documentation
+Build native Windows apps with WinUI 3, the recommended UI framework for new Windows apps, on your own or with help from an AI agent, and follow the path from your first app to the Microsoft Store.
+Overview
+Your path from idea to the Microsoft Store
+Get started
+Build an app with an AI agent
+Concept
+Plan your Windows app
+How-To Guide
+Test your app before you ship
+Deploy
+Publish your first Windows app
+What's new
+What's new for Windows developers
+Tutorial
+Getting started with WinUI
+Overview
+Explore the Windows app platform
+From idea to the Microsoft Store
+Plan and build your app, design it, add Windows features, then package, test, and publish it. New to Windows apps? Start with Your path from idea to the Microsoft Store, above.
+Getting started
+Getting started with WinUI
+Create your first WinUI app
+Build a WinUI Notes app
+Design
+Windows app design overview
+Windows design principles
+Windows app design guidelines
+Design tools and resources
+Add Windows features
+Windows app development overview
+Windows development platform concepts
+Windows App SDK API reference
+Migrate and modernize
+Migrate and modernize Windows apps
+Modernize an existing desktop app
+Use Windows App SDK in an existing project
+Migrate from UWP to Windows App SDK
+Package and deploy
+Packaging and deployment overview
+MSIX packaging for Windows apps
+Choose a distribution path for your app
+Windows App SDK deployment options
+Distribute through the Store
+Microsoft Store publishing overview
+Get started with Microsoft Store publishing
+Open a Microsoft Store developer account
+Submit your app to the Microsoft Store
+Fix submission and certification failures
+Tools and samples
+Explore controls, inspect working code, and use tools that help you create Windows apps.
+WinUI Gallery
+Windows App SDK samples
+winapp CLI
+Windows App SDK
+More resources
+Windows app developer support
+Find support options, community resources, and answers to common Windows app development questions.
+Windows App SDK downloads
+Download the current Windows App SDK release or find an earlier release.
+Windows developer blog
+Read announcements, release updates, and deep dives from the Windows developer team.
+Windows app API reference
+Find reference documentation for Windows App SDK, WinUI, Windows Runtime, and Win32 APIs.
+@WindowsDocs
+-
+OneDevMinute on YouTube
+-
+Windows developer support
+-
+Stack Overflow
+en-us
+Your Privacy Choices
+Theme
+Light
+Dark
+High contrast
+AI Disclaimer
+Previous Versions
+Blog
+Contribute
+Privacy
+Consumer Health Privacy
+Terms of Use
+Trademarks
+© Microsoft 2026

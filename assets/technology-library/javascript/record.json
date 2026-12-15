@@ -1,0 +1,45 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+  "brandTerms": "https://github.com/devicons/devicon/blob/master/LICENSE",
+  "example": [
+    "const screens = ['mobile', 'web'];",
+    "screens.forEach(screen => {",
+    "  console.log(screen);",
+    "});"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "resolvedUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\javascript\\documentation.html",
+      "sha256": "879d6fd39bdfc213cb5dc8fb78744d66a3d5338fc34f76c62758cef61ad619d6",
+      "downloadedAt": "2026-12-09T09:26:21.859986+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\javascript\\logo.svg",
+      "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c",
+      "downloadedAt": "2026-12-09T09:26:22.252175+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://github.com/devicons/devicon/blob/master/LICENSE",
+      "resolvedUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\javascript\\terms.txt",
+      "sha256": "79800439e6341669697f03d1ad61253c4042d2a3beac0018775d7b47ba10b052",
+      "downloadedAt": "2026-12-09T09:27:23.169852+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\javascript\\logo.svg",
+  "logoProvider": "Devicon community asset"
+}

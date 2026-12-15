@@ -1,0 +1,250 @@
+Symbian Source Code · GitHub
+Skip to content
+Navigation Menu
+Sign in
+SymbianSource
+Products
+Platform
+GitHub
+Repository hosting, code review, and collaboration
+Copilot
+AI coding agent for tasks, projects, and automated work
+Build & Ship
+Actions
+CI/CD and automation
+Code Quality
+Quality analysis, fixes, and enforcement
+Codespaces
+Cloud development environments
+Secure
+Code Security
+Vulnerability detection and remediation
+Secret Protection
+Secret scanning and leak prevention
+All Features
+Developers
+Learn
+Documentation
+Training
+Certifications
+Build
+Build with Copilot
+Customize Copilot
+Integrations
+Explore
+Trending repos
+GitHub Sponsors
+Developer articles
+Changelog
+Changelog
+Your source for the latest features, improvements, and fixes across GitHub products, all in one place.
+Businesses
+By Stage
+Enterprises
+Small and medium teams
+Startups
+Nonprofits
+By Industry
+Healthcare
+Financial services
+Manufacturing
+Government
+See all industries
+Evaluate GitHub
+Why GitHub
+Customer Stories
+Business insights
+Trust Center
+Add-ons
+GitHub Advanced Security
+Enterprise-grade code security
+Copilot for business
+Enterprise-grade AI features
+Premium Support
+Enterprise-grade 24/7 support
+Resources
+Learn & Connect
+Documentation
+Resource center
+Blog
+Events & webinars
+Community Forum
+Customer Stories
+Integrations
+Support
+Customer support
+Training
+GitHub Status
+Company
+About
+Partners
+Changelog
+GitHub Universe
+GitHub Universe
+The event for developers, by developers — talks, workshops, and what’s next for GitHub.
+Pricing
+Search
+/
+Sign in
+Sign up
+Appearance settings
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+{{ message }}
+Symbian Source Code
+Final repositories from the defunct Symbian Foundation
+Overview
+Repositories
+Projects
+Packages
+People
+More
+Overview
+Repositories
+Projects
+Packages
+People
+Pinned
+Loading
+oss.FCL.sf.os.kernelhwsrv
+oss.FCL.sf.os.kernelhwsrv
+Public
+Symbian OS Kernel
+C++
+646
+105
+Repositories
+Loading
+Type
+Select type
+All
+Public
+Sources
+Forks
+Archived
+Mirrors
+Templates
+Language
+Select language
+All
+C
+C#
+C++
+HTML
+Java
+JavaScript
+Makefile
+Perl
+Python
+Shell
+Sort
+Select order
+Last updated
+Name
+Stars
+Showing 10 of 216 repositories
+oss.FCL.sf.os.kernelhwsrv
+Public
+Symbian OS Kernel
+SymbianSource/oss.FCL.sf.os.kernelhwsrv's past year of commit activity
+C++
+646
+105
+1
+0
+Updated
+Apr 21, 2021
+oss.FCL.sftools.fbf.utilities
+Public
+Symbian Utilities
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+SymbianSource/oss.FCL.sftools.fbf.utilities's past year of commit activity
+Perl
+11
+7
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.projects.tools
+Public
+Symbian Tools Descriptions
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+SymbianSource/oss.FCL.sftools.fbf.projects.tools's past year of commit activity
+2
+4
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.projects.platforms
+Public
+Symbian Platform Descriptions
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+SymbianSource/oss.FCL.sftools.fbf.projects.platforms's past year of commit activity
+2
+7
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.projects.packages
+Public
+Symbian Package Descriptions
+SymbianSource/oss.FCL.sftools.fbf.projects.packages's past year of commit activity
+2
+6
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.hudson
+Public
+Symbian Hudson
+SymbianSource/oss.FCL.sftools.fbf.hudson's past year of commit activity
+1
+6
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.configs.pkgbuild
+Public
+Symbian Pkgbuild Config
+SymbianSource/oss.FCL.sftools.fbf.configs.pkgbuild's past year of commit activity
+Perl
+1
+6
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.configs.default
+Public
+Symbian Default Build Config
+SymbianSource/oss.FCL.sftools.fbf.configs.default's past year of commit activity
+C++
+2
+5
+0
+0
+Updated
+Nov 7, 2016
+oss.FCL.sftools.fbf.buildmanifest

@@ -1,0 +1,4 @@
+Historical facts: UCLA first internet message; Internet Society Internet history; CERN birth of the web.
+Geographic geometry: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson
+Natural Earth public-domain terms: https://www.naturalearthdata.com/about/terms-of-use/
+All illustrative terminals, envelopes, routers, phones, servers, cables, documents and lighting are drawn by Canvas code; no footage or generated video.

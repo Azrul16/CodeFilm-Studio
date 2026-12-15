@@ -1,0 +1,1202 @@
+[
+  {
+    "id": 1,
+    "pose": "pose_001.png",
+    "source": "original",
+    "face_bbox": [
+      156,
+      58,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 2,
+    "pose": "pose_002.png",
+    "source": "original",
+    "face_bbox": [
+      142,
+      182,
+      116,
+      116
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 3,
+    "pose": "pose_003.png",
+    "source": "original",
+    "face_bbox": [
+      166,
+      72,
+      164,
+      164
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 4,
+    "pose": "pose_004.png",
+    "source": "original",
+    "face_bbox": [
+      166,
+      108,
+      148,
+      148
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 5,
+    "pose": "pose_005.png",
+    "source": "original",
+    "face_bbox": [
+      168,
+      120,
+      134,
+      134
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 6,
+    "pose": "pose_006.png",
+    "source": "original",
+    "face_bbox": [
+      130,
+      66,
+      160,
+      160
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 7,
+    "pose": "pose_007.png",
+    "source": "original",
+    "face_bbox": [
+      180,
+      72,
+      162,
+      162
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 8,
+    "pose": "pose_008.png",
+    "source": "original",
+    "face_bbox": [
+      140,
+      68,
+      170,
+      170
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 9,
+    "pose": "pose_009.png",
+    "source": "original",
+    "face_bbox": [
+      176,
+      84,
+      162,
+      162
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 10,
+    "pose": "pose_010.png",
+    "source": "original",
+    "face_bbox": [
+      142,
+      182,
+      124,
+      124
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 11,
+    "pose": "pose_011.png",
+    "source": "additional",
+    "face_bbox": [
+      212,
+      108,
+      192,
+      192
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 12,
+    "pose": "pose_012.png",
+    "source": "additional",
+    "face_bbox": [
+      196,
+      114,
+      206,
+      206
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 13,
+    "pose": "pose_013.png",
+    "source": "additional",
+    "face_bbox": [
+      168,
+      112,
+      168,
+      168
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 14,
+    "pose": "pose_014.png",
+    "source": "additional",
+    "face_bbox": [
+      156,
+      116,
+      168,
+      168
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 15,
+    "pose": "pose_015.png",
+    "source": "additional",
+    "face_bbox": [
+      118,
+      102,
+      172,
+      172
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 16,
+    "pose": "pose_016.png",
+    "source": "additional",
+    "face_bbox": [
+      202,
+      90,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 17,
+    "pose": "pose_017.png",
+    "source": "additional",
+    "face_bbox": [
+      248,
+      100,
+      168,
+      168
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 18,
+    "pose": "pose_018.png",
+    "source": "additional",
+    "face_bbox": [
+      198,
+      100,
+      176,
+      176
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 19,
+    "pose": "pose_019.png",
+    "source": "additional",
+    "face_bbox": [
+      163,
+      104,
+      153,
+      153
+    ],
+    "face_detected": false
+  },
+  {
+    "id": 20,
+    "pose": "pose_020.png",
+    "source": "additional",
+    "face_bbox": [
+      156,
+      100,
+      180,
+      180
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 21,
+    "pose": "pose_021.png",
+    "source": "additional",
+    "face_bbox": [
+      204,
+      104,
+      208,
+      208
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 22,
+    "pose": "pose_022.png",
+    "source": "additional",
+    "face_bbox": [
+      198,
+      112,
+      176,
+      176
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 23,
+    "pose": "pose_023.png",
+    "source": "additional",
+    "face_bbox": [
+      198,
+      106,
+      184,
+      184
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 24,
+    "pose": "pose_024.png",
+    "source": "additional",
+    "face_bbox": [
+      156,
+      110,
+      208,
+      208
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 25,
+    "pose": "pose_025.png",
+    "source": "additional",
+    "face_bbox": [
+      126,
+      112,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 26,
+    "pose": "pose_026.png",
+    "source": "additional",
+    "face_bbox": [
+      256,
+      106,
+      164,
+      164
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 27,
+    "pose": "pose_027.png",
+    "source": "additional",
+    "face_bbox": [
+      230,
+      100,
+      176,
+      176
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 28,
+    "pose": "pose_028.png",
+    "source": "additional",
+    "face_bbox": [
+      186,
+      96,
+      190,
+      190
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 29,
+    "pose": "pose_029.png",
+    "source": "additional",
+    "face_bbox": [
+      178,
+      98,
+      184,
+      184
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 30,
+    "pose": "pose_030.png",
+    "source": "additional",
+    "face_bbox": [
+      148,
+      98,
+      172,
+      172
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 31,
+    "pose": "pose_031.png",
+    "source": "additional",
+    "face_bbox": [
+      198,
+      102,
+      196,
+      196
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 32,
+    "pose": "pose_032.png",
+    "source": "additional",
+    "face_bbox": [
+      244,
+      106,
+      166,
+      166
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 33,
+    "pose": "pose_033.png",
+    "source": "additional",
+    "face_bbox": [
+      176,
+      96,
+      188,
+      188
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 34,
+    "pose": "pose_034.png",
+    "source": "additional",
+    "face_bbox": [
+      134,
+      114,
+      152,
+      152
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 35,
+    "pose": "pose_035.png",
+    "source": "additional",
+    "face_bbox": [
+      114,
+      98,
+      184,
+      184
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 36,
+    "pose": "pose_036.png",
+    "source": "additional",
+    "face_bbox": [
+      163,
+      104,
+      153,
+      153
+    ],
+    "face_detected": false
+  },
+  {
+    "id": 37,
+    "pose": "pose_037.png",
+    "source": "additional",
+    "face_bbox": [
+      222,
+      94,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 38,
+    "pose": "pose_038.png",
+    "source": "additional",
+    "face_bbox": [
+      192,
+      102,
+      162,
+      162
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 39,
+    "pose": "pose_039.png",
+    "source": "additional",
+    "face_bbox": [
+      200,
+      94,
+      176,
+      176
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 40,
+    "pose": "pose_040.png",
+    "source": "additional",
+    "face_bbox": [
+      140,
+      96,
+      162,
+      162
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 41,
+    "pose": "pose_041.png",
+    "source": "additional",
+    "face_bbox": [
+      192,
+      94,
+      200,
+      200
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 42,
+    "pose": "pose_042.png",
+    "source": "additional",
+    "face_bbox": [
+      190,
+      106,
+      182,
+      182
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 43,
+    "pose": "pose_043.png",
+    "source": "additional",
+    "face_bbox": [
+      184,
+      96,
+      198,
+      198
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 44,
+    "pose": "pose_044.png",
+    "source": "additional",
+    "face_bbox": [
+      164,
+      106,
+      182,
+      182
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 45,
+    "pose": "pose_045.png",
+    "source": "additional",
+    "face_bbox": [
+      136,
+      104,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 46,
+    "pose": "pose_046.png",
+    "source": "additional",
+    "face_bbox": [
+      246,
+      100,
+      178,
+      178
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 47,
+    "pose": "pose_047.png",
+    "source": "additional",
+    "face_bbox": [
+      210,
+      96,
+      192,
+      192
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 48,
+    "pose": "pose_048.png",
+    "source": "additional",
+    "face_bbox": [
+      196,
+      98,
+      184,
+      184
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 49,
+    "pose": "pose_049.png",
+    "source": "additional",
+    "face_bbox": [
+      168,
+      92,
+      192,
+      192
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 50,
+    "pose": "pose_050.png",
+    "source": "additional",
+    "face_bbox": [
+      140,
+      98,
+      180,
+      180
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 51,
+    "pose": "pose_051.png",
+    "source": "additional",
+    "face_bbox": [
+      208,
+      112,
+      162,
+      162
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 52,
+    "pose": "pose_052.png",
+    "source": "additional",
+    "face_bbox": [
+      220,
+      114,
+      172,
+      172
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 53,
+    "pose": "pose_053.png",
+    "source": "additional",
+    "face_bbox": [
+      164,
+      94,
+      212,
+      212
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 54,
+    "pose": "pose_054.png",
+    "source": "additional",
+    "face_bbox": [
+      182,
+      104,
+      170,
+      170
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 55,
+    "pose": "pose_055.png",
+    "source": "additional",
+    "face_bbox": [
+      132,
+      104,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 56,
+    "pose": "pose_056.png",
+    "source": "additional",
+    "face_bbox": [
+      228,
+      98,
+      176,
+      176
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 57,
+    "pose": "pose_057.png",
+    "source": "additional",
+    "face_bbox": [
+      250,
+      92,
+      178,
+      178
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 58,
+    "pose": "pose_058.png",
+    "source": "additional",
+    "face_bbox": [
+      202,
+      92,
+      180,
+      180
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 59,
+    "pose": "pose_059.png",
+    "source": "additional",
+    "face_bbox": [
+      192,
+      98,
+      172,
+      172
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 60,
+    "pose": "pose_060.png",
+    "source": "additional",
+    "face_bbox": [
+      132,
+      102,
+      144,
+      144
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 61,
+    "pose": "pose_061.png",
+    "source": "additional",
+    "face_bbox": [
+      198,
+      114,
+      176,
+      176
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 62,
+    "pose": "pose_062.png",
+    "source": "additional",
+    "face_bbox": [
+      206,
+      104,
+      168,
+      168
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 63,
+    "pose": "pose_063.png",
+    "source": "additional",
+    "face_bbox": [
+      162,
+      102,
+      180,
+      180
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 64,
+    "pose": "pose_064.png",
+    "source": "additional",
+    "face_bbox": [
+      136,
+      92,
+      212,
+      212
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 65,
+    "pose": "pose_065.png",
+    "source": "additional",
+    "face_bbox": [
+      110,
+      110,
+      152,
+      152
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 66,
+    "pose": "pose_066.png",
+    "source": "additional",
+    "face_bbox": [
+      248,
+      108,
+      172,
+      172
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 67,
+    "pose": "pose_067.png",
+    "source": "additional",
+    "face_bbox": [
+      188,
+      90,
+      196,
+      196
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 68,
+    "pose": "pose_068.png",
+    "source": "additional",
+    "face_bbox": [
+      163,
+      104,
+      153,
+      153
+    ],
+    "face_detected": false
+  },
+  {
+    "id": 69,
+    "pose": "pose_069.png",
+    "source": "additional",
+    "face_bbox": [
+      104,
+      144,
+      312,
+      312
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 70,
+    "pose": "pose_070.png",
+    "source": "additional",
+    "face_bbox": [
+      140,
+      98,
+      160,
+      160
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 71,
+    "pose": "pose_071.png",
+    "source": "additional",
+    "face_bbox": [
+      220,
+      114,
+      194,
+      194
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 72,
+    "pose": "pose_072.png",
+    "source": "additional",
+    "face_bbox": [
+      230,
+      116,
+      188,
+      188
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 73,
+    "pose": "pose_073.png",
+    "source": "additional",
+    "face_bbox": [
+      162,
+      120,
+      178,
+      178
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 74,
+    "pose": "pose_074.png",
+    "source": "additional",
+    "face_bbox": [
+      148,
+      112,
+      194,
+      194
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 75,
+    "pose": "pose_075.png",
+    "source": "additional",
+    "face_bbox": [
+      126,
+      114,
+      178,
+      178
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 76,
+    "pose": "pose_076.png",
+    "source": "additional",
+    "face_bbox": [
+      208,
+      118,
+      196,
+      196
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 77,
+    "pose": "pose_077.png",
+    "source": "additional",
+    "face_bbox": [
+      226,
+      98,
+      170,
+      170
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 78,
+    "pose": "pose_078.png",
+    "source": "additional",
+    "face_bbox": [
+      152,
+      80,
+      260,
+      260
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 79,
+    "pose": "pose_079.png",
+    "source": "additional",
+    "face_bbox": [
+      184,
+      102,
+      188,
+      188
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 80,
+    "pose": "pose_080.png",
+    "source": "additional",
+    "face_bbox": [
+      130,
+      100,
+      182,
+      182
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 81,
+    "pose": "pose_081.png",
+    "source": "additional",
+    "face_bbox": [
+      198,
+      96,
+      208,
+      208
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 82,
+    "pose": "pose_082.png",
+    "source": "additional",
+    "face_bbox": [
+      190,
+      110,
+      196,
+      196
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 83,
+    "pose": "pose_083.png",
+    "source": "additional",
+    "face_bbox": [
+      174,
+      100,
+      218,
+      218
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 84,
+    "pose": "pose_084.png",
+    "source": "additional",
+    "face_bbox": [
+      194,
+      106,
+      196,
+      196
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 85,
+    "pose": "pose_085.png",
+    "source": "additional",
+    "face_bbox": [
+      150,
+      112,
+      162,
+      162
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 86,
+    "pose": "pose_086.png",
+    "source": "additional",
+    "face_bbox": [
+      224,
+      108,
+      160,
+      160
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 87,
+    "pose": "pose_087.png",
+    "source": "additional",
+    "face_bbox": [
+      180,
+      100,
+      202,
+      202
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 88,
+    "pose": "pose_088.png",
+    "source": "additional",
+    "face_bbox": [
+      188,
+      94,
+      210,
+      210
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 89,
+    "pose": "pose_089.png",
+    "source": "additional",
+    "face_bbox": [
+      148,
+      86,
+      224,
+      224
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 90,
+    "pose": "pose_090.png",
+    "source": "additional",
+    "face_bbox": [
+      124,
+      112,
+      168,
+      168
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 91,
+    "pose": "pose_091.png",
+    "source": "additional",
+    "face_bbox": [
+      208,
+      100,
+      196,
+      196
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 92,
+    "pose": "pose_092.png",
+    "source": "additional",
+    "face_bbox": [
+      174,
+      114,
+      174,
+      174
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 93,
+    "pose": "pose_093.png",
+    "source": "additional",
+    "face_bbox": [
+      154,
+      114,
+      172,
+      172
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 94,
+    "pose": "pose_094.png",
+    "source": "additional",
+    "face_bbox": [
+      150,
+      98,
+      202,
+      202
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 95,
+    "pose": "pose_095.png",
+    "source": "additional",
+    "face_bbox": [
+      120,
+      100,
+      202,
+      202
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 96,
+    "pose": "pose_096.png",
+    "source": "additional",
+    "face_bbox": [
+      216,
+      110,
+      166,
+      166
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 97,
+    "pose": "pose_097.png",
+    "source": "additional",
+    "face_bbox": [
+      234,
+      100,
+      188,
+      188
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 98,
+    "pose": "pose_098.png",
+    "source": "additional",
+    "face_bbox": [
+      178,
+      98,
+      198,
+      198
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 99,
+    "pose": "pose_099.png",
+    "source": "additional",
+    "face_bbox": [
+      166,
+      104,
+      170,
+      170
+    ],
+    "face_detected": true
+  },
+  {
+    "id": 100,
+    "pose": "pose_100.png",
+    "source": "additional",
+    "face_bbox": [
+      142,
+      92,
+      184,
+      184
+    ],
+    "face_detected": true
+  }
+]

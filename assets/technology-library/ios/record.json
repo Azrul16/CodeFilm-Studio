@@ -1,0 +1,29 @@
+{
+  "id": "ios",
+  "name": "iOS",
+  "docs": "https://developer.apple.com/ios/",
+  "brandTerms": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+  "example": [],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://developer.apple.com/ios/",
+      "resolvedUrl": "https://developer.apple.com/ios/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\ios\\documentation.html",
+      "sha256": "74d57c11af6fbad90890130cd0fa70251bfa047e4c947251b2f6b31b36a3a6e2",
+      "downloadedAt": "2026-12-09T09:26:20.202285+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "resolvedUrl": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\ios\\terms.txt",
+      "sha256": "df9c31db8a01e269543c3913acf417679734f1032fae7b88b7f3ad5172f3edc8",
+      "downloadedAt": "2026-12-09T09:27:20.802032+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": []
+}

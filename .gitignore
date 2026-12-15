@@ -1,0 +1,8 @@
+node_modules/
+outputs/
+*.codefilm-work-*/
+__pycache__/
+tools/runtime/
+tools/build/
+tools/*.log
+models/

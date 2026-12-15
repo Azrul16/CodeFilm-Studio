@@ -1,0 +1,250 @@
+Flutter architectural overview
+Skip to main content
+Flutter
+Docs
+Guides
+Learn
+AI
+Reference
+Light
+Dark
+Automatic
+Flutter
+Flutter
+Docs
+Flutter
+API
+Flutter
+Blog
+Dart
+DartPad
+pub.dev
+Guides
+Learn
+AI
+Reference
+Get started
+Install Flutter
+Learn Flutter
+User interface
+Introduction
+Widget catalog
+Overview
+Design systems
+Cupertino
+Material
+Base widgets
+Accessibility
+Animation
+Assets
+Async
+Basics
+Input
+Interaction
+Layout
+Painting
+Scrolling
+Styling
+Text
+Layout
+Introduction
+Build a layout
+Lists & grids
+Create and use lists
+Create a horizontal list
+Create a grid view
+Create lists with different types of items
+Create lists with spaced items
+Work with long lists
+Scrolling
+Overview
+Use slivers to achieve fancy scrolling
+Place a floating app bar above a list
+Create a scrolling parallax effect
+Adaptive & responsive design
+Overview
+General approach
+SafeArea & MediaQuery
+Large screens & foldables
+User input & accessibility
+Capabilities & policies
+Automatic platform adaptations
+Best practices
+Additional resources
+Design & theming
+Share styles with themes
+Material design
+Cupertino design
+Text
+Fonts & typography
+Use a custom font
+Export fonts from a package
+Google Fonts package
+Custom graphics
+Use custom fragment shaders
+Interactivity
+Add interactivity to your app
+Gestures
+Introduction
+Handle taps
+Drag an object outside an app
+Drag a UI element within an app
+Add Material touch ripples
+Implement swipe to dismiss
+Input & forms
+Create and style a text field
+Retrieve the value of a text field
+Handle changes to a text field
+Manage focus in text fields
+Build a form with validation
+Display a snackbar
+Implement actions & shortcuts
+Manage keyboard focus
+Assets & media
+Add assets and images
+Display images from the internet
+Fade in images with a placeholder
+Play and pause a video
+Transform assets at build time
+Navigation & routing
+Overview
+Add tabs to your app
+Navigate to a new screen and back
+Send data to a new screen
+Return data from a screen
+Add a drawer to a screen
+Display a Cupertino sheet
+Set up deep linking
+Set up app links for Android
+Set up universal links for iOS
+Configure web URL strategies
+Animations & transitions
+Introduction
+Tutorial
+Implicit animations
+Animate the properties of a container
+Fade a widget in and out
+Hero animations
+Animate a page route transition
+Animate using a physics simulation
+Staggered animations
+Create a staggered menu animation
+API overview
+Accessibility
+Introduction
+UI design & styling
+Assistive technologies
+Accessibility testing
+Web accessibility
+Internationalization
+Beyond UI
+Data & backend
+State management
+Introduction
+Think declaratively
+Ephemeral vs app state
+Simple app state management
+Options
+Networking & http
+Overview
+Fetch data from the internet
+Make authenticated requests
+Send data to the internet
+Update data over the internet
+Delete data on the internet
+Communicate with WebSockets
+Serialization
+JSON serialization
+Parse JSON in the background
+Persistence
+Choose a database
+Store key-value data on disk
+Read and write files
+Persist data with SQLite
+Persist data with Cloud Firestore
+Firebase
+Overview
+Add Firebase to your Flutter app
+Google APIs
+App architecture
+Introduction
+Architecture concepts
+Guide to app architecture
+Architecture case study
+Overview
+UI layer
+Data layer
+Dependency injection
+Testing each layer
+Recommendations
+Design patterns
+Native interop
+Overview
+Pigeon
+FFIgen
+Overview
+dart:ffi
+Bind to native code
+JNIgen
+Platform channels
+Platform integration
+Supported platforms
+Build desktop apps with Flutter
+Android
+Set up Android development
+Add a splash screen
+Add predictive back
+Host a native Android view
+Calling JetPack APIs
+Launch a Jetpack Compose activity
+Restore state on Android
+Target ChromeOS with Android
+Protect your app's sensitive content
+Request local network permissions
+iOS
+Set up iOS development
+Leverage Apple's system libraries
+Add a launch screen
+Add iOS App Clip support
+Add iOS app extensions
+Host a native iOS view
+Enable debugging on iOS
+Restore state on iOS
+Linux
+Set up Linux development
+Build a Linux app
+macOS
+Set up macOS development
+Build a macOS app
+Host a native macOS view
+Web
+Web support in Flutter
+Set up web development
+Set up a configuration file
+Build a web app
+Compile to WebAssembly
+Customize app initialization
+Add Flutter to any web app
+Web content in Flutter
+Display images on the web
+Web FAQ
+Windows
+Set up Windows development
+Build a Windows app
+Packages & plugins
+Use packages & plugins
+Package dependency management
+Develop packages & plugins
+Ship skills with packages
+Swift Package Manager
+For app developers
+For plugin authors
+Flutter Favorites
+Package repository
+Testing & debugging
+Testing
+Overview
+Unit testing
+Introduction
+Mock dependencies
+Widget testing

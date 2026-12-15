@@ -1,0 +1,16 @@
+{
+  "project": "Presenter Talking Character Kit",
+  "poses": 100,
+  "talking_webm": 100,
+  "sample_gifs": 10,
+  "resolution": [
+    480,
+    650
+  ],
+  "webm_fps": 12,
+  "webm_duration_sec": 1.833,
+  "transparent": true,
+  "audio_included": false,
+  "voice_sync": "generic demonstration loop, optional audio loudness-driven sync via included Python scripts",
+  "source_notes": "10 original higher-resolution characters; 90 additional smaller generated character figures"
+}

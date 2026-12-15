@@ -1,0 +1,76 @@
+{
+  "id": "flutter",
+  "name": "Flutter",
+  "docs": "https://docs.flutter.dev/resources/architectural-overview",
+  "brandTerms": "https://raw.githubusercontent.com/flutter/flutter/master/LICENSE",
+  "example": [
+    "void main() => runApp(",
+    "  const Center(",
+    "    child: Text('Hello, world!', key: Key('title'), textDirection: TextDirection.ltr),",
+    "  ),",
+    ");"
+  ],
+  "exampleKind": "Excerpt downloaded from the Flutter hello_world example; see upstream-source.txt and terms.txt",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://docs.flutter.dev/resources/architectural-overview",
+      "resolvedUrl": "https://docs.flutter.dev/resources/architectural-overview",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\documentation.html",
+      "sha256": "d66fa15658576a895ba4b6bdf4af55a0c6fcb12a760a2bcff273fc9bf3ea07d6",
+      "downloadedAt": "2026-12-09T09:26:22.286169+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://flutter.dev/assets/flutter-logo.0982ab0744cbcd305bfb59e364e0b006.svg",
+      "resolvedUrl": "https://flutter.dev/assets/flutter-logo.0982ab0744cbcd305bfb59e364e0b006.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\logo.svg",
+      "sha256": "81ca40d9013cace241a777641ea4dbb2830938edcc1872085e11dfd18548f1da",
+      "downloadedAt": "2026-12-09T09:26:22.557166+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "source-code",
+      "url": "https://raw.githubusercontent.com/flutter/flutter/master/examples/hello_world/lib/main.dart",
+      "resolvedUrl": "https://raw.githubusercontent.com/flutter/flutter/master/examples/hello_world/lib/main.dart",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\upstream-source.txt",
+      "sha256": "2a09b5a215eed2e6cab96338a6b892f674c8ffbde86710bbea49fc5fa06a1a6f",
+      "downloadedAt": "2026-12-09T09:26:22.948587+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://raw.githubusercontent.com/flutter/flutter/master/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/flutter/flutter/master/LICENSE",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\terms.txt",
+      "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+      "downloadedAt": "2026-12-09T09:27:22.983581+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "diagram",
+      "url": "https://docs.flutter.dev/assets/images/docs/arch-overview/render-pipeline.png",
+      "resolvedUrl": "https://docs.flutter.dev/assets/images/docs/arch-overview/render-pipeline.png",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\diagram.png",
+      "sha256": "082895278462be5e111178c1869dbde97046b0ffdf040c97a0e3e9d421a3fc6e",
+      "downloadedAt": "2026-12-09T09:27:23.757195+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "reference-documentation",
+      "url": "https://docs.flutter.dev/tools/hot-reload",
+      "resolvedUrl": "https://docs.flutter.dev/tools/hot-reload",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\reference.html",
+      "sha256": "2a9d3588d9f38215d95b4aaf908d1eacf6ecc0c81bc0553583f8b4080b7b6a89",
+      "downloadedAt": "2026-12-09T09:30:10.252620+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\logo.svg",
+  "logoProvider": "Publisher-hosted asset",
+  "downloadedCode": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\upstream-source.txt",
+  "diagram": "D:\\CodeFilm Studio\\assets\\technology-library\\flutter\\diagram.png",
+  "diagramTerms": "https://docs.flutter.dev/tos"
+}

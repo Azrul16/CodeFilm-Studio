@@ -1,0 +1,44 @@
+{
+  "id": "objective-c",
+  "name": "Objective-C",
+  "docs": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html",
+  "brandTerms": "https://github.com/devicons/devicon/blob/master/LICENSE",
+  "example": [
+    "@autoreleasepool {",
+    "  NSLog(@\"Hello, world!\");",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html",
+      "resolvedUrl": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\objective-c\\documentation.html",
+      "sha256": "8cc6386df52599fe2a8923d10f61c7e186248269622fc2479939d92405839b78",
+      "downloadedAt": "2026-12-09T09:26:20.059157+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/objectivec/objectivec-plain.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/devicons/devicon/master/icons/objectivec/objectivec-plain.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\objective-c\\logo.svg",
+      "sha256": "8ef92e435763fc39f5b66d09d77267383550a22685ceec5ef2783ebb8f3101b6",
+      "downloadedAt": "2026-12-09T09:26:20.395302+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://github.com/devicons/devicon/blob/master/LICENSE",
+      "resolvedUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\objective-c\\terms.txt",
+      "sha256": "14ed65a1f145986ff03ded3fc20a7dd5584d803a397f8f4e225a74b05201cd86",
+      "downloadedAt": "2026-12-09T09:27:22.021170+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\objective-c\\logo.svg",
+  "logoProvider": "Devicon community asset"
+}

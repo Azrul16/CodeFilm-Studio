@@ -1,0 +1,45 @@
+{
+  "id": "cordova",
+  "name": "Apache Cordova",
+  "docs": "https://cordova.apache.org/docs/en/latest/guide/overview/",
+  "brandTerms": "https://www.apache.org/licenses/LICENSE-2.0",
+  "example": [
+    "document.addEventListener(",
+    "  'deviceready',",
+    "  () => console.log('Device ready')",
+    ");"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://cordova.apache.org/docs/en/latest/guide/overview/",
+      "resolvedUrl": "https://cordova.apache.org/docs/en/latest/guide/overview/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\cordova\\documentation.html",
+      "sha256": "3e833f7c2115b3b865f1bb30dd46c84c12be1123ff212ad298e5976df49a77b8",
+      "downloadedAt": "2026-12-09T09:26:20.711171+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://cordova.apache.org/static/img/cordova-logo-newbrand.svg",
+      "resolvedUrl": "https://cordova.apache.org/static/img/cordova-logo-newbrand.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\cordova\\logo.svg",
+      "sha256": "08fe2bb7035265165e2f7c3e098efbe5a1d46e436a74301e7cd1fe87011268cc",
+      "downloadedAt": "2026-12-09T09:26:20.982141+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "resolvedUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\cordova\\terms.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "downloadedAt": "2026-12-09T09:27:22.403331+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\cordova\\logo.svg",
+  "logoProvider": "Publisher-hosted asset"
+}

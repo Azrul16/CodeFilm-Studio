@@ -1,0 +1,29 @@
+{
+  "id": "macos",
+  "name": "macOS",
+  "docs": "https://developer.apple.com/macos/",
+  "brandTerms": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+  "example": [],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://developer.apple.com/macos/",
+      "resolvedUrl": "https://developer.apple.com/macos/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\macos\\documentation.html",
+      "sha256": "3ccef602c392cb9b6d8a84d1065b0ae013fcface7668738bad90744345ba740e",
+      "downloadedAt": "2026-12-09T09:30:10.350701+00:00",
+      "status": "downloaded"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "resolvedUrl": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\macos\\terms.txt",
+      "sha256": "d2a9fc258b0440da66a02f6f6e1354d3b94528fb7495423c6099d1af7d728588",
+      "downloadedAt": "2026-12-09T09:30:11.762898+00:00",
+      "status": "downloaded"
+    }
+  ],
+  "warnings": []
+}

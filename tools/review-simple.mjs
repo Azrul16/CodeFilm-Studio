@@ -1,0 +1,36 @@
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const require=createRequire('D:/obs video/Evolution of app development/film_project/package.json');
+const puppeteer=require('puppeteer-core');
+const info=JSON.parse(fs.readFileSync('outputs/simple-verification/session.json','utf8'));
+const browser=await puppeteer.launch({executablePath:process.env.USERPROFILE+'/.cache/hyperframes/chrome/chrome-headless-shell/win64-158.0.8127.107/chrome-headless-shell-win64/chrome-headless-shell.exe',headless:true,args:['--no-sandbox']});
+try{
+ const page=await browser.newPage();await page.setViewport({width:1440,height:1000,deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(`http://127.0.0.1:${info.port}/#${info.token}`,{waitUntil:'networkidle0'});
+ await page.waitForFunction(()=>document.querySelector('#setupState').textContent==='Local renderer ready');
+ await page.evaluate(async()=>{const s=await api('state');const ready=s.jobs.find(j=>j.status==='ready');if(ready)updateJob(ready);});
+ await page.waitForFunction(()=>!document.querySelector('#video').hidden);
+ const names=await page.$$eval('#form input:not([type=file]),#form textarea,#form select',els=>els.map(e=>e.name).sort());
+ if(JSON.stringify(names)!==JSON.stringify(['audio','noiseReduction','orientation','resolution','script']))throw Error('Unexpected input settings '+names);
+ await page.waitForFunction(()=>document.querySelector('#video').readyState>=2);
+ await page.evaluate(()=>document.querySelector('#video').currentTime=1.8);
+ await new Promise(r=>setTimeout(r,300));
+ await page.screenshot({path:'outputs/simple-verification/browser-landscape.png',fullPage:true});
+ await page.$eval('#audio',e=>e.value='D:/CodeFilm Studio/outputs/v2-verification/voice.wav');
+ await page.$eval('#script',e=>e.value='1\n00:00:00,000 --> 00:00:04,000\nOne shared app reaches every smartphone.\n\n2\n00:00:04,000 --> 00:00:10,000\nA connected experience reaches every screen.');
+ await page.select('#resolution','1080p');await page.select('#orientation','portrait');await page.select('#noiseReduction','low');
+ await page.click('#sample');
+ await page.waitForFunction(()=>['preparing','rendering','reviewing'].includes(document.querySelector('#jobStatus').textContent),{timeout:10000});
+ await page.waitForFunction(()=>['ready','failed'].includes(document.querySelector('#jobStatus').textContent),{timeout:180000});
+ if(await page.$eval('#jobStatus',e=>e.textContent)!=='ready')throw Error(await page.$eval('#logs',e=>e.textContent));
+ await page.waitForFunction(()=>document.querySelector('#reviewResult').textContent.includes('1080 x 1920'));
+ await page.waitForFunction(()=>document.querySelector('#video').readyState>=2);
+ await page.evaluate(()=>document.querySelector('#video').currentTime=1.8);await new Promise(r=>setTimeout(r,300));
+ await page.screenshot({path:'outputs/simple-verification/browser-portrait.png',fullPage:true});
+ await page.setViewport({width:390,height:844,deviceScaleFactor:1});await page.screenshot({path:'outputs/simple-verification/browser-mobile.png',fullPage:true});
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Mobile overflow');
+ if(errors.length)throw Error(errors.join(';'));
+ await page.evaluate(()=>document.querySelector('#video').play());await new Promise(r=>setTimeout(r,500));
+ const result={fiveInputFields:names,portraitExportPassed:true,landscape2KExportPassed:true,playbackPassed:await page.$eval('#video',e=>!e.paused),pageErrors:errors,mobileOverflow:false};
+ fs.writeFileSync('outputs/simple-verification/browser-result.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}finally{await browser.close()}

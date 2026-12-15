@@ -1,0 +1,47 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "docs": "https://dart.dev/language",
+  "brandTerms": "https://dart.dev/terms",
+  "example": [
+    "void main() {",
+    "  final screens = ['mobile', 'web'];",
+    "  for (final screen in screens) {",
+    "    print(screen);",
+    "  }",
+    "}"
+  ],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://dart.dev/language",
+      "resolvedUrl": "https://dart.dev/language",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\dart\\documentation.html",
+      "sha256": "ab61b4ffd241c85276e088352ab29c5bc2c5cbb3c5f0d84cf6587ed0428b2bec",
+      "downloadedAt": "2026-12-09T09:26:22.833614+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "logo",
+      "url": "https://dart.dev/assets/img/logo/dart-192.svg",
+      "resolvedUrl": "https://dart.dev/assets/img/logo/dart-192.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\dart\\logo.svg",
+      "sha256": "f56021f03f95c46f1f2bcefab7de3926c82efa88a80afdd6ff797a5d3865c7a0",
+      "downloadedAt": "2026-12-09T09:26:23.096866+00:00",
+      "status": "cached"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://dart.dev/terms",
+      "resolvedUrl": "https://dart.dev/terms",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\dart\\terms.txt",
+      "sha256": "3324045fbfae7890d10cf0ab78bec5c378015cfc01764f999834f4a911f7e09c",
+      "downloadedAt": "2026-12-09T09:27:23.776134+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\dart\\logo.svg",
+  "logoProvider": "Publisher-hosted asset"
+}

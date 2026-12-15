@@ -1,0 +1,88 @@
+General Tutorials - Dev.java
+Skip Top Navigation Bar
+Learn
+Download
+Community
+Contribute
+News
+Future
+Playground
+Tutorials
+Watch & Listen
+FAQ
+Oracle University
+General Tutorials
+Your First Steps in Java
+Your first Java code
+Using IDEs
+Launching Simple Source-Code Programs
+JShell - The Java Shell Tool
+Getting to Know the Language
+Language Basics
+Object Oriented-Programming
+Generics, Lambda, and Pattern Matching
+Annotations and Exceptions
+Mastering the API
+Collections and Streams
+Managing Out-of-Memory Data
+Managing Dates and Regular Expressions
+Reflection and Method Handles
+Virtual Threads
+Organizing your Application
+Modules
+Creating Runtime and Application Images with JLink
+Getting to know the JVM
+The Core JDK Tools
+JFR, Monitoring and Troubleshooting
+Security Tools and Garbage Collection
+Other Tools
+Fundamentals of Security using JDK Libraries
+Introduction to Java Encryption/Decryption
+Fundamentals of Digital Signatures and Certificates in Java
+Monitoring Java Application Security with JDK tools and JFR Events
+Leveraging JDK Tools and Updates to Help Safeguard Java Applications
+Developing Rich Client Applications with JavaFX
+Download and Setup JavaFX
+JavaFX Fundamentals
+Introduction to JavaFX animations
+Accessibility in JavaFX
+Validate Foundational Knowledge
+Getting Started with Java Certification
+References for the latest release
+Java Documentation
+Java API Docs
+Java Release Notes
+Java Language and Virtual Machine Specifications
+Secure Coding Guidelines
+Java Administrators
+About
+About Java
+About OpenJDK
+Getting Started
+Oracle Java SE Subscription
+Downloads
+All Releases
+Source Code
+Learning Java
+Documentation
+Java 27 API Docs
+Tutorials
+FAQ
+Community
+Java User Groups
+Java Conferences
+Contributing
+Java Bugs
+Stay Informed
+Inside.java
+Newscast
+Podcast
+Java on YouTube
+@java on X
+Copyright
+© 2026 Oracle and/or its affiliates. All rights reserved.
+Terms of Use
+|
+Privacy
+|
+Trademarks

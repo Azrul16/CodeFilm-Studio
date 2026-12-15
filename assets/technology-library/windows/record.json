@@ -1,0 +1,40 @@
+{
+  "id": "windows",
+  "name": "Windows",
+  "docs": "https://learn.microsoft.com/en-us/windows/apps/",
+  "brandTerms": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+  "example": [],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/",
+      "resolvedUrl": "https://learn.microsoft.com/en-us/windows/apps/",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\windows\\documentation.html",
+      "sha256": "1b12332fd1c6e5d26d4f7dc24aff24c61fcc6bfddc7abfaeab83d413a35da100",
+      "downloadedAt": "2026-12-09T09:30:10.270260+00:00",
+      "status": "downloaded"
+    },
+    {
+      "kind": "logo",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/windows11/windows11-original.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/devicons/devicon/master/icons/windows11/windows11-original.svg",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\windows\\logo.svg",
+      "sha256": "11ac9b1e84c8c36c21629d03f26ce699b7d2e56bf702ea2e8eb2637cd2271c56",
+      "downloadedAt": "2026-12-09T09:30:10.643742+00:00",
+      "status": "downloaded"
+    },
+    {
+      "kind": "license-or-brand-terms",
+      "url": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "resolvedUrl": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\windows\\terms.txt",
+      "sha256": "6ae2f5ddb50ce4a1505f96c1ab23497682b1764a21f273406b97c37760edda31",
+      "downloadedAt": "2026-12-09T09:30:14.103394+00:00",
+      "status": "downloaded"
+    }
+  ],
+  "warnings": [],
+  "logo": "D:\\CodeFilm Studio\\assets\\technology-library\\windows\\logo.svg",
+  "logoProvider": "Devicon community asset"
+}

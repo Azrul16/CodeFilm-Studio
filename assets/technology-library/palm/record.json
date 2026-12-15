@@ -1,0 +1,20 @@
+{
+  "id": "palm",
+  "name": "Palm Pilot",
+  "docs": "https://www.computerhistory.org/revolution/mobile-computing/18/310",
+  "brandTerms": "",
+  "example": [],
+  "exampleKind": "Studio-authored illustrative fragment; not a complete application",
+  "resources": [
+    {
+      "kind": "documentation",
+      "url": "https://www.computerhistory.org/revolution/mobile-computing/18/310",
+      "resolvedUrl": "https://www.computerhistory.org/revolution/mobile-computing/18/310",
+      "path": "D:\\CodeFilm Studio\\assets\\technology-library\\palm\\documentation.html",
+      "sha256": "73a65db8610ad3ca464764c56ca96cbf67f42490c84dd54500ff2c7f08d4d842",
+      "downloadedAt": "2026-12-09T09:27:21.153165+00:00",
+      "status": "cached"
+    }
+  ],
+  "warnings": []
+}
