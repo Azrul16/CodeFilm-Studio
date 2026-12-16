@@ -70,7 +70,7 @@ def stop():
             except psutil.NoSuchProcess:pass
         try:process.terminate();process.wait(timeout=5)
         except (psutil.NoSuchProcess,psutil.TimeoutExpired):pass
-    (DATA/'processes.json').unlink(missing_ok=True);print('Owned processes stopped; projects and final videos retained')
+    (DATA/'processes.json').unlink(missing_ok=True);print('Owned processes stopped')
 
 if __name__=='__main__':
     {'start':start,'stop':stop}[sys.argv[1]]()

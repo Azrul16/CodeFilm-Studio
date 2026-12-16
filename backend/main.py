@@ -235,6 +235,32 @@ def storyboard(pid:str):_,base=get_project(pid);return db.read_json(base/'storyb
 def sources(pid:str):_,base=get_project(pid);return db.read_json(base/'research/sources.json',{})
 @app.get('/api/v1/projects/{pid}/outputs')
 def outputs(pid:str):return details(pid)['artifacts']
+
+@app.post('/api/v1/projects/{pid}/save')
+def save_videos(pid:str):
+    get_project(pid);editable(pid)
+    from .retention import save
+    try:return save(pid)
+    except ValueError as exc:raise HTTPException(409,str(exc))
+
+@app.get('/api/v1/saved')
+def saved_videos():
+    from .config import EXPORTS
+    with db.connect() as connection:rows=[dict(r) for r in connection.execute('SELECT * FROM saved_exports ORDER BY created DESC')]
+    for row in rows:
+        base=db.safe_path(EXPORTS,row['folder'])
+        row['files']=sorted(p.name for p in base.iterdir() if p.is_file() and p.name!='save-receipt.json') if base.exists() else []
+    return rows
+
+@app.get('/api/v1/saved/{sid}/{name}')
+def saved_file(sid:str,name:str):
+    from .config import EXPORTS
+    with db.connect() as connection:row=connection.execute('SELECT folder FROM saved_exports WHERE id=?',(sid,)).fetchone()
+    if not row:raise HTTPException(404,'Saved export not found')
+    try:path=db.safe_path(db.safe_path(EXPORTS,row['folder']),name)
+    except ValueError:raise HTTPException(404,'Invalid saved filename')
+    if not path.is_file():raise HTTPException(404,'Saved file missing')
+    return FileResponse(path,filename=path.name,content_disposition_type='inline')
 @app.get('/api/v1/projects/{pid}/subtitles')
 def subtitles(pid:str):_,base=get_project(pid);return db.read_json(base/'transcript/alignment.json',{})
 

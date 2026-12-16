@@ -1,5 +1,19 @@
 # TechMotion Studio progress
 
+## Temporary productions and explicit Save - 2026-12-16
+
+New production files, uploaded working copies, audio, previews, plans, research, checkpoints and exports live under `temp/productions`. Save videos atomically copies only finished, validated MP4s and small publishing/credit files into `exports`. A persistent Saved videos library serves those copies after restart. Original source files outside the session remain untouched; legacy project inputs and personal media are preserved.
+
+Normal console shutdown clears temporary files and SQLite projects/jobs/events/artifacts, then vacuums deleted metadata. A detached cleanup watcher performs the same operation after forced owner termination; a session token and console lock prevent a stale watcher from deleting a newer session. Partial saves are discarded; completed save receipts can repair a database commit interrupted by a crash. Cleanup errors are recorded and retried before startup.
+
+Verification: 65 backend tests pass. The rebuilt EXE generated actual landscape and portrait 720p MP4s; both passed quality validation and browser playback. Save created persistent copies. Subsequent Ctrl+Break and forced-owner tests each removed unsaved media and all four temporary database tables, preserved both saved-video hashes, and left an unrelated sentinel process running. An initial combined test exceeded its sentinel's 120-second lifetime; that test timeout was corrected before the successful shutdown runs. Literal window-X remains subject to the earlier desktop-environment testing limit.
+
+Disk cleanup remains incomplete: automatic approval review rejected the proposed native PowerShell removal of old `outputs`, unused legacy model directories, installer/package/build caches and legacy project generated folders. It supplied only "blocked by policy", without a detailed reason. The command did not run and those targets were not removed through another method. Existing application cleanup did remove its old root `output` and temporary working artifacts during the verified session lifecycle. Required runtimes, active models, dependencies, fonts, personal files and original legacy inputs remain intact.
+
+A separate, narrowly scoped removal of the newly created saved integration-test bundle `exports/edabf7a7d219465f82c3fe72d9474933` was also rejected with the same policy-only message. That small test bundle remains saved; it was not removed through an alternate method. This limitation concerns tool approval for the one-time cleanup, not the tested application's temporary-session cleanup.
+
+Final checks: the restarted Saved videos library played both saved MP4s with no browser exceptions or phone-width overflow. A further normal-close test again cleared unsaved files and all temporary database rows while preserving both saved-video hashes. All 28 legacy input/personal source hashes are unchanged. The application is stopped at handoff.
+
 ## Inspection
 - Cleanup update: the user authorized removal of the obsolete CodeFilm implementation. Its unused source files were removed, old dependency/source folders moved into ignored `.cache/legacy`, and the active web UI flattened into `web/`. Recursive deletion was blocked by automatic approval review without a detailed reason, so these cached backups still occupy disk space.
 - The original authored Internet-history pipeline was replaced under the later cleanup authorization. User inputs, media and exports are preserved.

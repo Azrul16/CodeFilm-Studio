@@ -1,5 +1,11 @@
 # TechMotion Studio implementation plan
 
+## Temporary production and explicit saving - 2026-12-16
+
+Implemented production work under `temp/productions`, atomic Save videos bundles under `exports`, and deletion of unsaved media plus SQLite job/artifact metadata after the owned process tree stops. An independent watcher handles forced owner termination; startup retries abandoned cleanup. Actual MP4 render/save/browser playback passes. Ctrl+Break and forced-owner tests delete temporary media and metadata, preserve saved MP4 hashes, and leave an unrelated process running. All 65 backend tests pass. Original source recordings and personal media remain untouched.
+
+Old-folder cleanup is blocked: automatic approval review rejected removal of the legacy `outputs`, generated legacy project folders, unused legacy model copies and installer/package caches with only "blocked by policy" and no detailed reason. These targets remain on disk; no alternate deletion method was used. The new temporary-production policy works independently of this outstanding cleanup.
+
 1. Inspect dependencies, isolate runtimes, establish Remotion rendering, export landscape and portrait proof videos.
 2. Add FastAPI, SQLite projects/jobs, local UI, uploads, progress and downloads.
 3. Add FFmpeg audio preparation, local Faster Whisper, script alignment and captions.

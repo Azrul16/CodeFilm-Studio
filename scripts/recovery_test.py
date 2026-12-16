@@ -5,7 +5,7 @@ import sys
 import time
 import httpx
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from backend.config import ROOT
+from backend.config import ROOT,PROJECTS
 
 def main():
     client=httpx.Client(base_url='http://127.0.0.1:8000/api/v1',headers={'X-TechMotion':'local'},timeout=60)
@@ -24,7 +24,7 @@ def main():
     else:raise TimeoutError('No cancellable render stage observed')
     while client.get('/jobs/'+jid).json()['state'] not in ('cancelled','failed'):time.sleep(.3)
     assert client.get('/jobs/'+jid).json()['state']=='cancelled'
-    checkpoint=ROOT/'projects'/pid/'checkpoints/audio.json';original_mtime=checkpoint.stat().st_mtime
+    checkpoint=PROJECTS/pid/'checkpoints/audio.json';original_mtime=checkpoint.stat().st_mtime
     retry=post(f'/jobs/{jid}/retry')['id'];start=time.monotonic()
     while time.monotonic()-start<1200:
         state=client.get('/jobs/'+retry).json()
@@ -33,7 +33,7 @@ def main():
         time.sleep(1)
     else:raise TimeoutError('Retry did not finish')
     assert checkpoint.stat().st_mtime==original_mtime,'Audio checkpoint unexpectedly recomputed'
-    quality=json.loads((ROOT/'projects'/pid/'output/quality_report.json').read_text(encoding='utf8'));assert quality['passed']
+    quality=json.loads((PROJECTS/pid/'output/quality_report.json').read_text(encoding='utf8'));assert quality['passed']
     result={'passed':True,'cancelled_job':jid,'resumed_job':retry,'project_id':pid,'audio_checkpoint_reused':True,'quality':quality}
     (ROOT/'output/recovery-test.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8');print('RECOVERY TEST PASSED',pid,flush=True)
 if __name__=='__main__':main()

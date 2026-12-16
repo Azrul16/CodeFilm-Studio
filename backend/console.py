@@ -31,6 +31,8 @@ def main():
     stopped=threading.Event()
     signal.signal(signal.SIGINT,lambda *_:stopped.set())
     if hasattr(signal,'SIGBREAK'):signal.signal(signal.SIGBREAK,lambda *_:stopped.set())
+    from .retention import begin,finish
+    token=begin()
     try:
         start()
         print('Open http://127.0.0.1:8000\nPress Ctrl+C or close this window to stop.',flush=True)
@@ -38,7 +40,9 @@ def main():
         record=read_json(DATA/'processes.json',{})['server']
         while not stopped.wait(.5):
             if not owned(record):raise RuntimeError('Web server exited; see logs/server.log')
-    finally:stop()
+    finally:
+        stop()
+        finish(token)
     return 0
 
 

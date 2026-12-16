@@ -24,6 +24,14 @@ try{
  await page('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  if(await evaluate('document.documentElement.scrollWidth > innerWidth+1'))throw new Error('Mobile horizontal overflow');
  const mobile=await page('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(root,'output/review/mobile.png'),Buffer.from(mobile.data,'base64'));
+ const savedCount=await evaluate("fetch('/api/v1/saved').then(r=>r.json()).then(rows=>rows.reduce((n,row)=>n+row.files.filter(f=>f.endsWith('.mp4')).length,0))");
+ for(let retry=0;retry<30;retry++){if(await evaluate("document.querySelectorAll('#saved-videos video').length")==savedCount)break;await new Promise(r=>setTimeout(r,100))}
+ if(await evaluate("document.querySelectorAll('#saved-videos video').length")!==savedCount)throw new Error('Saved video library failed to load');
+ for(let index=0;index<savedCount;index++){
+  const played=await evaluate(`(async()=>{const v=document.querySelectorAll('#saved-videos video')[${index}];v.muted=true;await v.play();for(let n=0;n<30&&v.currentTime<.1;n++)await new Promise(r=>setTimeout(r,100));v.pause();return v.currentTime>=.1&&!v.error})()`);
+  if(!played)throw new Error('Saved video '+index+' failed playback after restart');
+ }
+ console.log(JSON.stringify({saved_videos_checked:savedCount}));
  const completed=process.argv[2]||await evaluate("fetch('/api/v1/projects').then(r=>r.json()).then(ps=>ps.find(p=>p.job?.state==='completed'&&!p.name.startsWith('Install model:'))?.id)");
  let playback=null;
  if(completed){

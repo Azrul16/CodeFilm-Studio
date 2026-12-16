@@ -5,7 +5,8 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path(os.getenv('TECHMOTION_STATE', str(ROOT))).resolve()
-PROJECTS = STATE / 'projects'
+PROJECTS = STATE / 'temp' / 'productions'
+EXPORTS = STATE / 'exports'
 DATA = STATE / 'data'
 
 def environment() -> dict[str, str]:

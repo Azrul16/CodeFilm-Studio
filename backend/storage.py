@@ -31,6 +31,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT,job_id TEXT NOT NULL,data TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS artifacts(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,name TEXT NOT NULL,path TEXT NOT NULL,kind TEXT NOT NULL, UNIQUE(project_id,name));
         CREATE TABLE IF NOT EXISTS preferences(id INTEGER PRIMARY KEY CHECK(id=1),value TEXT NOT NULL);''')
+        db.execute('CREATE TABLE IF NOT EXISTS saved_exports(id TEXT PRIMARY KEY,name TEXT NOT NULL,created TEXT NOT NULL,folder TEXT NOT NULL)')
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_active_project_job ON jobs(project_id) WHERE state IN ('queued','running')")
 
 def safe_path(base:Path,relative:str) -> Path:

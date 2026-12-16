@@ -6,6 +6,7 @@ from pathlib import Path
 import signal
 import subprocess
 import sys
+import uuid
 
 
 class ProcessJob:
@@ -61,9 +62,15 @@ def main():
             raise ctypes.WinError(ctypes.get_last_error())
     process = None
     try:
+        token=uuid.uuid4().hex
+        env=os.environ.copy();env.update(TECHMOTION_SESSION_TOKEN=token,TECHMOTION_OWNER_PID=str(os.getpid()))
+        # Separate from the render Job and console: it cleans files after an abrupt close.
+        subprocess.Popen([str(python),'-m','backend.retention',str(os.getpid()),token],cwd=root,
+                         stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                         creationflags=(subprocess.DETACHED_PROCESS|subprocess.CREATE_NEW_PROCESS_GROUP) if os.name=='nt' else 0)
         print('TechMotion Studio - closing this console stops the application.', flush=True)
         process = subprocess.Popen([str(python), '-m', 'backend.console', '--handshake', *sys.argv[1:]],
-                                   cwd=root, stdin=subprocess.PIPE)
+                                   cwd=root, stdin=subprocess.PIPE,env=env)
         # Child waits before creating any descendants, eliminating the assignment race.
         if job:
             job.assign(process)
