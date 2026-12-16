@@ -39,6 +39,8 @@ try{& ../.runtime/node/npm.cmd ci --no-audit --no-fund;if($LASTEXITCODE -ne 0){t
 & .venv/Scripts/python.exe scripts/bootstrap.py ollama
 if($LASTEXITCODE -ne 0){throw 'Standalone Ollama installation failed.'}
 if(!$SkipModels){& "$PSScriptRoot/scripts/download_models.ps1";if($LASTEXITCODE -ne 0){throw 'Model installation failed.'}}
+& .venv/Scripts/python.exe scripts/audio_model.py
+if($LASTEXITCODE -ne 0){throw 'Narration denoiser installation failed.'}
 & .venv/Scripts/python.exe -c 'from backend.storage import init_db; init_db()'
 & .venv/Scripts/python.exe scripts/diagnostics.py
 if(!$SkipSmoke){& .venv/Scripts/python.exe scripts/render_smoke.py;if($LASTEXITCODE -ne 0){throw 'Rendering smoke test failed.'}}

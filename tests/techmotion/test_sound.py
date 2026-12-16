@@ -13,7 +13,8 @@ def test_outro_and_sparse_effects_stay_inside_original_duration(tmp_path):
     events=cues(15,scenes,30,True,True)
     assert events[-1]['kind']=='outro'
     assert all(e['time']+e['duration']<=15+.00001 for e in events)
-    assert len(events)<len(scenes)+1
+    assert len(events)<=49
+    assert any(e.get('animation')=='node_reveal' for e in events)
     first=tmp_path/'one.wav';second=tmp_path/'two.wav'
     synthesize(first,15,events);synthesize(second,15,events)
     assert first.read_bytes()==second.read_bytes()
@@ -34,3 +35,11 @@ def test_enhanced_mixed_audio_has_measured_loudness_and_no_extra_time(tmp_path):
     stats=json.loads(re.search(r'\{\s*"input_i".*?\}',diagnostic,re.S).group())
     assert abs(float(stats['input_i'])+14)<.5
     assert float(stats['input_tp'])<=-1.3
+
+
+def test_long_timeline_keeps_effect_budget_and_closing_sound():
+    scenes=[Scene(id=f'scene_{i:03}',start_frame=i*90,end_frame=(i+1)*90,narration='DNS',visual=Visual(component='dns',props=VisualProps(title='DNS',labels=['Browser','Resolver','Address']))) for i in range(100)]
+    events=cues(300,scenes,30,True,True)
+    assert len(events)==49
+    assert events[-1]['kind']=='outro'
+    assert events[-1]['time']+events[-1]['duration']==300

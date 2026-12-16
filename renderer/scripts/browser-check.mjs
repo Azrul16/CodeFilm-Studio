@@ -31,6 +31,13 @@ try{
   if(process.argv[2]){
    const layers=await evaluate("({tracks:document.querySelectorAll('.edit-track').length,credits:document.querySelectorAll('#image-credits a').length,graphics:document.querySelector('#scene-cards select')?.options.length,claims:document.querySelectorAll('.review-claim').length,overflow:document.documentElement.scrollWidth>innerWidth+1})");
    if(layers.tracks!==8||!layers.credits||!layers.claims||layers.graphics!==100||layers.overflow)throw new Error('Evidence timeline UI failed: '+JSON.stringify(layers));
+   const audio=await evaluate("({players:document.querySelectorAll('#artifacts audio').length,podcast:document.querySelector('#voice_profile')?.value,music:document.querySelector('#music')?.checked})");
+   if(audio.players<6||audio.podcast!=='podcast'||!audio.music)throw new Error('Enhanced audio UI failed: '+JSON.stringify(audio));
+   for(let index=0;index<audio.players;index++){
+    const played=await evaluate(`(async()=>{const a=document.querySelectorAll('#artifacts audio')[${index}];a.muted=true;await a.play();for(let n=0;n<30&&a.currentTime<.1;n++)await new Promise(r=>setTimeout(r,100));a.pause();return a.currentTime>=.1&&!a.error})()`);
+    if(!played)throw new Error('Audio comparison player '+index+' failed playback');
+   }
+   console.log(JSON.stringify({audio_players_checked:audio.players}));
   }
   const count=await evaluate("document.querySelectorAll('#artifacts video').length");
   if(!count)throw new Error('No completed videos available');

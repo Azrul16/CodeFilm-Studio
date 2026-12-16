@@ -41,4 +41,13 @@ Implemented exact PCM duration handling, enhanced narration/layered SFX/outro, l
 - Independent clean-Windows setup verification and broader human speech/factual review remain external acceptance checks; no such result is claimed from this machine.
 
 
-The locally runnable feature work is complete. Final regression: 55 backend tests, eight renderer tests and TypeScript pass. Independent clean-machine, literal window-X interaction and broader human editorial/speech review are unverified external checks, not claimed successes. The blocked legacy cleanup remains documented rather than bypassed.
+The preceding completion record describes the December 15 implementation. Independent clean-machine, literal window-X interaction and broader human editorial/speech review remain unverified external checks. The blocked legacy cleanup remains documented rather than bypassed.
+
+## Completed revision - 2026-12-16
+
+- Replace image-led documentary shots with full-duration registered animations and a persistent timeline rail.
+- Permit one contextual, contained image inset per video, with fixed geometry and opacity-only fades; keep credits outside the picture.
+- Add local RNNoise, podcast/natural voice presets, level-matched reference playback, original instrumental music, ducking and animation-timed effects.
+- Verify both layouts, image stability, audio duration preservation, complete MP4 exports, playback and process ownership before recording completion.
+
+Completed in production job `3b5da3b5a43e4a85aa68e04154bcebd9`. Both QHD exports passed all 13 technical checks and browser playback. Regression: 59 backend tests, eight renderer tests, TypeScript, six audio players and mobile page bounds pass. Previous exports remain in output history. Bengali caption timing and subjective editorial/vocal quality still require human review; no competitive quality benchmark is claimed.

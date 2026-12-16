@@ -146,21 +146,20 @@ def collect(project_id:str,script:str,directory:Path,offline:bool=False,provider
 
 def attach(story:Storyboard,collected:dict,directory:Path) -> None:
     destination=ROOT/'renderer/public/jobs'/story.project_id/'evidence';destination.mkdir(parents=True,exist_ok=True)
-    previous=[]
-    for index,scene in enumerate(story.scenes):
-        if scene.purpose=='manual_graphic':continue
-        choices={title for title,_ in topics(scene.narration)}
-        candidates=[a for a in collected.get('assets',[]) if a['topic'] in choices]
-        if not candidates and not choices:candidates=previous
-        if not candidates:continue
-        previous=candidates
-        # Alternate reference shots with technical explanation, rather than wallpaper.
-        selected=candidates[index%len(candidates):]+candidates[:index%len(candidates)]
-        for asset in selected[:2]:
-            shutil.copy2(directory/asset['file'],destination/asset['file'])
-            reference=asset.get('reference',{})
-            scene.evidence.append(EvidenceImage(asset=f'jobs/{story.project_id}/evidence/{asset["file"]}',
-                title=asset['title'],source_url=asset['source_url'],source_title=asset['topic'],license=asset['license'],
-                license_url=asset.get('license_url',''),author=asset['author'],caption=asset['caption'],
-                reference_url=reference.get('url',''),reference_excerpt=reference.get('excerpt','')))
+    # One contextual still per complete video, never a slideshow or wallpaper.
+    for scene in story.scenes:scene.evidence=[]
+    choices=[]
+    for index,scene in enumerate(story.scenes[1:-1],1):
+        if scene.purpose=='manual_graphic' or scene.end_frame-scene.start_frame<story.fps*2:continue
+        titles={title for title,_ in topics(scene.narration)}
+        for asset in collected.get('assets',[]):
+            if asset['topic'] not in titles:continue
+            score=3 if scene.visual.component in ('dns','hardware','gpu','architecture','database') else 1
+            if 'diagram' in asset['title'].casefold() or 'architecture' in asset['title'].casefold():score+=2
+            choices.append((score,-index,scene,asset))
+    if choices:
+        _,_,scene,asset=max(choices,key=lambda item:(item[0],item[1]))
+        shutil.copy2(directory/asset['file'],destination/asset['file'])
+        reference=asset.get('reference',{})
+        scene.evidence=[EvidenceImage(asset=f'jobs/{story.project_id}/evidence/{asset["file"]}',title=asset['title'],source_url=asset['source_url'],source_title=asset['topic'],license=asset['license'],license_url=asset.get('license_url',''),author=asset['author'],caption=asset['caption'],reference_url=reference.get('url',''),reference_excerpt=reference.get('excerpt',''))]
     story.warnings+=collected.get('warnings',[])

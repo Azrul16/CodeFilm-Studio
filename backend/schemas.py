@@ -22,7 +22,11 @@ class Settings(Strict):
     visual_mode: Literal['documentary','motion'] = 'documentary'
     offline: bool = False
     captions: bool = True
-    music: bool = False
+    music: bool = True
+    voice_profile: Literal['podcast','natural'] = 'podcast'
+    music_style: Literal['cinematic','pulse'] = 'cinematic'
+    music_gain_db: float = Field(default=-10,ge=-24,le=0)
+    sfx_gain_db: float = Field(default=0,ge=-18,le=6)
     sfx: bool = True
     model: Literal['qwen3:4b','qwen3:1.7b'] = 'qwen3:4b'
     whisper_model: Literal['auto','base','small'] = 'auto'

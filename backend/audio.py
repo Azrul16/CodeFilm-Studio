@@ -4,10 +4,11 @@ import json
 import re
 from fractions import Fraction
 import math
-from .config import binary
+from .config import ROOT,binary
 from .process import Runner
 from .schemas import Settings
 from .sound import cues,synthesize
+from .music import compose as compose_music
 
 def probe(path:Path,runner:Runner) -> dict:
     return json.loads(runner.run([binary('ffprobe'),'-v','error','-show_streams','-show_format','-of','json',str(path)],timeout=120))
@@ -24,7 +25,7 @@ def normalize_audio(source:Path,out:Path,settings:Settings,runner:Runner,filters
     peak=settings.peak-.5  # AAC encoding headroom.
     target=f'loudnorm=I={settings.loudness}:TP={peak}:LRA=11'
     prefix=filters+',' if filters else ''
-    output=runner.run([binary('ffmpeg'),'-hide_banner','-i',str(source),'-map','0:a:0','-af',prefix+target+':print_format=json','-f','null','-'])
+    output=runner.run([binary('ffmpeg'),'-hide_banner','-i',str(source),'-map','0:a:0','-af',prefix+target+':print_format=json','-f','null','-'],cwd=ROOT)
     match=re.search(r'\{\s*"input_i".*?\}',output,re.S)
     if not match:raise RuntimeError('FFmpeg did not report loudness measurements')
     stats=json.loads(match.group())
@@ -33,7 +34,7 @@ def normalize_audio(source:Path,out:Path,settings:Settings,runner:Runner,filters
         normalizer=target+measured
     else:normalizer='anull'  # Silence has no finite integrated loudness.
     limit=10**(peak/20)
-    runner.run([binary('ffmpeg'),'-v','warning','-y','-i',str(source),'-map','0:a:0','-af',prefix+normalizer+f',alimiter=limit={limit}:level=false:latency=true','-ar','48000','-ac','2' if stereo else '1','-c:a','pcm_s16le',str(out)])
+    runner.run([binary('ffmpeg'),'-v','warning','-y','-i',str(source),'-map','0:a:0','-af',prefix+normalizer+f',alimiter=limit={limit}:level=false:latency=true','-ar','48000','-ac','2' if stereo else '1','-c:a','pcm_s16le',str(out)],cwd=ROOT)
     return stats
 
 def prepare(original:Path,directory:Path,settings:Settings,runner:Runner) -> dict:
@@ -41,19 +42,33 @@ def prepare(original:Path,directory:Path,settings:Settings,runner:Runner) -> dic
     info=probe(original,runner)
     if not any(s['codec_type']=='audio' for s in info['streams']):raise ValueError('Uploaded media has no audio stream')
     estimated_duration=info['format'].get('duration')
-    filters=[]
+    filters=[];warnings=[];engine='bypass'
     if settings.enhance_voice:filters+=['highpass=f=70','lowpass=f=15500']
     if settings.noise_reduction:
-        reduction={'low':6,'medium':10,'strong':14}[settings.noise_strength]
-        filters.append(f'afftdn=nf=-40:nr={reduction}:tn=1')
+        if (ROOT/'models/audio/std.rnnn').is_file():
+            blend={'low':.6,'medium':.8,'strong':1}[settings.noise_strength]
+            filters+=['aresample=48000',f"arnndn=m='models/audio/std.rnnn':mix={blend}"];engine='rnnoise'
+        else:
+            reduction={'low':6,'medium':10,'strong':14}[settings.noise_strength]
+            filters.append(f'afftdn=nf=-40:nr={reduction}:tn=1');engine='adaptive_fft'
+            warnings.append('Neural denoiser missing; adaptive FFT cleanup used. Run setup.bat to install the pinned model.')
     if settings.deess:filters.append('deesser=i=0.15:m=0.3')
-    if settings.enhance_voice:filters+=['equalizer=f=2400:t=q:w=1:g=1.2','acompressor=threshold=0.125:ratio=2:attack=20:release=250']
+    if settings.enhance_voice:
+        if settings.voice_profile=='podcast':
+            filters+=['equalizer=f=240:t=q:w=1:g=-2.5','bass=g=1.2:f=120:w=0.7','equalizer=f=3200:t=q:w=1:g=1.8',
+                      'dynaudnorm=f=250:g=15:m=3:p=0.85:r=0.14:n=0',
+                      'acompressor=threshold=0.09:ratio=3:attack=15:release=180:makeup=1.4:knee=4:detection=rms']
+        else:filters+=['equalizer=f=2400:t=q:w=1:g=1.2','acompressor=threshold=0.125:ratio=2:attack=20:release=250']
+    # A loudness-matched reference makes the before/after comparison meaningful.
+    normalize_audio(original,directory/'narration-reference.wav',settings,runner)
+    original_duration=decoded_duration(directory/'narration-reference.wav',runner)
     loudness=normalize_audio(original,directory/'narration-clean.wav',settings,runner,','.join(filters))
     duration=decoded_duration(directory/'narration-clean.wav',runner)
+    if abs(duration-original_duration)>.05:raise RuntimeError('Vocal processing unexpectedly changed the recording length')
     runner.run([binary('ffmpeg'),'-v','warning','-y','-i',str(directory/'narration-clean.wav'),'-ar','16000','-ac','1',str(directory/'transcription.wav')])
     diagnostic=runner.run([binary('ffmpeg'),'-hide_banner','-i',str(original),'-af','silencedetect=n=-40dB:d=0.4,astats=metadata=0:reset=0','-f','null','-'])
     peaks=re.findall(r'Peak level dB:\s*([\-\d.]+)',diagnostic)
-    return {'duration_seconds':duration,'source_duration_estimate':float(estimated_duration) if estimated_duration else None,'source':info,'loudness_measurement':loudness,'peak_db':float(peaks[-1]) if peaks else None,
+    return {'duration_seconds':duration,'original_decoded_seconds':original_duration,'processing_duration_delta_seconds':duration-original_duration,'source_duration_estimate':float(estimated_duration) if estimated_duration else None,'source':info,'enhancement_engine':engine,'profile':settings.voice_profile,'warnings':warnings,'loudness_measurement':loudness,'peak_db':float(peaks[-1]) if peaks else None,
             'clipping_possible':bool(peaks and float(peaks[-1])>=-.01),
             'silence_starts':[float(x) for x in re.findall(r'silence_start: ([\d.]+)',diagnostic)]}
 
@@ -68,13 +83,18 @@ def mix(directory:Path,settings:Settings,duration:float,runner:Runner,scenes:lis
     graph=[];streams=['[voice]'];idx=1
     graph.append(f'[0:a]asplit={1+int(settings.music)+int(bool(events))}[voice]'+('[music_control]' if settings.music else '')+('[fx_control]' if events else ''))
     if settings.music:
-        inputs+=['-f','lavfi','-i',f'aevalsrc=0.008*(sin(2*PI*110*t)+0.4*sin(2*PI*164.81*t)):s=48000:d={duration}']
-        graph.append(f'[{idx}:a][music_control]sidechaincompress=threshold=0.025:ratio=8:attack=15:release=300[music]')
+        raw_music=directory/'music-composed.wav';compose_music(raw_music,duration,settings.music_style)
+        music=directory/'music-bed.wav'
+        normalize_audio(raw_music,music,settings.model_copy(update={'loudness':-18}),runner,stereo=True);raw_music.unlink(missing_ok=True)
+        inputs+=['-i',str(music)]
+        graph.append(f'[{idx}:a]volume={settings.music_gain_db}dB,equalizer=f=2200:t=q:w=0.7:g=-3[bed]')
+        graph.append('[bed][music_control]sidechaincompress=threshold=0.06:ratio=5:attack=35:release=550:link=average[music]')
         streams.append('[music]');idx+=1
     if events:
         effects=directory/'effects.wav';synthesize(effects,duration,events)
         inputs+=['-i',str(effects)]
-        graph.append(f'[{idx}:a][fx_control]sidechaincompress=threshold=0.025:ratio=8:attack=5:release=150[fx]')
+        graph.append(f'[{idx}:a]volume={settings.sfx_gain_db}dB,lowpass=f=7500[effects]')
+        graph.append('[effects][fx_control]sidechaincompress=threshold=0.09:ratio=3:attack=8:release=180[fx]')
         streams.append('[fx]')
     graph+=[''.join(streams)+f'amix=inputs={len(streams)}:duration=first:normalize=0[out]']
     raw=directory/'mix-before-normalization.wav'

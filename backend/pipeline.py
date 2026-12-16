@@ -19,7 +19,7 @@ from .editing import edit_timeline
 from .documentary import compose as compose_documentary
 from .review import review
 
-AUDIO_VERSION=3
+AUDIO_VERSION=4
 DIRECTOR_VERSION=6
 RENDERER_VERSION=3
 
@@ -42,7 +42,8 @@ def execute(job_id:str):
         result=action();db.write_json(path,{'key':key,'result':result});return result
     if shutil.disk_usage(base).free<2*1024**3:raise RuntimeError('At least 2 GiB free space is required before production')
     stage('script_analysis');analysis=analyze(script);db.write_json(base/'storyboard/analysis.json',analysis)
-    audio_key=db.fingerprint(original,settings.model_dump(include={'noise_reduction','noise_strength','enhance_voice','deess','loudness','peak'}),AUDIO_VERSION)
+    denoiser=ROOT/'models/audio/std.rnnn'
+    audio_key=db.fingerprint(original,settings.model_dump(include={'noise_reduction','noise_strength','enhance_voice','deess','loudness','peak','voice_profile'}),db.fingerprint(denoiser) if denoiser.exists() else 'adaptive_fft',AUDIO_VERSION)
     stage('audio_processing');audio=checkpoint('audio',audio_key,lambda:prepare(original,base/'audio',settings,runner))
     # Repair old cached metadata too, without decoding or transcribing again.
     duration=decoded_duration(base/'audio/narration-clean.wav',runner)
@@ -91,7 +92,7 @@ def execute(job_id:str):
         if scene.id in overrides:
             override=overrides[scene.id];scene.visual=Visual.model_validate(override.get('visual',override))
             if override.get('mode')=='motion':scene.purpose='manual_graphic'
-    story.captions=group_captions(story.captions);story.warnings+=sources['warnings']
+    story.captions=group_captions(story.captions);story.warnings+=sources['warnings']+audio.get('warnings',[])
     attach_evidence(story,evidence,base/'research/evidence')
     db.write_json(base/'storyboard/scenes.json',story.model_dump());db.artifact(pid,base/'storyboard/scenes.json','storyboard')
     db.artifact(pid,base/'research/sources.json','sources')
@@ -99,6 +100,8 @@ def execute(job_id:str):
     for extension in ('srt','vtt'):
         path=base/'subtitles'/f'captions.{extension}';path.write_text(subtitle_text(story.captions,extension=='vtt'),encoding='utf8');db.artifact(pid,path,'subtitles')
     stage('audio_mix');mix(base/'audio',settings,duration,runner,story.scenes)
+    for name,kind in [('narration-reference.wav','voice_reference'),('narration-clean.wav','audio_preview'),('final-mix.wav','audio_mix'),('music-bed.wav','music_stem'),('effects.wav','sfx_stem')]:
+        if (base/'audio'/name).is_file():db.artifact(pid,base/'audio'/name,kind)
     timeline=edit_timeline(story,settings,db.read_json(base/'audio/audio-cues.json',[]))
     db.write_json(base/'storyboard/edit-timeline.json',timeline);db.artifact(pid,base/'storyboard/edit-timeline.json','timeline')
     db.write_json(base/'output/image-credits.json',evidence);db.artifact(pid,base/'output/image-credits.json','credits')
@@ -154,7 +157,7 @@ def execute(job_id:str):
         reports.append(report);db.artifact(pid,final,'video')
         if documentary:
             stage(f'{orientation}_preview')
-            # Previews come from the finished video, including its exact captions and citations.
+            # Previews come from the finished video, including its exact captions.
             for scene in story.scenes:
                 frame=min(scene.end_frame-1,scene.start_frame+35)
                 image=base/'generated/previews'/f'{orientation}-{scene.id}.png'

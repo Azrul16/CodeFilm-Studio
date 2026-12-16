@@ -33,7 +33,9 @@ Unused legacy folders are backed up in ignored `.cache/legacy` because automatic
 
 Faceless documentary mode searches Wikimedia Commons for relevant licensed images, downloads them locally, and records image credits plus available primary-source excerpts. Labeled AI-generated imagery is excluded. Review the source links: an image alone does not verify a narration claim. Offline mode reuses cached images.
 
-Audio controls include adaptive noise reduction, voice enhancement, de-essing, sparse scene-based sound effects, ducking under narration and a short outro. The full voice recording stays continuous. The project view shows the visual/audio layers and downloadable timeline JSON. Documentary exports alternate cached FFmpeg image shots with actual Remotion technical animations. Motion mode uses Remotion throughout.
+Audio defaults include local RNNoise reduction, a podcast voice preset, de-essing, an original instrumental music bed, animation-timed sound effects, voice ducking and a short outro. Natural voice and mix-level controls are also available. Compare the level-matched reference, enhanced narration and final mix in the project view. The full voice recording stays continuous.
+
+Both visual modes use registered Remotion animations throughout. The animation timeline can include one brief, fixed-position reference-image inset for the entire video. Source and reference text stays outside the rendered picture, in downloadable credit/research files. Motion mode omits images. See [editing direction and research](docs/EDITING_DIRECTION.md).
 
 Auto speech recognition uses the local Bengali IndicConformer model for Bengali scripts and Whisper base for English. Explicit Whisper base/small remains available. Bengali technical English terms and uncertain caption timings need review. Exact decoded PCM timing controls video length, avoiding inaccurate AAC duration estimates.
 

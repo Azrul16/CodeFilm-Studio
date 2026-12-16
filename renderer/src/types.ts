@@ -6,4 +6,4 @@ export type EvidenceImage={asset:string;title:string;source_url:string;source_ti
 export type Scene = {id:string;start_frame:number;end_frame:number;narration:string;purpose:string;visual:Visual;overlays:Visual[];camera:'push_in'|'orbit'|'pan'|'static';transition:'cut'|'fade'|'slide'|'wipe'|'zoom';source_ids:string[];evidence?:EvidenceImage[]};
 export type Caption = {text:string;startMs:number;endMs:number;timestampMs:number|null;confidence:number|null;approximate:boolean;words:{text:string;start:number;end:number;confidence:number}[]};
 export type Storyboard = {schema_version:1;project_id:string;title:string;language:string;theme:string;seed:number;fps:number;duration_frames:number;scenes:Scene[];captions:Caption[];warnings:string[]};
-export type VideoProps = {storyboard:Storyboard;portrait:boolean;safeBottom:number;captionsEnabled:boolean};
+export type VideoProps = {storyboard:Storyboard;portrait:boolean;safeBottom:number;captionsEnabled:boolean;preflight?:boolean};
