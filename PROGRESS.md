@@ -1,5 +1,9 @@
 # TechMotion Studio progress
 
+## Final installed-toolchain recheck - 2026-12-17
+
+Rechecked the committed integration: Node 22.24.0, local video-use/Whisper and analysis packages are installed, and `pip check` reports no broken requirements. The complete current backend suite passes 85 tests; TypeScript and all 11 renderer tests pass. Existing actual MP4/helper-operation and console/browser lifecycle evidence remains recorded below and in `docs/LOCAL_VIDEO_TOOLS.md`. The application is stopped. This recheck does not add claims of 4K/ultrawide export or Bengali recognition quality.
+
 ## Continuous world camera, review mode, presets, and QA - 2026-12-16
 
 - **UI fix**: Repaired malformed `</option value="...">` markup in `web/index.html` so all 6 visual themes are selectable; updated `renderer/scripts/browser-check.mjs` to assert `#theme` (6 options), `#quality_preset` (4 options), and `#render_engine` (2 options).
