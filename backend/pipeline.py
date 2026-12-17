@@ -6,7 +6,7 @@ import shutil
 import sys
 from .config import ROOT,binary
 from . import storage as db
-from .schemas import Settings,Storyboard,Caption,Visual
+from .schemas import Settings,Storyboard,Caption,Visual,output_dimensions
 from .process import Runner
 from .text import analyze,align,group_captions,subtitle_text
 from .audio import prepare,mix,decoded_duration
@@ -14,14 +14,16 @@ from .director import direct,unload
 from .research import research
 from .rendering import render,mux
 from .quality import validate
+from .qa import inspect_and_correct
 from .evidence import collect as collect_evidence,attach as attach_evidence
+from .presenter import attach_presenter
 from .editing import edit_timeline
 from .documentary import compose as compose_documentary
 from .review import review
 
-AUDIO_VERSION=4
-DIRECTOR_VERSION=6
-RENDERER_VERSION=3
+AUDIO_VERSION=5
+DIRECTOR_VERSION=7
+RENDERER_VERSION=4
 
 def execute(job_id:str):
     with db.connect() as connection:
@@ -86,14 +88,22 @@ def execute(job_id:str):
         try:return direct(pid,script,alignment,settings,duration,base/'storyboard',runner.check,sources=sources['sources']).model_dump()
         finally:unload(settings.model);unload('qwen3:1.7b')
     plan_key=db.fingerprint(script,alignment,settings.model_dump(include={'ai','model','fps','theme'}),[(s['id'],s['content_hash']) for s in sources['sources']],DIRECTOR_VERSION)
-    story=Storyboard.model_validate(checkpoint('storyboard',plan_key,planning))
-    overrides=db.read_json(base/'storyboard/overrides.json',{})
-    for scene in story.scenes:
-        if scene.id in overrides:
-            override=overrides[scene.id];scene.visual=Visual.model_validate(override.get('visual',override))
-            if override.get('mode')=='motion':scene.purpose='manual_graphic'
-    story.captions=group_captions(story.captions);story.warnings+=sources['warnings']+audio.get('warnings',[])
-    attach_evidence(story,evidence,base/'research/evidence')
+    approved=bool(options.get('approved',False))
+    if approved and (base/'storyboard/scenes.json').is_file():
+        story=Storyboard.model_validate(db.read_json(base/'storyboard/scenes.json'))
+    else:
+        story=Storyboard.model_validate(checkpoint('storyboard',plan_key,planning))
+        overrides=db.read_json(base/'storyboard/overrides.json',{})
+        for scene in story.scenes:
+            if scene.id in overrides:
+                override=overrides[scene.id];scene.visual=Visual.model_validate(override.get('visual',override))
+                if override.get('mode')=='motion':scene.purpose='manual_graphic'
+        story.captions=group_captions(story.captions);story.warnings+=sources['warnings']+audio.get('warnings',[])
+        broll_limit=1 if settings.render_engine=='hyperframes' else {'single':1,'balanced':4,'rich':8}[settings.broll_density]
+        attach_evidence(story,evidence,base/'research/evidence',max_images=broll_limit)
+    attach_presenter(story,base/'audio/narration-clean.wav',settings)
+    qa_report=inspect_and_correct(story,settings)
+    db.write_json(base/'output/preflight_qa.json',qa_report)
     db.write_json(base/'storyboard/scenes.json',story.model_dump());db.artifact(pid,base/'storyboard/scenes.json','storyboard')
     db.artifact(pid,base/'research/sources.json','sources')
     stage('subtitles');(base/'subtitles').mkdir(exist_ok=True)
@@ -108,11 +118,14 @@ def execute(job_id:str):
     review_report=review(script,sources['sources']+evidence['sources'],[c.model_dump() for c in story.captions])
     db.write_json(base/'output/review.json',review_report);db.artifact(pid,base/'output/review.json','review')
     for asset in evidence['assets']:db.artifact(pid,base/'research/evidence'/asset['file'],'reference_image')
+    if settings.review_mode and not approved:
+        stage('awaiting_approval',100,message='Storyboard ready for review; edit scenes or approve to render.')
+        return 'awaiting_approval'
     renderer_sources=[(str(p.relative_to(ROOT/'renderer')),db.fingerprint(p)) for p in sorted((ROOT/'renderer/src').glob('**/*')) if p.suffix in ('.ts','.tsx','.css')]
-    renderer_sources.extend((p.name,db.fingerprint(p)) for p in (ROOT/'backend/documentary.py',ROOT/'backend/rendering.py',ROOT/'backend/editing.py',ROOT/'renderer/contracts/themes.json'))
+    renderer_sources.extend((p.name,db.fingerprint(p)) for p in (ROOT/'backend/documentary.py',ROOT/'backend/rendering.py',ROOT/'backend/hyperframes.py',ROOT/'backend/editing.py',ROOT/'renderer/contracts/themes.json'))
     shared_render_key=db.fingerprint(story.model_dump(),settings.model_dump(),base/'audio/final-mix.wav',renderer_sources,RENDERER_VERSION)
     reports=[]
-    documentary=settings.visual_mode=='documentary' and any(scene.evidence for scene in story.scenes)
+    documentary=settings.render_engine=='hyperframes' or (settings.visual_mode=='documentary' and any(scene.evidence for scene in story.scenes))
     for orientation in settings.outputs:
         if not documentary:
             stage(f'{orientation}_preview')
@@ -120,13 +133,14 @@ def execute(job_id:str):
                               'output':str(base/'generated/previews'/f'{orientation}-{s.id}.png')} for s in story.scenes]
             request=base/'generated/previews'/f'{orientation}-scenes-request.json'
             db.write_json(request,{'storyboard':story.model_dump(),'orientation':orientation,'output':str(base/'generated/previews/unused.png'),
-                                   'frames':preview_targets,'scale':.5,'captions':settings.captions,'safe_bottom':settings.portrait_safe_bottom,'cancel_file':str(runner.cancel_file)})
+                                   'frames':preview_targets,'scale':.5,'captions':settings.captions,'safe_bottom':settings.portrait_safe_bottom,
+                                   'camera_intensity':settings.camera_intensity,'quality_preset':settings.quality_preset,'broll_motion':settings.broll_density!='single','cancel_file':str(runner.cancel_file)})
             runner.run([binary('node'),str(ROOT/'renderer/scripts/render.mjs'),str(request)],cwd=ROOT/'renderer',timeout=7200)
             for target in preview_targets:db.artifact(pid,Path(target['output']),'scene_preview')
             thumb=base/'generated/previews'/f'{orientation}.png'
             render(story,orientation,720,thumb,runner,settings,still=True)
             db.artifact(pid,thumb,'preview')
-        resolution=720 if preview else settings.resolution
+        resolution=720 if (preview or settings.quality_preset=='draft') else settings.resolution
         final=base/'output'/f'{orientation}_{resolution}{"_preview" if preview else ""}.mp4'
         render_key=db.fingerprint(shared_render_key,resolution,orientation)
         cache=base/'checkpoints'/f'render-{orientation}-{resolution}.json'
@@ -136,7 +150,12 @@ def execute(job_id:str):
             intermediate=base/'generated'/f'{orientation}-silent.mp4'
             progress=lambda **data:stage(f'{orientation}_'+{'bundle':'bundle','technical_frames':'technical_animation'}.get(data.get('stage'),'render'),data.get('percent',0),rendered=data.get('rendered',0),total=data.get('total',story.duration_frames))
             subtitles_file=None
-            if documentary:
+            if settings.render_engine=='hyperframes':
+                from .documentary import subtitles
+                render(story,orientation,resolution,intermediate,runner,settings,progress=progress)
+                subtitles_file=base/'generated'/f'{orientation}-captions.ass'
+                subtitles(story,orientation=='facebook',settings,subtitles_file)
+            elif documentary:
                 subtitles_file=compose_documentary(story,orientation,resolution,intermediate,runner,settings,progress)
             else:render(story,orientation,resolution,intermediate,runner,settings,progress=progress)
             if final.exists() and previous and previous.get('report',{}).get('passed'):
@@ -145,7 +164,7 @@ def execute(job_id:str):
                 final.replace(archived);db.artifact(pid,archived,'video_history')
             stage(f'{orientation}_encoding');encoder=mux(intermediate,base/'audio/final-mix.wav',final,runner,subtitles_file)
             stage(f'{orientation}_validation')
-            w,h=(resolution*16//9,resolution) if orientation=='youtube' else (resolution,resolution*16//9)
+            w,h=output_dimensions(orientation,resolution)
             report=validate(final,w,h,settings.fps,duration,runner);report['encoder']=encoder
             if not report['passed']:
                 db.write_json(base/'output/quality_report.json',{'passed':False,'outputs':[report]})
@@ -177,6 +196,6 @@ def execute(job_id:str):
               'thumbnail_instructions':{'focal_component':story.scenes[0].visual.component,'title':story.title},'warnings':story.warnings}
     db.write_json(base/'output/youtube_metadata.json',metadata)
     (base/'output/facebook_caption.txt').write_text(story.title+'\n\n'+script,encoding='utf8')
-    db.write_json(base/'output/quality_report.json',{'passed':all(r['passed'] for r in reports),'outputs':reports,'warnings':story.warnings,'alignment_confidence':alignment['confidence']})
+    db.write_json(base/'output/quality_report.json',{'passed':all(r['passed'] for r in reports) and qa_report['passed'],'outputs':reports,'preflight_qa':qa_report,'warnings':story.warnings,'alignment_confidence':alignment['confidence']})
     for filename,kind in [('thumbnail.png','thumbnail'),('youtube_metadata.json','metadata'),('facebook_caption.txt','metadata'),('quality_report.json','quality')]:db.artifact(pid,base/'output'/filename,kind)
     stage('completed',100)

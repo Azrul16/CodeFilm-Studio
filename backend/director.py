@@ -113,10 +113,31 @@ def direct(project_id:str,script:str,alignment:dict,settings:Settings,duration:f
     end=frames(duration,settings.fps);scenes=[]
     for i,(cap,visual) in enumerate(zip(raw_caps,visuals)):
         start=scenes[-1].end_frame if scenes else 0
+        # Determine purpose and apply appropriate duration
+        purpose='explanation'
+        if i==0:purpose='hook'
+        elif i==len(raw_caps)-1:purpose='conclusion'
+
+        # Narration boundaries take priority over editorial duration preferences.
         stop=end if i==len(raw_caps)-1 else min(end,max(start+1,round(cap.endMs/1000*settings.fps)))
+
+        # Select camera movement based on scene purpose
+        camera='push_in'
+        if purpose=='hook':camera='push_in'
+        elif purpose=='conclusion':camera='orbit'
+        elif visual.component in ('timeline','network','dns'):camera='orbit'
+        else:camera='push_in'
+
+        # Select transition based on semantic relationship
+        transition='fade'
+        if i==0:transition='fade'
+        elif i==len(raw_caps)-1:transition='fade'
+        elif visual.component in ('code','terminal','execution'):transition='slide'
+        elif visual.component in ('comparison','relationship'):transition='wipe'
+
         if start>=end:break
         scenes.append(Scene(id=f'scene_{i+1:03}',start_frame=start,end_frame=stop,narration=cap.text,
-                            purpose='hook' if i==0 else 'explanation',visual=visual,camera='push_in',transition='fade'))
+                            purpose=purpose,visual=visual,camera=camera,transition=transition))
     if not scenes:raise ValueError('No narration segments available')
     scenes[-1].end_frame=end
     for scene in scenes:

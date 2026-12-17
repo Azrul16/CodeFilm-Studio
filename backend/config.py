@@ -14,7 +14,8 @@ def environment() -> dict[str, str]:
     paths = {'PIP_CACHE_DIR':'.cache/pip','UV_CACHE_DIR':'.cache/uv','UV_PYTHON_INSTALL_DIR':'.runtime/python',
              'NPM_CONFIG_CACHE':'.cache/npm','HF_HOME':'.cache/huggingface','HF_HUB_CACHE':'.cache/huggingface/hub',
              'OLLAMA_MODELS':'models/ollama','PLAYWRIGHT_BROWSERS_PATH':'.runtime/chromium',
-             'TEMP':'temp','TMP':'temp','XDG_CACHE_HOME':'.cache'}
+             'TEMP':'temp','TMP':'temp','XDG_CACHE_HOME':'.cache','PUPPETEER_CACHE_DIR':'.cache/puppeteer',
+             'HYPERFRAMES_CACHE_DIR':'.cache/hyperframes'}
     for key, relative in paths.items():
         target = ROOT / relative
         target.mkdir(parents=True, exist_ok=True)
@@ -23,6 +24,7 @@ def environment() -> dict[str, str]:
                OLLAMA_NUM_PARALLEL='1', OLLAMA_MAX_LOADED_MODELS='1', HF_HUB_DISABLE_TELEMETRY='1',
                DO_NOT_TRACK='1', TOKENIZERS_PARALLELISM='false')
     env['PYTHONUTF8']='1'
+    env.update(PUPPETEER_SKIP_DOWNLOAD='1',HYPERFRAMES_SKIP_SKILLS='1',HYPERFRAMES_NO_TELEMETRY='1')
     return env
 
 def initialize() -> None:

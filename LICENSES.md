@@ -6,6 +6,12 @@ TechMotion's procedural graphics, synthetic test script, and procedural tones ar
 |---|---|
 | Remotion 4.0.414 and matching packages | [Remotion license](https://github.com/remotion-dev/remotion/blob/v4.0.414/LICENSE.md). Free for individuals and eligible organizations of up to three people; larger organizations need their own license. No license purchase is required for this personal local installation. |
 | React / React DOM | MIT, https://github.com/facebook/react |
+| HyperFrames 0.10.46 | Apache-2.0 as declared by the pinned npm package, https://github.com/heygen-com/hyperframes |
+| GSAP 3.15.0 | [Standard no-charge license](https://gsap.com/standard-license/), as declared by the package. Copied runtime JavaScript retains its original license banner. |
+| video-use 0.1.0 | MIT, pinned browser-use/video-use commit `43cfc566833548093455c9d4a46bd69913b7e552`; full text retained at `.runtime/video-use/LICENSE`. |
+| PySceneDetect / OpenCV headless | BSD-3-Clause / Apache-2.0; installed distribution notices. |
+| Pillow / librosa / SoundFile / noisereduce | MIT-CMU / ISC / BSD-3-Clause / MIT; installed distribution notices. |
+| Matplotlib / yt-dlp | Matplotlib license / Unlicense; installed distribution notices. |
 | Three.js | MIT, https://github.com/mrdoob/three.js |
 | Shiki | MIT, https://github.com/shikijs/shiki |
 | FastAPI / Uvicorn / Pydantic / HTTPX | MIT or BSD-3-Clause; see each installed package's metadata |

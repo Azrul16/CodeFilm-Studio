@@ -11,9 +11,15 @@ from .storage import write_json,read_json,fingerprint
 from .audio import probe,decoded_duration
 
 def render(story:Storyboard,orientation:str,resolution:int,out:Path,runner:Runner,settings:Settings,progress=lambda **kw:None,still:bool=False,frame:int=30):
+    if settings.render_engine=='hyperframes':
+        from .hyperframes import render as render_hyperframes
+        return render_hyperframes(story,orientation,resolution,out,runner,settings,progress,still,frame)
+
+    # Existing Remotion render...
     request=out.parent/(out.stem+'-request.json')
     write_json(request,{'storyboard':story.model_dump(),'orientation':orientation,'output':str(out),'scale':resolution/720,
-                        'captions':settings.captions,'safe_bottom':settings.portrait_safe_bottom,'cancel_file':str(runner.cancel_file),'still':still,'frame':frame})
+                        'captions':settings.captions,'safe_bottom':settings.portrait_safe_bottom,'cancel_file':str(runner.cancel_file),
+                        'still':still,'frame':frame,'camera_intensity':settings.camera_intensity,'quality_preset':settings.quality_preset,'broll_motion':settings.broll_density!='single'})
     last=[0.0,'']
     def line(value):
         try:data=json.loads(value)
@@ -24,6 +30,7 @@ def render(story:Storyboard,orientation:str,resolution:int,out:Path,runner:Runne
         last[:]=[current,data.get('stage','')]
         progress(**data)
     runner.run([binary('node'),str(ROOT/'renderer/scripts/render.mjs'),str(request)],cwd=ROOT/'renderer',on_line=line,timeout=24*3600)
+
 
 def mux(video:Path,audio:Path,out:Path,runner:Runner,subtitles:Path|None=None) -> str:
     partial=out.with_suffix('.partial.mp4')

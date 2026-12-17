@@ -10,7 +10,7 @@ from .process import Cancelled
 
 def run_production(job_id):
     for attempt in range(2):
-        try:execute(job_id);return
+        try:return execute(job_id)
         except (RuntimeError,TimeoutError) as exc:
             retriable=any(term in str(exc).casefold() for term in ('quality checks','browser','target closed','page crashed','timed out','out of memory'))
             if attempt or not retriable:raise
@@ -51,8 +51,10 @@ def main():
                         last_progress[0]=time.monotonic();db.event(job['id'],'model_download',data.get('percent',0),message=data.get('message',''))
                     except ValueError:pass
                 runner.run([sys.executable,'-m','backend.model_download',options['model']],cwd=ROOT,on_line=progress,timeout=7200)
-            else:run_production(job['id'])
-            db.transition(job['id'],'completed')
+                db.transition(job['id'],'completed')
+            else:
+                outcome=run_production(job['id'])
+                db.transition(job['id'],'awaiting_approval' if outcome=='awaiting_approval' else 'completed')
         except Cancelled as exc:db.transition(job['id'],'cancelled',str(exc));db.event(job['id'],'cancelled',message=str(exc))
         except Exception as exc:
             db.transition(job['id'],'failed',str(exc));db.event(job['id'],'failed',message=str(exc))

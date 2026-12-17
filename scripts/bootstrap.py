@@ -39,8 +39,8 @@ def extract(archive:Path,destination:Path):
 def node():
     executable=ROOT/'.runtime/node/node.exe'
     if executable.exists() and (ROOT/'.runtime/node/npm.cmd').exists():
-        if subprocess.run([str(executable),'--version'],capture_output=True,text=True).stdout.strip()=='v22.16.0':return
-    version='22.16.0';name=f'node-v{version}-win-x64.zip'
+        if subprocess.run([str(executable),'--version'],capture_output=True,text=True).stdout.strip()=='v22.24.0':return
+    version='22.24.0';name=f'node-v{version}-win-x64.zip'
     checks=urllib.request.urlopen(f'https://nodejs.org/dist/v{version}/SHASUMS256.txt').read().decode()
     sha=next(line.split()[0] for line in checks.splitlines() if line.endswith(name))
     archive=ROOT/'.cache/downloads'/name;download(f'https://nodejs.org/dist/v{version}/{name}',archive,sha)

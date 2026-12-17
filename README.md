@@ -12,6 +12,8 @@ A separate cleanup watcher handles forced console closure; interrupted cleanup i
 
 ## Setup
 
+The installed editing toolchain and usable commands are documented in [Local video tools](docs/LOCAL_VIDEO_TOOLS.md). Node.js is pinned to 22.24.0. Remotion remains the default; HyperFrames is available as an experimental schematic renderer.
+
 - `setup.bat`: install project-local dependencies and models.
 - `start.bat`: alternative console launcher.
 - `stop.bat`: stop owned processes if needed.

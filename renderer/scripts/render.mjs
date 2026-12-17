@@ -15,8 +15,9 @@ const check=setInterval(()=>{if(request.cancel_file&&fs.existsSync(request.cance
 let browser;
 try{
  const serveUrl=await bundle({entryPoint:path.join(root,'renderer/src/index.ts'),publicDir:path.join(root,'renderer/public'),outDir:path.join(root,'renderer/.bundle'),onProgress:(p)=>emit({stage:'bundle',percent:p})});
- const inputProps={storyboard:request.storyboard,portrait:request.orientation==='facebook',safeBottom:request.safe_bottom??.18,captionsEnabled:request.captions!==false,preflight:Boolean(request.frames||request.still)};
- const composition=await selectComposition({serveUrl,id:inputProps.portrait?'Facebook':'YouTube',inputProps,browserExecutable});
+ const compId={youtube:'YouTube',facebook:'Facebook',square:'Square',ultrawide:'Ultrawide'}[request.orientation]??'YouTube';
+ const inputProps={storyboard:request.storyboard,portrait:request.orientation==='facebook',safeBottom:request.safe_bottom??.18,captionsEnabled:request.captions!==false,preflight:Boolean(request.frames||request.still),cameraIntensity:request.camera_intensity??1,qualityPreset:request.quality_preset??'standard',brollMotion:Boolean(request.broll_motion)};
+ const composition=await selectComposition({serveUrl,id:compId,inputProps,browserExecutable});
  composition.durationInFrames=request.storyboard.duration_frames;composition.fps=request.storyboard.fps;
  browser=await openBrowser('chrome',{browserExecutable,chromiumOptions:{gl:'angle'},logLevel:'error'});
  const layoutErrors=[];

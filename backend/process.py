@@ -12,9 +12,9 @@ class Runner:
     def __init__(self,cancel_file:Path,log:Path):self.cancel_file=cancel_file;self.log=log
     def check(self):
         if self.cancel_file.exists():raise Cancelled('Cancelled by user')
-    def run(self,args:list[str],cwd:Path|None=None,on_line=None,timeout:float=1800) -> str:
+    def run(self,args:list[str],cwd:Path|None=None,on_line=None,timeout:float=1800,env:dict|None=None) -> str:
         self.check();self.log.parent.mkdir(parents=True,exist_ok=True)
-        process=subprocess.Popen([str(a) for a in args],cwd=cwd,env=environment(),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+        process=subprocess.Popen([str(a) for a in args],cwd=cwd,env={**environment(),**(env or {})},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         lines=[];callback_errors=[]
         def read():
             with self.log.open('a',encoding='utf8') as log:

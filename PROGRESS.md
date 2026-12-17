@@ -1,5 +1,33 @@
 # TechMotion Studio progress
 
+## Continuous world camera, review mode, presets, and QA - 2026-12-16
+
+- **UI fix**: Repaired malformed `</option value="...">` markup in `web/index.html` so all 6 visual themes are selectable; updated `renderer/scripts/browser-check.mjs` to assert `#theme` (6 options), `#quality_preset` (4 options), and `#render_engine` (2 options).
+- **Continuous world & camera choreography**: Added `renderer/src/camera.ts` (`catmullRom`, `smootherstep`, `worldWaypoints`, `worldCameraAt`, `sceneCameraPose`) and `<ContinuousWorld>` in `renderer/src/Video.tsx`. `scene.camera` (`push_in`, `dolly_out`, `orbit`, `pan`, `static`) now animates the visual stage smoothly while keeping `EvidenceInset`, `StoryRail`, and `Captions` fixed in screen space.
+- **Output & quality presets, optional inputs, Review Mode, and QA**: Extended `backend/schemas.py` with `quality_preset` (`draft`, `standard`, `cinematic`, `ultra`), `camera_intensity`, `review_mode`, `2160` resolution, and `square` / `ultrawide` compositions in `renderer/src/Root.tsx` and `backend/hyperframes.py`. Added `POST /api/v1/projects/{pid}/assets`, `POST /api/v1/projects/{pid}/music`, `PUT /api/v1/projects/{pid}/storyboard`, `POST /api/v1/projects/{pid}/approve`, `'awaiting_approval'` state in `backend/storage.py` / `backend/worker.py`, custom music ducking in `backend/audio.py`, user-uploaded reference fallback in `backend/evidence.py`, and bounded pre-render QA in `backend/qa.py`.
+- **Verification**:
+  - `pip check`: `No broken requirements found.`
+  - `pytest tests/techmotion -q`: `82 passed` (includes `test_qa_and_features.py`).
+  - `renderer`: `tsc --noEmit` passed; `vitest run` passed `4` files / `11` tests (includes `tests/camera.test.ts`).
+  - `scripts/verify_video_tools.py --speech`: passed (`faster-whisper 1.1.1`, `video-use 0.1.0`, `ffmpeg 9.0.2`, `remotion 4.0.414`, `hyperframes 0.10.46`, `scenedetect-headless 0.7.4`, `opencv-python-headless 4.13.0.92`, `pillow 13.0.0`, `librosa 0.11.0`, `soundfile 0.14.0`, `noisereduce 3.0.3`, `matplotlib 3.11.2`, `yt-dlp 2026.12.12`).
+  - `scripts/verify_renderers.py --resolution 720`: passed Remotion and HyperFrames landscape/portrait MP4s plus repeated HyperFrames still checks.
+  - Square `1080x1080` MP4 render + `validate` passed all 13 checks (`SQUARE_1080_PASSED`).
+  - `scripts/test_launcher.py break --saved-browser`: passed live EXE startup, Chromium desktop/mobile checks (0 page errors, 0 horizontal overflow, 4 saved video players), and Ctrl+Break cleanup.
+  - `scripts/e2e.py --resolution 720` (`project_id=c50bef200af2469fae456314db50633b`, `output/e2e-720.json`): passed full pipeline with `h264_nvenc`, `youtube_720.mp4` + `facebook_720.mp4` (`-14.0 LUFS`, `-2.7 dBTP`, `preflight_qa.passed=true`, `alignment_confidence=1.0`).
+- **Limits**: `2160p` (4K) and `ultrawide` MP4 renders and `test_launcher.py` live `review_mode` browser click-through were verified at unit/schema/composition level rather than full 4K runtime export (target hardware has 8 GB RAM / 4 GB VRAM).
+
+## Rendering adapters and installed editing toolchain - 2026-12-16
+
+Project Node is now 22.24.0 (npm 10.9.9), installed from the official checksum-verified archive and pinned in setup. Global Node/PATH were not changed. HyperFrames 0.10.46 and GSAP 3.15.0 are installed in `renderer/node_modules`; its adapter emits actual local HTML/GSAP compositions, not storyboard JSON pretending to be a render. The default Remotion engine still covers all 100 detailed graphics. HyperFrames initially maps 15 approved IDs to a shared schematic layout and explicitly rejects unsupported graphics/overlays. Its capability manifest distinguishes this initial scope from remaining targets.
+
+Repaired the unfinished rendering path's output-less/invalid FFmpeg commands and destructive post-processing. Scene fades now preserve narration frame ranges; short narration no longer drops scenes to satisfy arbitrary minimum shot durations. Existing camera/transition choices and unrelated in-progress files were retained. Audio changes already present in the workspace remain separate from this toolchain installation.
+
+Both engines produced actual 2560x1440 and 1440x2560 H.264/AAC MP4s passing all 13 technical checks. HyperFrames CLI checks/snapshots passed in both orientations, repeated snapshots were pixel-identical, and a 31-frame fractional-duration export contained exactly 31 frames. Its full API/worker pipeline also produced two validated 720p exports with local transcription/audio/captions, passed browser playback and Save, then passed forced-owner shutdown: server/worker/model runtime stopped, unsaved media and job tables cleared, saved videos survived, and an unrelated sentinel remained alive. This does not broaden the earlier literal window-X test claim.
+
+Installed project-local video-use 0.1.0 at pinned upstream commit `43cfc566833548093455c9d4a46bd69913b7e552`. Its real grading, filmstrip/waveform and two-segment EDL exports were exercised and decoded. A project wrapper uses local Whisper instead of cloud Scribe and clamps end-of-file seeks to the helper's millisecond precision. Also installed and exercised PySceneDetect/OpenCV (known cut at frame 30), Pillow, librosa/SoundFile, noisereduce and headless plotting. yt-dlp's version command works; provider-specific network downloads were not tested. Pip reports no dependency conflicts. Python packages remain in `.venv`; runtime helpers are in `.runtime`; caches and temporary work use project paths in the installer and runtime wrappers.
+
+Offline Whisper base inference returned 12 timed English fixture words. This is an installation/function test, not evidence of Bengali recognition accuracy. No paid/cloud transcription or media-generation service was configured or used, and HyperFrames telemetry is disabled. See `docs/LOCAL_VIDEO_TOOLS.md` for commands, versions, scope and verification limits. Independent clean-Windows setup and subjective editorial/vocal quality remain unverified.
+
 ## Temporary productions and explicit Save - 2026-12-16
 
 New production files, uploaded working copies, audio, previews, plans, research, checkpoints and exports live under `temp/productions`. Save videos atomically copies only finished, validated MP4s and small publishing/credit files into `exports`. A persistent Saved videos library serves those copies after restart. Original source files outside the session remain untouched; legacy project inputs and personal media are preserved.

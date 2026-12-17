@@ -9,10 +9,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from backend.config import ROOT
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8000);parser.add_argument('--resolution',type=int,default=1440);parser.add_argument('--ai',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8000);parser.add_argument('--resolution',type=int,default=1440);parser.add_argument('--ai',action='store_true');parser.add_argument('--render-engine',choices=['remotion','hyperframes'],default='remotion');args=parser.parse_args()
     client=httpx.Client(base_url=f'http://127.0.0.1:{args.port}/api/v1',headers={'X-TechMotion':'local'},timeout=60)
     def post(url,**kwargs):r=client.post(url,**kwargs);r.raise_for_status();return r.json()
-    settings={'resolution':args.resolution,'ai':args.ai,'research':False,'offline':True,'transcription':True,'sfx':True}
+    settings={'resolution':args.resolution,'ai':args.ai,'research':False,'offline':True,'transcription':True,'sfx':True,'render_engine':args.render_engine}
     project=post('/projects',json={'name':f'Original DNS test · {args.resolution}p','settings':settings});pid=project['id']
     fixtures=ROOT/'tests/fixtures/techmotion'
     post(f'/projects/{pid}/script',data={'text':(fixtures/'script.txt').read_text(encoding='utf8')})

@@ -13,13 +13,19 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
 
 class Settings(Strict):
-    resolution: Literal[720,1080,1440] = 1440
+    resolution: Literal[720,1080,1440,2160] = 1440
     fps: Literal[24,30,60] = 30
-    outputs: list[Literal['youtube','facebook']] = Field(default_factory=lambda:['youtube','facebook'],min_length=1,max_length=2)
+    outputs: list[Literal['youtube','facebook','square','ultrawide']] = Field(default_factory=lambda:['youtube','facebook'],min_length=1,max_length=4)
     theme: Literal['cinematic-tech','minimal','futuristic','educational','warm','light'] = 'cinematic-tech'
+    quality_preset: Literal['draft','standard','cinematic','ultra'] = 'standard'
+    camera_intensity: float = Field(default=1.0,ge=0.0,le=2.0)
+    broll_density: Literal['single','balanced','rich'] = 'balanced'
+    presenter: bool = True
+    review_mode: bool = False
     research: bool = False
     image_search: bool = True
     visual_mode: Literal['documentary','motion'] = 'documentary'
+    render_engine: Literal['remotion','hyperframes'] = 'remotion'
     offline: bool = False
     captions: bool = True
     music: bool = True
@@ -82,7 +88,7 @@ class Visual(Strict):
 class EvidenceImage(Strict):
     asset: str = Field(pattern=r'^jobs/[a-f0-9]{32}/evidence/[a-f0-9]{64}\.(?:jpg|png|webp)$')
     title: str = Field(max_length=240)
-    source_url: str = Field(pattern=r'^https://')
+    source_url: str = Field(pattern=r'^(?:https://|local://)')
     source_title: str = Field(max_length=240)
     license: str = Field(max_length=100)
     license_url: str = Field(default='',max_length=300)
@@ -92,6 +98,12 @@ class EvidenceImage(Strict):
     reference_excerpt: str = Field(default='',max_length=220)
     claim_status: Literal['reference_only','verbatim_source'] = 'reference_only'
 
+class PresenterTrack(Strict):
+    pose_id: int = Field(ge=1,le=100)
+    fps: int = Field(default=12,ge=1,le=60)
+    visemes: list[str] = Field(min_length=1)
+    sprites: dict[str, str] = Field(min_length=1)
+
 class Scene(Strict):
     id: str = Field(pattern=r'^scene_\d+$')
     start_frame: int = Field(ge=0)
@@ -100,10 +112,11 @@ class Scene(Strict):
     purpose: str = 'explanation'
     visual: Visual
     overlays: list[Visual] = Field(default_factory=list,max_length=2)
-    camera: Literal['push_in','orbit','pan','static'] = 'push_in'
+    camera: Literal['push_in','dolly_out','orbit','pan','static'] = 'push_in'
     transition: Literal['cut','fade','slide','wipe','zoom'] = 'fade'
     source_ids: list[str] = Field(default_factory=list)
     evidence: list[EvidenceImage] = Field(default_factory=list,max_length=3)
+    presenter: PresenterTrack | None = None
     @model_validator(mode='after')
     def duration(self):
         if self.end_frame<=self.start_frame:
@@ -158,3 +171,10 @@ class Storyboard(Strict):
 
 def frames(seconds: float, fps: int) -> int:
     return max(1,math.ceil(seconds*fps-1e-8))
+
+def output_dimensions(orientation: str, resolution: int) -> tuple[int, int]:
+    """Return even (width, height) pixels matching the Remotion/HyperFrames base compositions."""
+    base={'youtube':(1280,720),'facebook':(720,1280),'square':(720,720),'ultrawide':(1680,720)}
+    bw,bh=base.get(orientation,(1280,720))
+    scale=resolution/720
+    return (round(bw*scale/2)*2,round(bh*scale/2)*2)

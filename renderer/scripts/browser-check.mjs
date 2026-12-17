@@ -21,6 +21,8 @@ try{
  const desktop=await page('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.mkdirSync(path.join(root,'output/review'),{recursive:true});fs.writeFileSync(path.join(root,'output/review/desktop.png'),Buffer.from(desktop.data,'base64'));
  const state=await evaluate("({title:document.title,connected:document.querySelector('#connection').textContent,projects:document.querySelectorAll('.project-card').length})");
  if(!state.connected.includes('connected'))throw new Error('UI failed to connect');
+ const rendererControl=await evaluate("({engine:settings().render_engine,choices:document.querySelector('#render_engine')?.options.length,themes:document.querySelector('#theme')?.options.length,presets:document.querySelector('#quality_preset')?.options.length})");
+ if(!['remotion','hyperframes'].includes(rendererControl.engine)||rendererControl.choices!==2||rendererControl.themes!==6||rendererControl.presets!==4)throw new Error('Production settings controls invalid: '+JSON.stringify(rendererControl));
  await page('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  if(await evaluate('document.documentElement.scrollWidth > innerWidth+1'))throw new Error('Mobile horizontal overflow');
  const mobile=await page('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(root,'output/review/mobile.png'),Buffer.from(mobile.data,'base64'));

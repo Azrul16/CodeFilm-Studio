@@ -20,7 +20,7 @@ import httpx
 import psutil
 from .config import ROOT,DATA,OLLAMA_URL,initialize,environment,binary
 from . import storage as db
-from .schemas import Settings,Strict,Visual,Scene
+from .schemas import Settings,Strict,Visual,Scene,Storyboard
 
 worker=None
 
@@ -172,15 +172,44 @@ async def audio_upload(pid:str,file:UploadFile=File(...)):
     with db.connect() as connection:connection.execute("DELETE FROM artifacts WHERE project_id=? AND kind='voiceover'",(pid,))
     target.replace(base/'input'/f'voiceover-original{suffix}');aid=db.artifact(pid,base/'input'/f'voiceover-original{suffix}','voiceover');return {'artifact_id':aid}
 
-def enqueue(pid:str,settings:Settings|None=None,preview:bool=False):
+def enqueue(pid:str,settings:Settings|None=None,preview:bool=False,approved:bool=False):
     project,base=get_project(pid);editable(pid)
     if not (base/'input/script.txt').exists() or not list((base/'input').glob('voiceover-original.*')):raise HTTPException(422,'Add both a script and voiceover')
     selected=settings or Settings.model_validate(project['settings']);jid=db.identifier();time=db.now()
     with db.connect() as connection:
         connection.execute('UPDATE projects SET settings=? WHERE id=?',(selected.model_dump_json(),pid))
-        try:connection.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?,?)',(jid,pid,'queued','queued',0,None,time,time,json.dumps({'settings':selected.model_dump(),'preview':preview})))
+        try:connection.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?,?)',(jid,pid,'queued','queued',0,None,time,time,json.dumps({'settings':selected.model_dump(),'preview':preview,'approved':approved})))
         except sqlite3.IntegrityError:raise HTTPException(409,'This project already has an active job')
     return {'id':jid,'state':'queued'}
+
+@app.post('/api/v1/projects/{pid}/assets')
+async def asset_upload(pid:str,file:UploadFile=File(...)):
+    _,base=get_project(pid);editable(pid)
+    suffix=Path(file.filename or '').suffix.lower()
+    if suffix not in ('.png','.jpg','.jpeg','.webp'):raise HTTPException(415,'Use PNG, JPG or WebP reference images')
+    refs=base/'input/references';refs.mkdir(parents=True,exist_ok=True)
+    target=refs/f'upload-{db.identifier()[:12]}{suffix}';await upload(file,target,20*1024**2)
+    try:
+        from PIL import Image
+        with Image.open(target) as img:img.verify()
+    except Exception:
+        target.unlink(missing_ok=True);raise HTTPException(422,'Uploaded file is not a valid image')
+    aid=db.artifact(pid,target,'user_reference');return {'artifact_id':aid,'name':target.name}
+
+@app.post('/api/v1/projects/{pid}/music')
+async def music_upload(pid:str,file:UploadFile=File(...)):
+    _,base=get_project(pid);editable(pid)
+    suffix=Path(file.filename or '').suffix.lower()
+    if suffix not in ('.mp3','.wav','.m4a','.flac','.ogg','.aac'):raise HTTPException(415,'Unsupported background music format')
+    target=base/'input'/f'new-music{suffix}';await upload(file,target,128*1024**2)
+    try:
+        result=await asyncio.to_thread(subprocess.run,[binary('ffprobe'),'-v','error','-show_entries','stream=codec_type','-of','json',str(target)],capture_output=True,text=True,timeout=30,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+        if result.returncode or not any(s.get('codec_type')=='audio' for s in json.loads(result.stdout).get('streams',[])):raise ValueError('No audio')
+    except Exception:
+        target.unlink(missing_ok=True);raise HTTPException(422,'Uploaded background music is not decodable audio')
+    for old in (base/'input').glob('custom-music.*'):old.unlink(missing_ok=True)
+    final=base/'input'/f'custom-music{suffix}';target.replace(final)
+    aid=db.artifact(pid,final,'custom_music');return {'artifact_id':aid,'name':final.name}
 
 @app.post('/api/v1/projects/{pid}/generate')
 def generate(pid:str,settings:Settings|None=None):return enqueue(pid,settings)
@@ -201,7 +230,7 @@ async def events(jid:str,request:Request):
         while not await request.is_disconnected():
             with db.connect() as connection:rows=connection.execute('SELECT * FROM events WHERE job_id=? AND id>? ORDER BY id',(jid,cursor)).fetchall()
             for row in rows:cursor=row['id'];yield f'id: {cursor}\ndata: {row["data"]}\n\n'
-            if job(jid)['state'] in ('completed','failed','cancelled','interrupted'):
+            if job(jid)['state'] in ('completed','failed','cancelled','interrupted','awaiting_approval'):
                 yield 'event: done\ndata: {}\n\n';break
             yield ': heartbeat\n\n';await asyncio.sleep(.7)
     return StreamingResponse(stream(),media_type='text/event-stream',headers={'Cache-Control':'no-cache'})
@@ -231,6 +260,19 @@ def download(aid:str):
 
 @app.get('/api/v1/projects/{pid}/storyboard')
 def storyboard(pid:str):_,base=get_project(pid);return db.read_json(base/'storyboard/scenes.json',{})
+
+@app.put('/api/v1/projects/{pid}/storyboard')
+def update_storyboard(pid:str,plan:Storyboard):
+    _,base=get_project(pid);editable(pid)
+    if plan.project_id!=pid:raise HTTPException(422,'Storyboard project_id mismatch')
+    db.write_json(base/'storyboard/scenes.json',plan.model_dump())
+    return plan.model_dump()
+
+@app.post('/api/v1/projects/{pid}/approve')
+def approve_storyboard(pid:str,settings:Settings|None=None):
+    _,base=get_project(pid);editable(pid)
+    if not (base/'storyboard/scenes.json').is_file():raise HTTPException(409,'Generate a storyboard first')
+    return enqueue(pid,settings,approved=True)
 @app.get('/api/v1/projects/{pid}/sources')
 def sources(pid:str):_,base=get_project(pid);return db.read_json(base/'research/sources.json',{})
 @app.get('/api/v1/projects/{pid}/outputs')
@@ -266,6 +308,8 @@ def subtitles(pid:str):_,base=get_project(pid);return db.read_json(base/'transcr
 
 class SceneEdit(Strict):
     visual:Visual|None=None
+    camera:Literal['push_in','dolly_out','orbit','pan','static']|None=None
+    transition:Literal['cut','fade','slide','wipe','zoom']|None=None
     mode:Literal['auto','motion']='auto'
 
 @app.post('/api/v1/projects/{pid}/scenes/{scene_id}/regenerate')
@@ -278,6 +322,10 @@ def regenerate(pid:str,scene_id:str,edit:SceneEdit|None=None):
     from .director import fallback_visual
     visual=edit.visual if edit and edit.visual else fallback_visual(scene['narration'])
     overrides=db.read_json(base/'storyboard/overrides.json',{});overrides[scene_id]={'visual':visual.model_dump(),'mode':edit.mode if edit else 'auto'};db.write_json(base/'storyboard/overrides.json',overrides)
+    if edit and edit.camera:scene['camera']=edit.camera
+    if edit and edit.transition:scene['transition']=edit.transition
+    scene['visual']=visual.model_dump()
+    db.write_json(base/'storyboard/scenes.json',story)
     return enqueue(pid)
 
 @app.post('/api/v1/projects/{pid}/open-output')

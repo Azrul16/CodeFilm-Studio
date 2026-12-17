@@ -46,7 +46,8 @@ def compose(story:Storyboard,orientation:str,resolution:int,out:Path,runner:Runn
     if segments:
         request=directory/'request.json'
         write_json(request,{'storyboard':story.model_dump(),'orientation':orientation,'output':str(out.resolve()),'segments':segments,
-                            'captions':False,'safe_bottom':settings.portrait_safe_bottom,'scale':resolution/720,'cancel_file':str(runner.cancel_file)})
+                            'captions':False,'safe_bottom':settings.portrait_safe_bottom,'scale':resolution/720,'cancel_file':str(runner.cancel_file),
+                            'camera_intensity':settings.camera_intensity,'quality_preset':settings.quality_preset,'broll_motion':settings.broll_density!='single'})
         finished=[0];last_update=[0.0];counts={item['output']:item['end_frame']-item['start_frame'] for item in segments};total=sum(counts.values())
         def update(line):
             try:data=json.loads(line)

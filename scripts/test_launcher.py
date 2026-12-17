@@ -47,7 +47,7 @@ def main():
         if '--saved-browser' in sys.argv:
             subprocess.run([str(ROOT/'.runtime/node/node.exe'),str(ROOT/'renderer/scripts/browser-check.mjs')],cwd=ROOT,check=True,timeout=120)
         if '--render' in sys.argv:
-            subprocess.run([sys.executable,str(ROOT/'scripts/e2e.py'),'--resolution','720'],cwd=ROOT,check=True,timeout=1200)
+            subprocess.run([sys.executable,str(ROOT/'scripts/e2e.py'),'--resolution','720','--render-engine','hyperframes' if '--hyperframes' in sys.argv else 'remotion'],cwd=ROOT,check=True,timeout=1200)
             subprocess.run([str(ROOT/'.runtime/node/node.exe'),str(ROOT/'renderer/scripts/browser-check.mjs')],cwd=ROOT,check=True,timeout=120)
             result=json.loads((ROOT/'output/e2e-720.json').read_text(encoding='utf8'))
             request=urllib.request.Request('http://127.0.0.1:8000/api/v1/projects/'+result['project_id']+'/save',data=b'',headers={'X-TechMotion':'local'},method='POST')

@@ -29,6 +29,10 @@ TOPICS=[
  (r'Flutter|ফ্লাটার','Flutter software','https://docs.flutter.dev/'),
  (r'Docker|ডকার','Docker software','https://docs.docker.com/'),
  (r'Kubernetes','Kubernetes','https://kubernetes.io/docs/concepts/'),
+ (r'fiber|optic|cable|ফাইবার|নেটওয়ার্ক|network|Internet|ইন্টারনেট','Internet infrastructure',''),
+ (r'database|SQL|ডেটাবেস','Database',''),
+ (r'cloud|data\s*center|ডেটা\s*সেন্টার|ক্লাউড','Data center',''),
+ (r'code|Python|programming|সফটওয়্যার|কোড','Software engineering',''),
 ]
 
 def plain(value:str) -> str:
@@ -57,7 +61,14 @@ class CommonsProvider:
         queries={'Domain Name System':'DNS resolution diagram','HTTP':'HTTP request response diagram',
                  'JavaScript':'JavaScript source code screenshot','HTML':'HTML source code screenshot',
                  'CSS':'CSS style sheet','Web browser':'web browser address bar screenshot',
-                 'Web server':'server racks data center'}
+                 'Web server':'server racks data center photograph',
+                 'Central processing unit':'microprocessor silicon die photograph',
+                 'Graphics processing unit':'graphics card gpu circuit board photograph',
+                 'Artificial neural network':'artificial neural network diagram',
+                 'Internet infrastructure':'fiber optic network cables photograph',
+                 'Data center':'server farm data center aisle photograph',
+                 'Database':'database schema server room photograph',
+                 'Software engineering':'computer monitor source code photograph'}
         params={'action':'query','format':'json','generator':'search','gsrsearch':queries.get(query,query),'gsrnamespace':6,
                 'gsrlimit':6,'prop':'imageinfo','iiprop':'url|extmetadata|mime|size','iiurlwidth':1280,
                 'iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription'}
@@ -144,22 +155,37 @@ def collect(project_id:str,script:str,directory:Path,offline:bool=False,provider
             'notice':'Images are reference material, not automatic proof. Source excerpts and licensing are retained for review.'}
     write_json(manifest,result);return result
 
-def attach(story:Storyboard,collected:dict,directory:Path) -> None:
+def attach(story:Storyboard,collected:dict,directory:Path,max_images:int=1) -> None:
     destination=ROOT/'renderer/public/jobs'/story.project_id/'evidence';destination.mkdir(parents=True,exist_ok=True)
-    # One contextual still per complete video, never a slideshow or wallpaper.
     for scene in story.scenes:scene.evidence=[]
     choices=[]
     for index,scene in enumerate(story.scenes[1:-1],1):
         if scene.purpose=='manual_graphic' or scene.end_frame-scene.start_frame<story.fps*2:continue
         titles={title for title,_ in topics(scene.narration)}
         for asset in collected.get('assets',[]):
-            if asset['topic'] not in titles:continue
-            score=3 if scene.visual.component in ('dns','hardware','gpu','architecture','database') else 1
-            if 'diagram' in asset['title'].casefold() or 'architecture' in asset['title'].casefold():score+=2
+            if max_images==1 and asset['topic'] not in titles:continue
+            topic_match=10 if asset['topic'] in titles else 0
+            if max_images>1 and not topic_match and not collected.get('assets'):continue
+            score=topic_match+(3 if scene.visual.component in ('dns','hardware','gpu','architecture','database','server_rack','network') else 1)
+            if 'photo' in asset['title'].casefold() or 'server' in asset['title'].casefold() or 'diagram' in asset['title'].casefold():score+=2
             choices.append((score,-index,scene,asset))
-    if choices:
-        _,_,scene,asset=max(choices,key=lambda item:(item[0],item[1]))
-        shutil.copy2(directory/asset['file'],destination/asset['file'])
+    used_scenes=set();used_files=set();attached=0
+    for _,_,scene,asset in sorted(choices,key=lambda item:(item[0],item[1]),reverse=True):
+        if attached>=max(1,max_images):break
+        if scene.id in used_scenes or asset['file'] in used_files:continue
+        src=directory/asset['file']
+        if not src.is_file():continue
+        shutil.copy2(src,destination/asset['file'])
         reference=asset.get('reference',{})
-        scene.evidence=[EvidenceImage(asset=f'jobs/{story.project_id}/evidence/{asset["file"]}',title=asset['title'],source_url=asset['source_url'],source_title=asset['topic'],license=asset['license'],license_url=asset.get('license_url',''),author=asset['author'],caption=asset['caption'],reference_url=reference.get('url',''),reference_excerpt=reference.get('excerpt',''))]
+        scene.evidence=[EvidenceImage(asset=f'jobs/{story.project_id}/evidence/{asset["file"]}',title=asset['title'],source_url=asset['source_url'],source_title=asset.get('topic','Reference'),license=asset['license'],license_url=asset.get('license_url',''),author=asset['author'],caption=asset['caption'],reference_url=reference.get('url',''),reference_excerpt=reference.get('excerpt',''))]
+        used_scenes.add(scene.id);used_files.add(asset['file']);attached+=1
+    if attached==0:
+        user_refs=sorted((directory.parent.parent/'input/references').glob('*')) if (directory.parent.parent/'input/references').is_dir() else []
+        valid_refs=[p for p in user_refs if p.suffix.lower() in ('.png','.jpg','.jpeg','.webp')]
+        candidates=[s for s in story.scenes[1:-1] if s.purpose!='manual_graphic' and s.end_frame-s.start_frame>=story.fps*2] or story.scenes[:1]
+        for ref,scene in zip(valid_refs[:max(1,max_images)],candidates):
+            ext=ref.suffix.lower().lstrip('.');ext='jpg' if ext=='jpeg' else ext
+            digest=hashlib.sha256(ref.read_bytes()).hexdigest();filename=f'{digest}.{ext}'
+            shutil.copy2(ref,destination/filename)
+            scene.evidence=[EvidenceImage(asset=f'jobs/{story.project_id}/evidence/{filename}',title=ref.stem[:120] or 'Reference asset',source_url='local://user-upload',source_title='User reference upload',license='User provided asset',author='User upload',caption='User-provided reference visual')]
     story.warnings+=collected.get('warnings',[])

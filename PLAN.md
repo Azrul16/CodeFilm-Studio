@@ -1,5 +1,15 @@
 # TechMotion Studio implementation plan
 
+## Continuous world camera, review mode, presets, and QA - 2026-12-16
+
+Added continuous world spatial waypoints and Catmull-Rom / quintic smootherstep camera choreography (`renderer/src/camera.ts`, `renderer/src/Video.tsx`) while keeping reference image insets pixel-stable. Fixed the malformed theme `<select>` HTML in `web/index.html` and added quality presets (`draft`, `standard`, `cinematic`, `ultra`), `camera_intensity`, `review_mode` (`awaiting_approval` pause + `PUT /storyboard` + `POST /approve`), additional output presets (`square`, `ultrawide`, `2160p`), optional reference image / custom music uploads, and pre-render QA auto-correction (`backend/qa.py`). Verified all 82 backend tests, 11 renderer tests, TypeScript checks, Remotion/HyperFrames MP4 renders, Square 1080x1080 render, EXE launcher/browser/Ctrl+Break checks, and a full 720p E2E production run.
+
+## Rendering integration and editing utilities - 2026-12-16
+
+Updated the project Node runtime/setup pin to 22.24.0. Added a genuine, optional HyperFrames HTML/GSAP adapter with explicit schematic coverage and unsupported-graphic errors; Remotion retains its complete catalog. Repaired invalid FFmpeg output/filter calls and scene-transition timing gaps in the unfinished rendering work. Installed the local video-use source plus scene detection, frame/image tools, audio analysis/noise reduction and download utilities, with pinned requirements and reproducible installation scripts.
+
+Verified actual QHD MP4s from both engines, precise fractional frame counts, deterministic HyperFrames stills, offline Whisper, local helper grading/filmstrip/EDL rendering, application browser playback, Save and forced-console cleanup. Final backend and packaging regression checks are being recorded in PROGRESS.md. The previously blocked one-time old-folder cleanup remains outstanding; it was not retried as part of tool installation.
+
 ## Temporary production and explicit saving - 2026-12-16
 
 Implemented production work under `temp/productions`, atomic Save videos bundles under `exports`, and deletion of unsaved media plus SQLite job/artifact metadata after the owned process tree stops. An independent watcher handles forced owner termination; startup retries abandoned cleanup. Actual MP4 render/save/browser playback passes. Ctrl+Break and forced-owner tests delete temporary media and metadata, preserve saved MP4 hashes, and leave an unrelated process running. All 65 backend tests pass. Original source recordings and personal media remain untouched.

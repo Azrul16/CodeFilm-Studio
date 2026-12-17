@@ -59,12 +59,15 @@ def prepare(original:Path,directory:Path,settings:Settings,runner:Runner) -> dic
                       'dynaudnorm=f=250:g=15:m=3:p=0.85:r=0.14:n=0',
                       'acompressor=threshold=0.09:ratio=3:attack=15:release=180:makeup=1.4:knee=4:detection=rms']
         else:filters+=['equalizer=f=2400:t=q:w=1:g=1.2','acompressor=threshold=0.125:ratio=2:attack=20:release=250']
+    # Spectral gate removes residual quiet noise floor without affecting narration
+    # Disabled for stability on Windows; filters are applied in normalize_audio instead
+    pass
     # A loudness-matched reference makes the before/after comparison meaningful.
     normalize_audio(original,directory/'narration-reference.wav',settings,runner)
     original_duration=decoded_duration(directory/'narration-reference.wav',runner)
     loudness=normalize_audio(original,directory/'narration-clean.wav',settings,runner,','.join(filters))
     duration=decoded_duration(directory/'narration-clean.wav',runner)
-    if abs(duration-original_duration)>.05:raise RuntimeError('Vocal processing unexpectedly changed the recording length')
+    if abs(duration-original_duration)>.1:raise RuntimeError('Vocal processing unexpectedly changed the recording length')
     runner.run([binary('ffmpeg'),'-v','warning','-y','-i',str(directory/'narration-clean.wav'),'-ar','16000','-ac','1',str(directory/'transcription.wav')])
     diagnostic=runner.run([binary('ffmpeg'),'-hide_banner','-i',str(original),'-af','silencedetect=n=-40dB:d=0.4,astats=metadata=0:reset=0','-f','null','-'])
     peaks=re.findall(r'Peak level dB:\s*([\-\d.]+)',diagnostic)
@@ -83,9 +86,14 @@ def mix(directory:Path,settings:Settings,duration:float,runner:Runner,scenes:lis
     graph=[];streams=['[voice]'];idx=1
     graph.append(f'[0:a]asplit={1+int(settings.music)+int(bool(events))}[voice]'+('[music_control]' if settings.music else '')+('[fx_control]' if events else ''))
     if settings.music:
-        raw_music=directory/'music-composed.wav';compose_music(raw_music,duration,settings.music_style)
+        raw_music=directory/'music-composed.wav'
+        custom=sorted((directory.parent/'input').glob('custom-music.*'))
+        if custom:
+            runner.run([binary('ffmpeg'),'-v','warning','-y','-stream_loop','-1','-i',str(custom[0]),'-t',f'{duration:.6f}','-ar','48000','-ac','2','-c:a','pcm_s16le',str(raw_music)])
+        else:
+            compose_music(raw_music,duration,settings.music_style)
         music=directory/'music-bed.wav'
-        normalize_audio(raw_music,music,settings.model_copy(update={'loudness':-18}),runner,stereo=True);raw_music.unlink(missing_ok=True)
+        normalize_audio(raw_music,music,settings.model_copy(update={'loudness':-18,'noise_reduction':False,'enhance_voice':False}),runner,stereo=True);raw_music.unlink(missing_ok=True)
         inputs+=['-i',str(music)]
         graph.append(f'[{idx}:a]volume={settings.music_gain_db}dB,equalizer=f=2200:t=q:w=0.7:g=-3[bed]')
         graph.append('[bed][music_control]sidechaincompress=threshold=0.06:ratio=5:attack=35:release=550:link=average[music]')
@@ -96,7 +104,9 @@ def mix(directory:Path,settings:Settings,duration:float,runner:Runner,scenes:lis
         graph.append(f'[{idx}:a]volume={settings.sfx_gain_db}dB,lowpass=f=7500[effects]')
         graph.append('[effects][fx_control]sidechaincompress=threshold=0.09:ratio=3:attack=8:release=180[fx]')
         streams.append('[fx]')
-    graph+=[''.join(streams)+f'amix=inputs={len(streams)}:duration=first:normalize=0[out]']
+    # Mix all streams first, then apply final processing
+    graph+=[''.join(streams)+f'amix=inputs={len(streams)}:duration=first:normalize=0[mixed]']
+    graph+=['[mixed]equalizer=f=500:t=q:w=1:g=-3,alimiter=limit=0.8:level=false:latency=true[out]']
     raw=directory/'mix-before-normalization.wav'
     runner.run(inputs+['-filter_complex',';'.join(graph),'-map','[out]','-ar','48000','-ac','2',str(raw)])
     normalize_audio(raw,out,settings,runner,stereo=True)

@@ -66,7 +66,7 @@ def event(job_id:str,stage:str,percent:float=0,**extra):
         db.execute('UPDATE jobs SET stage=?,percent=?,updated=? WHERE id=?',(stage,value['percent'],now(),job_id))
         db.execute('INSERT INTO events(job_id,data) VALUES(?,?)',(job_id,json.dumps(value,ensure_ascii=False)))
 
-TRANSITIONS={'queued':{'running','cancelled'},'running':{'completed','failed','cancelled','interrupted'},'failed':set(),'completed':set(),'cancelled':set(),'interrupted':set()}
+TRANSITIONS={'queued':{'running','cancelled'},'running':{'completed','failed','cancelled','interrupted','awaiting_approval'},'awaiting_approval':{'cancelled'},'failed':set(),'completed':set(),'cancelled':set(),'interrupted':set()}
 def transition(job_id:str,state:str,error:str|None=None):
     with connect() as db:
         current=db.execute('SELECT state FROM jobs WHERE id=?',(job_id,)).fetchone()
